@@ -11,6 +11,12 @@ export default {
       colors: {
         background: "var(--background)",
         foreground: "var(--foreground)",
+        blanquito: "#FFFFFF",
+        azul: {
+          light: "#1188E9",
+          DEFAULT: "#0E2744",
+          dark: "#005994",
+        },
       },
     },
   },

@@ -23,8 +23,8 @@ export default function NavBar() {
 
     return (
         <header className="sticky top-0 z-50 w-full border-b border-black/10 bg-white">
-            <div className="flex h-16 items-center justify-between px-20">
-                <Link href="/" className="flex font-bold gap-2 items-center text-azul-masDark text-xl">
+            <div className="flex h-16 items-center justify-between px-10 md:px-20">
+                <Link href="/" className="flex font-bold gap-2 items-center text-azul-masDark text-lg md:text-xl">
                     <KhemiaIcon size={32} color={"#1A237E"}/>
                     <p>Khemia Industrial</p>
                 </Link>

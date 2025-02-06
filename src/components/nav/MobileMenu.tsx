@@ -5,9 +5,9 @@ import Link from "next/link";
 import { transition } from "three/examples/jsm/tsl/display/TransitionNode.js";
 
 const menuVariants = {
-    hidden: { opacity: 0, x: "100%", transition: { duration: 0.3, ease: "easeIn" } },
-    visible: { opacity: 1, x: 0, transition: { duration: 0.3, ease: "easeOut" } },
-    exit: { opacity: 0, x: "100%", transition: { duration: 0.3, ease: "easeIn" } }
+    hidden: { opacity: 0, x: "100%", transition: { duration: 0.3, type: "tween"} },
+    visible: { opacity: 1, x: 0, transition: { duration: 0.3, type: "tween"} },
+    exit: { opacity: 0, x: "100%", transition: { duration: 0.3, type: "tween"} }
 };
 
 interface MobileMenuProps {
@@ -44,7 +44,7 @@ export default function MobileMenu({
         animate={isOpen ? "visible" : "hidden"}
         exit="exit"
         variants={menuVariants}
-        className={`fixed top-0 right-0 w-[50%] h-screen bg-white flex flex-col py-4 shadow-md z-[10000]`}
+        className={`fixed top-0 right-0 w-[80%] sm:w-[50%] h-screen bg-white flex flex-col py-4 shadow-md z-[10000] transition-all`}
       >
         <button onClick={onClose} className="self-end px-4">
           <svg
@@ -63,7 +63,7 @@ export default function MobileMenu({
           <Link
             href={link.href}
             key={index}
-            className="text-[#374151] transition-all hover:text-azul-light font-semibold px-4 py-4 border-b border-black/10 text-lg"
+            className="text-[#374151] hover:text-azul-light font-semibold px-4 py-4 border-b border-black/10 text-lg transition-colors duration-300"
           >
             {link.text}
           </Link>

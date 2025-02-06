@@ -1,19 +1,12 @@
 import Image from "next/image";
-
-export type Product = {
-    id: number;
-    name: string;
-    category: string;
-    description: string;
-    image: string;
-}
+import { Product } from "@/types/product";
 
 export default function ProductCard({ product }: { product: Product }) {
     const { name, category, description, image } = product;
     return (
         <article className="w-full rounded-md border-2 border-black/10 shadow-sm group hover:cursor-pointer overflow-hidden hover:border-azul-light transition-colors duration-300">
             {/* Image */}
-            <div className="relative w-full h-[30vh] group-hover:scale-110  transition-transform duration-300">
+            <div className="relative w-full h-[300px] group-hover:scale-110  transition-transform duration-300">
                 <Image 
                     src={image}
                     alt={name}

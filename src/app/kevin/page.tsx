@@ -1,5 +1,8 @@
 import NavBar from "@/components/nav/NavBar";
-import ProductCard, { Product } from "@/components/product/ProductCard";
+import ProductCard from "@/components/product/ProductCard";
+import ProductCardDetail from "@/components/product/ProductCardDetail";
+import { Product } from "@/types/product";
+
 
 export default function PageKevin() {
 
@@ -7,7 +10,7 @@ export default function PageKevin() {
         {
             id: 1,
             name: "Oxido de Magnesio",
-            description: "Description",
+            description: "Lorem ipsum dolor, sit amet consectetur adipisicing elit. Expedita id tempora dolorum ipsa tempore, magnam, inventore, molestias quaerat placeat nisi ab praesentium ullam natus optio aliquam distinctio beatae recusandae rem.",
             category: "Avicolas y Agropecuarios",
             image: "/imagen.jpg"
         },
@@ -28,13 +31,19 @@ export default function PageKevin() {
     ]
 
     return (
-        <section>
+        <>
             <NavBar />
-            <div className="mt-20 grid grid-cols-2 lg:grid-cols-3 gap-4 p-8">
-                {products.map((product, index) => (
-                    <ProductCard key={index} product={product} />
-                ))}
-            </div>
-        </section>
+            <section className="px-8">
+                <div className="mt-20 grid grid-cols-2 lg:grid-cols-3 gap-4">
+                    {products.map((product, index) => (
+                        <ProductCard key={index} product={product} />
+                    ))}
+                </div>
+                <div className="py-52">
+                    <ProductCardDetail product={products[0]} />
+                </div>
+            </section>
+        </>
+        
     )
 }

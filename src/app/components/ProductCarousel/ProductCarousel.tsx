@@ -76,7 +76,7 @@ const products: Product[] = [
 export default function ProductCarousel() {
   const [[page, direction], setPage] = useState([0, 0]);
   const [widthsize, setWidthsize] = useState(0);
-  const itemsPerPage = widthsize > 1024 ? 3 : 1;
+  const itemsPerPage = widthsize > 1024 ? 3 : widthsize > 768 ? 2 : 1;
   const imageIndex = wrap(0, products.length, page * itemsPerPage);
 
   useEffect(() => {
@@ -128,7 +128,7 @@ export default function ProductCarousel() {
             }}
             className="absolute w-full h-full"
           >
-            <div className="grid lg:grid-cols-3 grid-cols-1 gap-6 h-full  place-items-center">
+            <div className="grid lg:grid-cols-3 grid-cols-1 md:grid-cols-2 gap-6 h-full  place-items-center">
               {visibleProducts.map((product, i) => (
                 <ProductCard
                   key={product.id}

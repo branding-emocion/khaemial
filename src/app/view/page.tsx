@@ -2,6 +2,7 @@ import React from "react";
 import Footer from "../components/Footer";
 import ProductCarousel from "../components/ProductCarousel/ProductCarousel";
 import Cart from "../components/Cart/Cart";
+import ProductList from "../components/ProductList";
 
 function Page() {
   return (
@@ -11,6 +12,7 @@ function Page() {
       </header>{" "}
       <Footer></Footer>
       <ProductCarousel></ProductCarousel>
+      <ProductList></ProductList>
     </div>
   );
 }

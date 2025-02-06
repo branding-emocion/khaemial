@@ -63,7 +63,7 @@ export default function MobileMenu({
           <Link
             href={link.href}
             key={index}
-            className="text-[#374151] transition-all hover:text-[#374151]/45 font-semibold px-4 py-4 border-b border-black/10 text-lg"
+            className="text-[#374151] transition-all hover:text-azul-light font-semibold px-4 py-4 border-b border-black/10 text-lg"
           >
             {link.text}
           </Link>

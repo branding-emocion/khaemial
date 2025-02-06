@@ -80,8 +80,8 @@ export default function ProductCarousel() {
   const imageIndex = wrap(0, products.length, page * itemsPerPage);
 
   useEffect(() => {
+    setWidthsize(window.innerWidth); // inicializar el state con el tamaño de la ventana, el evento resize no se dispara hasta modificar la ventana.
     window.addEventListener("resize", () => {
-      console.log(window.innerWidth);
       setWidthsize(window.innerWidth);
     });
   }, []);
@@ -147,14 +147,14 @@ export default function ProductCarousel() {
         className="absolute left-0 top-1/2 -translate-y-1/2 w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center hover:bg-gray-50 transition-colors"
         onClick={() => paginate(-1)}
       >
-        <FaArrowLeft className="w-6 h-6 text-gray-600" />
+        <FaArrowLeft className="w-6 h-6 text-azul-light" />
       </button>
 
       <button
         className="absolute right-0 top-1/2 -translate-y-1/2 w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center hover:bg-gray-50 transition-colors"
         onClick={() => paginate(1)}
       >
-        <FaArrowRight className="w-6 h-6 text-gray-600" />
+        <FaArrowRight className="w-6 h-6 text-azul-light" />
       </button>
 
       <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2">

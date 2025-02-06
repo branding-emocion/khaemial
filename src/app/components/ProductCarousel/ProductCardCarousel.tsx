@@ -27,9 +27,7 @@ export function ProductCard({
           />
         </div>
         <h3 className="text-lg font-semibold text-center mb-2">{name}</h3>
-        <p className="dark:text-gray-300 text-gray-700 text-center mb-4">
-          {formula}
-        </p>
+        <p className="text-gray-800 text-center mb-4">{formula}</p>
         <button className="w-full bg-azul-light hover:bg-azul-dark text-white py-2">
           Ver más
         </button>

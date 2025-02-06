@@ -54,28 +54,28 @@ export default function Footer() {
                   href="#"
                   className="hover:text-blue-300 transition-colors"
                 >
-                  <FaTiktok className="w-6 h-6 text-azul-light hover:scale-105 transition-transform" />
+                  <FaTiktok className="w-6 h-6 text-[#B3DAF9] hover:scale-105 transition-transform" />
                   <span className="sr-only">TikTok</span>
                 </Link>
                 <Link
                   href="#"
                   className="hover:text-blue-300 transition-colors"
                 >
-                  <FaXTwitter className="w-6 h-6 text-azul-light hover:scale-105 transition-transform" />
+                  <FaXTwitter className="w-6 h-6 text-[#B3DAF9] hover:scale-105 transition-transform" />
                   <span className="sr-only">Twitter</span>
                 </Link>
                 <Link
                   href="#"
                   className="hover:text-blue-300 transition-colors"
                 >
-                  <FaFacebook className="w-6 h-6 text-azul-light hover:scale-105 transition-transform" />
+                  <FaFacebook className="w-6 h-6 text-[#B3DAF9] hover:scale-105 transition-transform" />
                   <span className="sr-only">Facebook</span>
                 </Link>
                 <Link
                   href="#"
                   className="hover:text-blue-300 transition-colors"
                 >
-                  <FaInstagram className="w-6 h-6 text-azul-light hover:scale-105 transition-transform" />
+                  <FaInstagram className="w-6 h-6 text-[#B3DAF9] hover:scale-105 transition-transform" />
                   <span className="sr-only">Instagram</span>
                 </Link>
               </div>

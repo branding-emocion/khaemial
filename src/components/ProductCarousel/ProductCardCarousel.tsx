@@ -16,7 +16,9 @@ export function ProductCard({
   isBigger,
 }: ProductCardProps) {
   return (
-    <div className={`w-full max-w-[300px] ${isBigger ? "scale-[1.20]" : ""}`}>
+    <div
+      className={`w-full max-w-[300px] hover:scale-[1.10] transition-transform`}
+    >
       <div className="p-6 flex flex-col items-center">
         <div className="relative w-48 h-48 mb-4">
           <Image

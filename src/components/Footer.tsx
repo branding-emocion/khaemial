@@ -40,7 +40,7 @@ export default function Footer() {
             />
             <div className="w-full h-full flex items-center justify-center">
               <p className="text-sm italic max-w-md text-white/70">
-                "El éxito Comienza desde que empiezas a pensar que sí puedes"
+                "El éxito comienza desde que empiezas a pensar que sí puedes"
               </p>
             </div>
           </div>

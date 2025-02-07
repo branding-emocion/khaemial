@@ -1,7 +1,10 @@
-import Image from "next/image";
+// import Image from "next/image";
+
+import { motion } from "framer-motion";
 import ServicesCartItem from "@/components/ServicesCart/ServicesCartItem";
 import ProductCarousel from "@/components/ProductCarousel/ProductCarousel";
 import HeroSection from "@/components/page/heroSection";
+import AnimatedServicesCard from "@/components/page/animatedServicesCard";
 
 export default function Home() {
   const services = [
@@ -26,17 +29,20 @@ export default function Home() {
     <section>
       <HeroSection />
 
-      <section className="bg-azul h-3/4 p-12">
-        <h1 className="flex items-center justify-center text-3xl font-semibold text-blanquito">
-          Nuestros Servicios
-        </h1>
-        <p className="flex items-center justify-center p-4 text-blanquito">
-          Soportadas en una gestión eficiente y un equipo especializado
-        </p>
+      <section className="bg-azul h-screen flex flex-col items-center justify-center p-10 gap-4">
+        <div className="flex flex-col items-center">
+          <h1 className="text-3xl font-semibold text-blanquito">
+            Nuestros Servicios
+          </h1>
+          <br />
+          <p className="text-blanquito">
+            Soportadas en una gestión eficiente y un equipo especializado
+          </p>
+        </div>
         <div className="p-8 flex items-center justify-center">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
             {services.map((service, index) => (
-              <ServicesCartItem
+              <AnimatedServicesCard
                 title={service.title}
                 description={service.description}
                 key={index}

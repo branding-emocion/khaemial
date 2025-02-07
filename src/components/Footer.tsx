@@ -24,7 +24,7 @@ export default function Footer() {
                 Servicios
               </Link>
               <Link href="#" className="hover:text-blue-300 transition-colors">
-                Contact
+                Contacto
               </Link>
             </nav>
           </div>

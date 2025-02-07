@@ -17,7 +17,7 @@ export default function NavBar() {
     { href: "/", text: "Inicio" },
     { href: "/productos", text: "Productos" },
     { href: "/nosotros", text: "Nosotros" },
-    { href: "/servicios", text: "Servicios" },
+    { href: "/#Servicios", text: "Servicios" },
     { href: "/contacto", text: "Contacto" },
   ];
 
@@ -29,12 +29,13 @@ export default function NavBar() {
           className="flex font-bold gap-2 items-center text-azul-masDark text-lg md:text-xl"
         >
           <Image
-            src="/dark_favicon.webp"
+            src="/khemia_logotipo_dark.png"
             alt="Khemia Industrial Logo"
-            width={40}
-            height={40}
+            width={200}
+            height={20}
+            className="hover:scale-105 transition-transform"
           />
-          <p>Khemia Industrial</p>
+          {/* <p>Khemia Industrial</p> */}
         </Link>
 
         {/* Desktop Navigation */}

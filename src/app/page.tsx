@@ -1,6 +1,7 @@
 import Image from "next/image";
 import ServicesCartItem from "@/components/ServicesCart/ServicesCartItem";
 import ProductCarousel from "@/components/ProductCarousel/ProductCarousel";
+import HeroSection from "@/components/page/heroSection";
 
 export default function Home() {
   const services = [
@@ -23,18 +24,7 @@ export default function Home() {
 
   return (
     <section>
-      <section className="w-full h-[calc(100vh-64px)] flex items-center justify-center relative bg-gradient-to-b from-white to-blue-100">
-        <div className="absolute">
-          <h1 className="text-7xl">Seguridad</h1>
-          <h1 className="text-7xl">Garantizada</h1>
-        </div>
-        <Image
-          src="/hero_main.png"
-          alt="hero khemia image"
-          width={500}
-          height={500}
-        />
-      </section>
+      <HeroSection />
 
       <section className="bg-azul h-3/4 p-12">
         <h1 className="flex items-center justify-center text-3xl font-semibold text-blanquito">

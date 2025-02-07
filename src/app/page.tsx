@@ -1,10 +1,7 @@
 // import Image from "next/image";
-
-import { motion } from "framer-motion";
-import ServicesCartItem from "@/components/ServicesCart/ServicesCartItem";
 import ProductCarousel from "@/components/ProductCarousel/ProductCarousel";
-import HeroSection from "@/components/page/heroSection";
-import AnimatedServicesCard from "@/components/page/animatedServicesCard";
+import HeroSection from "@/components/page/HeroSection";
+import AnimatedServicesCard from "@/components/page/AnimatedServicesCard";
 
 export default function Home() {
   const services = [
@@ -29,7 +26,10 @@ export default function Home() {
     <section>
       <HeroSection />
 
-      <section className="bg-azul h-screen flex flex-col items-center justify-center p-10 gap-4">
+      <section
+        id="Servicios"
+        className="bg-azul h-screen flex flex-col items-center justify-center p-10 gap-4"
+      >
         <div className="flex flex-col items-center">
           <h1 className="text-3xl font-semibold text-blanquito">
             Nuestros Servicios
@@ -56,14 +56,18 @@ export default function Home() {
         <div className="flex flex-col gap-2 items-center">
           <h1 className="text-3xl font-bold">Productos Destacados</h1>
           <p className="text-gray-600">
-            Descubre nuestra selección de productos premiuum
+            Descubre nuestra selección de productos premium.
           </p>
         </div>
-        <div className="flex justify-end">
-          <button className="text-azul-light">Ver todos los productos</button>
+        <br />
+        <div className="flex md:justify-end justify-center">
+          <button className="text-azul-light px-4 py-2 rounded-full hover:bg-azul-light hover:text-blanquito transition-colors">
+            Ver todos los productos
+          </button>
         </div>
         <ProductCarousel />
       </section>
+      {/* <FloatingRivas></FloatingRivas> */}
     </section>
   );
 }

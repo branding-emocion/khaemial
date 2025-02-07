@@ -1,7 +1,6 @@
 "use client";
 import { LinkMenu } from "@/types/linksMenu";
 import CarritoIcon from "@/ux/icons/CarritoIcon";
-import KhemiaIcon from "@/ux/icons/KhemiaIcon";
 import Link from "next/link";
 import { useState } from "react";
 import MobileMenu from "./MobileMenu";

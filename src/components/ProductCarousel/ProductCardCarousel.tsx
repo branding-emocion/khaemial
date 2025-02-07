@@ -24,7 +24,9 @@ export function ProductCard({
           <Image
             src={image || "/placeholder.svg"}
             alt={name}
-            fill
+            // fill
+            width={200}
+            height={200}
             className="object-contain"
           />
         </div>

@@ -2,16 +2,17 @@
 
 import { motion } from "framer-motion";
 import Image from "next/image";
+import Button from "../Button/Button";
 
 export default function HeroSection() {
   return (
     <section className="w-full h-[calc(100vh-64px)] relative bg-gradient-to-b from-white to-blue-100 overflow-hidden">
-      <div className="w-full items-center justify-end hidden lg:flex">
+      <div className="w-full h-full items-center justify-between hidden lg:flex px-10">
         {/* Left text */}
-        <div>
+        <div className="flex flex-col items-center">
           <motion.div
             initial={{ opacity: 0, x: "-100vw" }}
-            animate={{ opacity: 1, x: "5vw" }}
+            animate={{ opacity: 1, x: "0vw" }}
             transition={{
               duration: 1.5,
               ease: "easeOut",
@@ -38,7 +39,7 @@ export default function HeroSection() {
           {/* Right text */}
           <motion.div
             initial={{ opacity: 0, x: "100vw" }}
-            animate={{ opacity: 1, x: "5vw" }}
+            animate={{ opacity: 1, x: "0vw" }}
             transition={{
               duration: 1.0,
               ease: "easeOut",
@@ -61,6 +62,18 @@ export default function HeroSection() {
               Garantizada
             </motion.h1>
           </motion.div>
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{
+              duration: 1.0,
+              ease: "easeOut",
+              delay: 1.8,
+            }}
+            className="flex mt-10"
+          >
+            <Button text="Compra Ahora"></Button>
+          </motion.div>
         </div>
 
         {/* Center image */}
@@ -71,7 +84,7 @@ export default function HeroSection() {
             duration: 2,
             delay: 0.8,
           }}
-          className="w-full max-w-[200px] sm:max-w-[300px] md:max-w-[400px] lg:max-w-[500px] mx-auto"
+          className="w-full max-w-[200px] sm:max-w-[300px] md:max-w-[400px] lg:max-w-[500px] mx-auto "
         >
           <motion.div
             animate={{
@@ -140,6 +153,18 @@ export default function HeroSection() {
           >
             Garantizada
           </motion.h1>
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{
+              duration: 1.0,
+              ease: "easeOut",
+              delay: 1.8,
+            }}
+            className="flex mt-10"
+          >
+            <Button text="Compra Ahora"></Button>
+          </motion.div>
         </div>
       </div>
     </section>

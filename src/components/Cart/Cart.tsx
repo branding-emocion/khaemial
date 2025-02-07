@@ -5,6 +5,8 @@ import { IoIosCloseCircleOutline } from "react-icons/io";
 import { CartItem } from "./CartItem";
 import { useState } from "react";
 import { get } from "http";
+import { useCart } from "@/hooks/use-cart";
+import { add } from "three/tsl";
 
 interface Product {
   id: string;
@@ -14,24 +16,27 @@ interface Product {
 }
 
 export default function Cart() {
-  const [items, setItems] = useState<Product[]>([
-    { id: "1", name: "Hipoclorito de Sodio", price: 29.99, quantity: 1 },
-    { id: "2", name: "Potassium Nitrate", price: 19.99, quantity: 1 },
-  ]);
+  const { items, removeAll, removeProduct, removeDirectProduct, addProduct } =
+    useCart();
+
+  // const [items, setItems] = useState<Product[]>([
+  //   { id: "1", name: "Hipoclorito de Sodio", price: 29.99, quantity: 1 },
+  //   { id: "2", name: "Potassium Nitrate", price: 19.99, quantity: 1 },
+  // ]);
 
   const [isOpen, setIsOpen] = useState(false);
 
-  const updateQuantity = (id: string, newQuantity: number) => {
-    setItems(
-      items.map((item) =>
-        item.id === id ? { ...item, quantity: newQuantity } : item
-      )
-    );
-  };
+  // const updateQuantity = (id: string, newQuantity: number) => {
+  //   setItems(
+  //     items.map((item) =>
+  //       item.id === id ? { ...item, quantity: newQuantity } : item
+  //     )
+  //   );
+  // };
 
-  const removeItem = (id: string) => {
-    setItems(items.filter((item) => item.id !== id));
-  };
+  // const removeItem = (id: string) => {
+  //   setItems(items.filter((item) => item.id !== id));
+  // };
 
   const total = items.reduce(
     (sum, item) => sum + item.price * item.quantity,
@@ -43,7 +48,7 @@ export default function Cart() {
     <>
       <button
         onClick={() => setIsOpen(true)}
-        className="relative p-2 hover:shadow-lg rounded-full"
+        className="fixed top-2 z-10 p-2 hover:shadow-lg rounded-full"
       >
         <FaShoppingCart className="h-6 w-6 text-azul" />
         {items.length > 0 && (
@@ -87,9 +92,10 @@ export default function Cart() {
               <div key={item.id}>
                 {" "}
                 <CartItem
-                  {...item}
-                  onUpdateQuantity={updateQuantity}
-                  onRemove={removeItem}
+                  product={item}
+                  onUpdateQuantity={addProduct}
+                  onDecreaseQuantity={removeProduct}
+                  onRemove={removeDirectProduct}
                 />{" "}
               </div>
             ))}

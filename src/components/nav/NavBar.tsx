@@ -5,13 +5,11 @@ import Link from "next/link";
 import { useState } from "react";
 import MobileMenu from "./MobileMenu";
 import Image from "next/image";
+import Cart from "../Cart/Cart";
 
 export default function NavBar() {
   const [isOpen, setIsOpen] = useState(false);
 
-  const openTrolley = () => {
-    alert("Trolley not working yet :c");
-  };
   const links: LinkMenu[] = [
     { href: "/", text: "Inicio" },
     { href: "/productos", text: "Productos" },
@@ -50,9 +48,10 @@ export default function NavBar() {
               </Link>
             ))}
           </div>
-          <button onClick={openTrolley}>
+          {/* <button onClick={openTrolley}>
             <CarritoIcon size={24} color={"#1A237E"} />
-          </button>
+          </button> */}
+          <Cart></Cart>
         </nav>
 
         {/* Mobile Navigation */}
@@ -84,9 +83,10 @@ export default function NavBar() {
               </svg>
             )}
           </button>
-          <button onClick={openTrolley}>
+          {/* <button onClick={openTrolley}>
             <CarritoIcon size={24} color={"#1A237E"} />
-          </button>
+          </button> */}
+          <Cart></Cart>
         </div>
 
         {/* Mobile Menu */}

@@ -41,7 +41,7 @@ export function CartItem({
         >
           <FaMinus className="w-4 h-4 hover:scale-110 " />
         </button>
-        <span className="w-8 text-center">{product.quantity}</span>
+        <span className="w-8 text-center">{product.cantidad}</span>
         <button
           // variant="outline"
           // size="icon"

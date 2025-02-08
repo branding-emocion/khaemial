@@ -6,4 +6,5 @@ export type ProductCart = {
   category: string;
   image: string;
   quantity: number;
+  cantidad: number;
 };

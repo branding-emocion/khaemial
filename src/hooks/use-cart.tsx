@@ -25,23 +25,24 @@ export const useCart = create(
           //si el producto ya existe, aumentamos la cantidad
           const newProducts = currentProducts.map((product) =>
             product.id === productItem.id
-              ? { ...product, quantity: product.quantity + 1 }
+              ? { ...product, cantidad: product.cantidad + 1 }
               : product
           );
           set({ items: newProducts });
         } else {
           //si el producto no existe, lo agregamos al array
+          productItem.cantidad = 1;
           set({ items: [...currentProducts, productItem] });
         }
       },
       removeProduct: (id: number) => {
         const productExist = get().items.find((product) => product.id === id);
         if (!productExist) return;
-        if (productExist.quantity > 1) {
+        if (productExist.cantidad > 1) {
           set({
             items: get().items.map((product) =>
               product.id === id
-                ? { ...product, quantity: product.quantity - 1 }
+                ? { ...product, cantidad: product.cantidad - 1 }
                 : product
             ),
           });

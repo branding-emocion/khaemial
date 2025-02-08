@@ -4,51 +4,40 @@ import { FaShoppingCart } from "react-icons/fa";
 import { IoIosCloseCircleOutline } from "react-icons/io";
 import { CartItem } from "./CartItem";
 import { useState } from "react";
-import { get } from "http";
 import { useCart } from "@/hooks/use-cart";
-import { add } from "three/tsl";
-
-interface Product {
-  id: string;
-  name: string;
-  price: number;
-  quantity: number;
-}
-
+import Link from "next/link";
+import { Product } from "@/types/product";
+import { phoneNumber } from "@/data/const";
 export default function Cart() {
   const { items, removeAll, removeProduct, removeDirectProduct, addProduct } =
     useCart();
 
   // const [items, setItems] = useState<Product[]>([
-  //   { id: "1", name: "Hipoclorito de Sodio", price: 29.99, quantity: 1 },
-  //   { id: "2", name: "Potassium Nitrate", price: 19.99, quantity: 1 },
+  //   { id: "1", name: "Hipoclorito de Sodio", price: 29.99, cantidad: 1 },
+  //   { id: "2", name: "Potassium Nitrate", price: 19.99, cantidad: 1 },
   // ]);
-
   const [isOpen, setIsOpen] = useState(false);
-
-  // const updateQuantity = (id: string, newQuantity: number) => {
-  //   setItems(
-  //     items.map((item) =>
-  //       item.id === id ? { ...item, quantity: newQuantity } : item
-  //     )
-  //   );
-  // };
-
-  // const removeItem = (id: string) => {
-  //   setItems(items.filter((item) => item.id !== id));
-  // };
-
   const total = items.reduce(
-    (sum, item) => sum + item.price * item.quantity,
+    (sum, item) => sum + item.price * item.cantidad,
     0
   );
-  const totalProducts = items.reduce((sum, item) => sum + item.quantity, 0);
+  const totalProducts = items.reduce((sum, item) => sum + item.cantidad, 0);
 
+  // Generar el texto del mensaje
+  const message = `¡Hola KhemiaBot! %0A%0A  Aquí está mi pedido  :%0A%0A${items
+    .map(
+      (item) =>
+        `- ${item.name} - (x${item.cantidad}) : $${item.price * item.cantidad}`
+    )
+    .join(
+      "%0A"
+    )}%0A%0ACantidad de productos: ${totalProducts}%0A%0ATotal del Pedido: $${total}`;
+  const encodedMessage = encodeURIComponent(message);
   return (
     <>
       <button
         onClick={() => setIsOpen(true)}
-        className="fixed top-2 z-10 p-2 hover:shadow-lg rounded-full"
+        className="relative p-2 hover:shadow-lg rounded-full"
       >
         <FaShoppingCart className="h-6 w-6 text-azul" />
         {items.length > 0 && (
@@ -107,65 +96,26 @@ export default function Cart() {
               <span>Total</span>
               <span>${total.toFixed(2)}</span>
             </div>
-            <button className="w-full py-2 px-4 bg-azul-light hover:bg-azul-contrast text-white rounded-md">
-              Finalizar Compra
-            </button>
+            <br />
+            <div className="flex gap-4">
+              <button
+                className="w-full py-2 px-4 bg-red-500 hover:bg-red-800 text-white rounded-md"
+                onClick={removeAll}
+              >
+                Limpiar Todo
+              </button>
+              <Link
+                href={`https://wa.me/${phoneNumber}?text=${message}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full py-2 px-4 bg-azul-light hover:bg-azul-contrast text-white rounded-md"
+              >
+                Cotizar Compra
+              </Link>
+            </div>
           </div>
         </div>
       </div>
     </>
   );
 }
-// return (
-//   <Sheet>
-//     {" "}
-//     <SheetTrigger asChild>
-//       {" "}
-//       <Button variant="ghost" size="icon" className="relative">
-//         {" "}
-//         <ShoppingCart className="h-6 w-6 text-[#14294A]" />{" "}
-//         {items.length > 0 && (
-//           <span className="absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full bg-[#14294A] text-xs text-white">
-//             {" "}
-//             {items.length}{" "}
-//           </span>
-//         )}{" "}
-//       </Button>{" "}
-//     </SheetTrigger>{" "}
-//     <SheetContent className="w-[400px]">
-//       {" "}
-//       <SheetHeader>
-//         {" "}
-//         <SheetTitle>Carrito de Compras</SheetTitle>{" "}
-//       </SheetHeader>{" "}
-//       <div className="flex flex-col gap-4">
-//         {" "}
-//         <div className="flex-1 overflow-auto py-4">
-//           {" "}
-//           {items.map((item) => (
-//             <div key={item.id}>
-//               {" "}
-//               <CartItem
-//                 {...item}
-//                 onUpdateQuantity={updateQuantity}
-//                 onRemove={removeItem}
-//               />{" "}
-//               <Separator />{" "}
-//             </div>
-//           ))}{" "}
-//         </div>{" "}
-//         <div className="space-y-4">
-//           {" "}
-//           <div className="flex items-center justify-between text-lg font-semibold">
-//             {" "}
-//             <span>Total</span> <span>${total.toFixed(2)}</span>{" "}
-//           </div>{" "}
-//           <Button className="w-full bg-[#14294A] hover:bg-[#14294A]/90">
-//             {" "}
-//             Finalizar Compra{" "}
-//           </Button>{" "}
-//         </div>{" "}
-//       </div>{" "}
-//     </SheetContent>{" "}
-//   </Sheet>
-// );

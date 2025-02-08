@@ -46,7 +46,7 @@ export default function EmailSend() {
     <div className="flex flex-col items-center gap-4 p-8 bg-white rounded-lg shadow-md">
       <h1 className="text-2xl font-semibold">Enviar Correo</h1>
       <input
-        type="text"
+        type="email"
         placeholder="Para:"
         onChange={(e) => setInfo({ ...info, to: e.target.value })} //copia el estado y actualiza el campo to
         className="p-2 w-full max-w-md rounded border border-gray-300"

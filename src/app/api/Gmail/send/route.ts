@@ -10,18 +10,6 @@ interface EmailRequest {
 }
 export async function POST(req: Request) {
   try {
-    const body: EmailRequest = await req.json();
-    if (!body.to || !body.subject || !body.message) {
-      return NextResponse.json(
-        { error: "Faltan campos requeridos" },
-        { status: 400 }
-      );
-    }
-    const mensaje = {
-      to: body.to,
-      subject: body.subject,
-      message: body.message,
-    };
     const fetchAccessToken = async () => {
       const cookieStore = await cookies();
       const accessToken = cookieStore.get("google_access_token");
@@ -29,7 +17,11 @@ export async function POST(req: Request) {
 
       if (!accessToken) {
         console.error("Missing access token");
-        return;
+        return NextResponse.json({
+          success: false,
+          tipo: "error",
+          message: "Usuario no autenticado, falta token de acceso",
+        });
       }
       if (!refreshToken) {
         console.error("Missing refresh token");
@@ -42,7 +34,19 @@ export async function POST(req: Request) {
     };
 
     fetchAccessToken();
-
+    const body: EmailRequest = await req.json();
+    if (!body.to || !body.subject || !body.message) {
+      return NextResponse.json({
+        success: false,
+        tipo: "error",
+        message: "Faltan datos",
+      });
+    }
+    const mensaje = {
+      to: body.to,
+      subject: body.subject,
+      message: body.message,
+    };
     const gmail = google.gmail({ version: "v1", auth: oauth2Client });
 
     const rawMessage = createMail(mensaje.to, mensaje.subject, mensaje.message);

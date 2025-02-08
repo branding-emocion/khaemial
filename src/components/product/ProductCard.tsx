@@ -18,8 +18,8 @@ export default function ProductCard({ product }: { product: Product }) {
             {/* Content */}
             <div className="px-4 py-6 flex flex-col items-start gap-1">
                 <h2 className="text-base md:text-xl font-semibold hover:text-azul-light transition-colors duration-300">{name}</h2>
-                <p className="text-gray-700 text-sm md:text-base">{category}</p>
-                <button className="py-3 font-semibold text-sm md:text-base">
+                <p className="text-gray-700 text-sm text-muted-foreground">{category}</p>
+                <button className="mt-4 py-2 font-semibold text-sm w-full bg-azul-light text-white">
                     Ver Detalles →
                 </button>
             </div>

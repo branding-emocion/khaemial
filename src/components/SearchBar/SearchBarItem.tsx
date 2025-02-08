@@ -7,6 +7,9 @@ interface SearchBarProps {
 }
 
 export default function SearchBar({ onSearch }: SearchBarProps) {
+  
+  
+  
   return (
     <div className="w-full flex items-center justify-center">
       <div className="relative w-full max-w-2xl mx-auto px-4">

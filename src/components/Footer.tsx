@@ -32,7 +32,7 @@ export default function Footer() {
           {/* Center Column */}
           <div className="flex flex-col items-center text-center">
             <Image
-              src="/khemia_logo.webp"
+              src="/khemia_logotype.webp"
               alt="Khemia Industrial Logo"
               width={200}
               height={60}

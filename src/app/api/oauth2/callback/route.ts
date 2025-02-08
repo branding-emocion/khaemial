@@ -45,10 +45,10 @@ export async function GET(req: Request) {
         sameSite: "lax",
         maxAge: 60 * 60 * 24 * 7, // Ejemplo: 7 días
       });
+      console.log("Refresh token saved");
     }
-
     // Redirige al usuario a una página específica después de guardar las cookies
-    return NextResponse.redirect(new URL("/daniel", req.url));
+    return NextResponse.redirect(new URL("/send", req.url)); // Redirige a la página /daniel después de guardar las cookies de acceso. req.url contiene la URL actual
   } catch (e: any) {
     console.error("Failed to exchange code for tokens:", e);
     return new Response("Failed to exchange code for tokens: " + e.message, {

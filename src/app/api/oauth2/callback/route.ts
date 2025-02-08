@@ -20,7 +20,7 @@ export async function GET(req: Request) {
   try {
     // Intercambia el código por tokens de acceso y refresco
     const { tokens } = await oauth2Client.getToken(code);
-
+    console.log("token:", tokens);
     // Guarda el token de acceso en una cookie
     const cookieStore = await cookies();
     cookieStore.set({

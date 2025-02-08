@@ -3,8 +3,7 @@ import React from "react";
 
 export default function Page() {
   return (
-    <div>
-      Pagina de envio de email
+    <div className="grid place-items-center h-[calc(100vh-4rem)]">
       <EmailSend></EmailSend>
     </div>
   );

@@ -6,6 +6,7 @@ export default function GmailApi() {
   const getAuthUrl = () => {
     const authUrl = oauth2Client.generateAuthUrl({
       access_type: "offline", // Permite obtener un refresh token
+      prompt: "consent", // <-- Fuerza la pantalla de consentimiento cada vez
       scope: SCOPES,
     });
     return authUrl;

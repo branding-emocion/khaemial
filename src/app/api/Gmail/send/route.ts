@@ -25,11 +25,20 @@ export async function POST(req: Request) {
     const fetchAccessToken = async () => {
       const cookieStore = await cookies();
       const accessToken = cookieStore.get("google_access_token");
+      const refreshToken = cookieStore.get("google_refresh_token");
+
       if (!accessToken) {
         console.error("Missing access token");
         return;
       }
-      oauth2Client.setCredentials({ access_token: accessToken.value });
+      if (!refreshToken) {
+        console.error("Missing refresh token");
+        return;
+      }
+      oauth2Client.setCredentials({
+        access_token: accessToken.value,
+        refresh_token: refreshToken.value,
+      });
     };
 
     fetchAccessToken();

@@ -4,8 +4,6 @@ import HeroSection from "@/components/page/HeroSection";
 import AnimatedServicesCard from "@/components/page/AnimatedServicesCard";
 import ProductList from "@/components/ProductList";
 import TechAssistantSection from "@/components/page/TechAssistantSection";
-import GmailApi from "@/components/page/EmailServices/GmailApi";
-
 export default function Home() {
   const services = [
     {
@@ -73,7 +71,6 @@ export default function Home() {
         <ProductCarousel />
         <div className="my-32"></div>
         <TechAssistantSection />
-        <GmailApi></GmailApi>
         {/* <ProductList></ProductList> */}
       </section>
       {/* <FloatingRivas></FloatingRivas> */}

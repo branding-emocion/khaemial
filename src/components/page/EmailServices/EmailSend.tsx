@@ -7,7 +7,7 @@ type Data = {
   message: string;
 };
 export default function EmailSend() {
-  const [data, setData] = useState<Data>({ tipo: "", message: "" });
+  const [data, setData] = useState<Data>();
   const [info, setInfo] = useState({
     to: "",
     subject: "",
@@ -15,6 +15,7 @@ export default function EmailSend() {
   });
   const { toast } = useToast();
   useEffect(() => {
+    if (!data) return;
     toast({
       title: data.tipo,
       description: data.message,
@@ -47,7 +48,7 @@ export default function EmailSend() {
       <input
         type="text"
         placeholder="Para:"
-        onChange={(e) => setInfo({ ...info, to: e.target.value })}
+        onChange={(e) => setInfo({ ...info, to: e.target.value })} //copia el estado y actualiza el campo to
         className="p-2 w-full max-w-md rounded border border-gray-300"
       />
       <input

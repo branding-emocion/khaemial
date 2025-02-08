@@ -7,7 +7,7 @@ import { useState } from "react";
 import { useCart } from "@/hooks/use-cart";
 import Link from "next/link";
 import { Product } from "@/types/product";
-import { phoneNumber } from "@/data/const";
+import { phoneNumber } from "@/utils/consts";
 export default function Cart() {
   const { items, removeAll, removeProduct, removeDirectProduct, addProduct } =
     useCart();

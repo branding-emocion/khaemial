@@ -4,8 +4,6 @@ import { FaShoppingCart } from "react-icons/fa";
 import { IoIosCloseCircleOutline } from "react-icons/io";
 import { CartItem } from "./CartItem";
 import { useState } from "react";
-import { get } from "http";
-
 interface Product {
   id: string;
   name: string;

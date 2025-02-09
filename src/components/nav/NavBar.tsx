@@ -2,7 +2,7 @@
 import { LinkMenu } from "@/types/linksMenu";
 import CarritoIcon from "@/ux/icons/CarritoIcon";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import MobileMenu from "./MobileMenu";
 import Image from "next/image";
 

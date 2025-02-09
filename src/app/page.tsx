@@ -27,22 +27,21 @@ export default function Home() {
   return (
     <section>
       <HeroSection />
-
       <section
         id="Servicios"
-        className="bg-azul h-screen flex flex-col items-center justify-center p-10 gap-4"
+        className="bg-azul h-screen flex flex-col items-center justify-center p-10 md:gap-4 gap-2"
       >
         <div className="flex flex-col items-center">
-          <h1 className="md:text-5xl text-3xl font-bold text-blanquito">
+          <h1 className="md:text-5xl sm:text-3xl text-2xl font-bold text-blanquito">
             Nuestros Servicios
           </h1>
-          <br />
-          <p className="text-blanquito text-center">
+          <br className="md:block hidden" />
+          <p className="text-blanquito text-center md:text-base text-sm md:mt-0 mt-1">
             Soportadas en una gestión eficiente y un equipo especializado
           </p>
         </div>
         <div className="p-8 flex items-center justify-center">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
+          <div className="grid grid-cols-1 md:grid-cols-3 md:gap-10 gap-6">
             {services.map((service, index) => (
               <AnimatedServicesCard
                 title={service.title}
@@ -53,7 +52,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-      {/* ya me fui :p att: kevin  <3tqm*/}
       <section className="py-32 lg:px-10 md:px-5 px-4 w-full">
         <div className="flex flex-col gap-2 items-center">
           <h1 className="lg:text-5xl font-bold text-azul text-3xl text-center">

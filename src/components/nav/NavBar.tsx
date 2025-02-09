@@ -21,17 +21,14 @@ export default function NavBar() {
   return (
     <header className="sticky top-0 z-50 w-full border-b border-black/10 bg-white">
       <div className="flex h-16 items-center justify-between sm:px-10 px-5 md:px-20">
-        <Link
-          href="/"
-          className="flex font-bold gap-2 items-center text-azul-masDark text-lg md:text-xl"
-        >
+        <Link href="/" className="flex justify-center items-center">
           <Image
             src="/khemia_logotipo_dark.png"
             alt="Khemia Industrial Logo"
-            width={200}
+            width={180}
             height={20}
             priority={true}
-            className="hover:scale-105 transition-transform"
+            className="hover:scale-105 transition-transform border-2"
           />
           {/* <p>Khemia Industrial</p> */}
         </Link>

@@ -1,21 +1,21 @@
-import { FaWhatsapp, FaEnvelope, FaPhone , FaCheckCircle     } from "react-icons/fa";
+import { FaWhatsapp, FaEnvelope, FaPhone, FaCheckCircle } from "react-icons/fa";
 
 interface ButtonProps {
   text: string;
-  type?: "whatsapp" | "email" | "phone" | "contactenos" | "cotizar";
+  type?: "whatsapp" | "email" | "phone" | "contactenos" | "cotizar" | "default";
   className?: string;
   onClick?: () => void;
 }
 
 export default function Button({
   text,
-  type = "whatsapp",
+  type = "default",
   className = "",
   onClick,
 }: ButtonProps) {
   // Define colores e íconos según el tipo
   const buttonStyles: Record<
-    "whatsapp" | "email" | "phone" | "contactenos" | "cotizar",
+    "whatsapp" | "email" | "phone" | "contactenos" | "cotizar" | "default",
     { backgroundColor: string; icon: React.ReactNode }
   > = {
     whatsapp: {
@@ -31,17 +31,22 @@ export default function Button({
       icon: <FaPhone className="h-5 w-5" />,
     },
     contactenos: {
-        backgroundColor: "#06426F", // azul.light
-        icon: <FaPhone className="h-5 w-5" />,
+      backgroundColor: "#06426F", // azul.light
+      icon: <FaPhone className="h-5 w-5" />,
     },
     cotizar: {
-        backgroundColor: "#1188E9", // azul.light
-        icon: <FaCheckCircle     className="h-5 w-5" />,
+      backgroundColor: "#1188E9", // azul.light
+      icon: <FaCheckCircle className="h-5 w-5" />,
+    },
+    default: {
+      backgroundColor: "#1188E9",
+      icon: null,
     },
   };
 
   // Obtén estilos e ícono según el tipo o usa un valor predeterminado
-  const { backgroundColor, icon } = buttonStyles[type as keyof typeof buttonStyles];
+  const { backgroundColor, icon } =
+    buttonStyles[type as keyof typeof buttonStyles];
 
   return (
     <button

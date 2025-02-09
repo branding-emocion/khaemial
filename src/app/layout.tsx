@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Mona_Sans } from "next/font/google";
 import "./globals.css";
 import NavBar from "@/components/nav/NavBar";
+import Footer from "@/components/Footer";
 const monaSans = Mona_Sans({
   subsets: ["latin"],
 });
@@ -20,9 +21,8 @@ export default function RootLayout({
     <html lang="en">
       <body className={`${monaSans.className} antialiased`}>
         <NavBar />
-        <main>
-          {children}
-        </main>
+        <main className="">{children}</main>
+        <Footer />
       </body>
     </html>
   );

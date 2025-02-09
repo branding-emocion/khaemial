@@ -24,7 +24,7 @@ export default function Footer() {
                 Servicios
               </Link>
               <Link href="#" className="hover:text-blue-300 transition-colors">
-                Contact
+                Contacto
               </Link>
             </nav>
           </div>
@@ -32,7 +32,7 @@ export default function Footer() {
           {/* Center Column */}
           <div className="flex flex-col items-center text-center">
             <Image
-              src="/khemia_logo.webp"
+              src="/khemia_logotype.webp"
               alt="Khemia Industrial Logo"
               width={200}
               height={60}
@@ -40,7 +40,7 @@ export default function Footer() {
             />
             <div className="w-full h-full flex items-center justify-center">
               <p className="text-sm italic max-w-md text-white/70">
-                "El éxito Comienza desde que empiezas a pensar que sí puedes"
+                "El éxito comienza desde que empiezas a pensar que sí puedes"
               </p>
             </div>
           </div>

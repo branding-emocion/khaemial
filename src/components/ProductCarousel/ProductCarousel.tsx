@@ -2,105 +2,54 @@
 
 import { motion, AnimatePresence } from "framer-motion";
 import { FaArrowLeft, FaArrowRight } from "react-icons/fa";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { ProductCard } from "./ProductCardCarousel";
-import { Product } from "@/types/product";
-
-const products: Product[] = [
-  {
-    id: 1,
-    name: "Producto 1",
-    category: "Ácido Fosfórico",
-    description: "Ácido Fosfórico 85% de alta pureza",
-    image: "/product_image.webp",
-  },
-  {
-    id: 2,
-    name: "ACIDO FOSFORICO 85%",
-    category: "Ácido Fosfórico",
-    description: "Ácido Fosfórico 85% de alta pureza",
-    image: "/product_image.webp",
-  },
-  {
-    id: 3,
-    name: "ACIDO FOSFORICO 85%",
-    category: "Ácido Fosfórico",
-    description: "Ácido Fosfórico 85% de alta pureza",
-    image: "/product_image.webp",
-  },
-  {
-    id: 4,
-    name: "Producto 4",
-    category: "Ácido Fosfórico",
-    description: "Ácido Fosfórico 85% de alta pureza",
-    image: "/product_image.webp",
-  },
-  {
-    id: 5,
-    name: "ACIDO FOSFORICO 85%",
-    category: "Ácido Fosfórico",
-    description: "Ácido Fosfórico 85% de alta pureza",
-    image: "/product_image.webp",
-  },
-  {
-    id: 6,
-    name: "ACIDO FOSFORICO 85%",
-    category: "Ácido Fosfórico",
-    description: "Ácido Fosfórico 85% de alta pureza",
-    image: "/product_image.webp",
-  },
-  {
-    id: 7,
-    name: "Producto 7",
-    category: "Ácido Fosfórico",
-    description: "Ácido Fosfórico 85% de alta pureza",
-    image: "/product_image.webp",
-  },
-  {
-    id: 8,
-    name: "ACIDO FOSFORICO 85%",
-    category: "Ácido Fosfórico",
-    description: "Ácido Fosfórico 85% de alta pureza",
-    image: "/product_image.webp",
-  },
-  {
-    id: 9,
-    name: "ACIDO FOSFORICO 85%",
-    category: "Ácido Fosfórico",
-    description: "Ácido Fosfórico 85% de alta pureza",
-    image: "/product_image.webp",
-  },
-];
-
+import { ProductCart } from "@/types/productCart";
 export default function ProductCarousel() {
+  const [products, setProducts] = useState<ProductCart[]>([]);
   const [[page, direction], setPage] = useState([0, 0]);
   const [widthsize, setWidthsize] = useState(0);
-  const itemsPerPage = widthsize > 1024 ? 3 : 1;
+  const itemsPerPage = widthsize > 1024 ? 3 : widthsize > 768 ? 2 : 1;
   const imageIndex = wrap(0, products.length, page * itemsPerPage);
+  const [isLoading, setIsLoading] = useState(true); // Nuevo estado para carga
 
   useEffect(() => {
-    setWidthsize(window.innerWidth); // inicializar el state con el tamaño de la ventana, el evento resize no se dispara hasta modificar la ventana.
-    window.addEventListener("resize", () => {
-      setWidthsize(window.innerWidth);
-    });
+    const fetchData = async () => {
+      try {
+        const response = await fetch("/products.json");
+        const data = await response.json();
+        setProducts(data);
+      } catch (error) {
+        console.error("Error fetching products:", error);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    const handleResize = () => setWidthsize(window.innerWidth);
+
+    fetchData();
+    setWidthsize(window.innerWidth);
+    window.addEventListener("resize", handleResize);
+
+    return () => window.removeEventListener("resize", handleResize); // Limpieza
   }, []);
 
   const paginate = (newDirection: number) => {
     setPage([page + newDirection, newDirection]);
   };
 
-  // Create a wrapped array of visible products
-  const visibleProducts = [...Array(itemsPerPage)].map((_, i) => {
-    const productIndex = wrap(0, products.length, imageIndex + i);
-    return products[productIndex];
-  });
+  const visibleProducts = useMemo(() => {
+    if (!products.length) return [];
+    return Array.from({ length: itemsPerPage }).map((_, i) => {
+      const productIndex = wrap(0, products.length, imageIndex + i);
+      return products[productIndex];
+    });
+  }, [products, itemsPerPage, imageIndex]); // Memoizar para mejor rendimiento
 
   return (
     <div className="relative w-full max-w-6xl mx-auto px-12 py-12">
       <div className="relative h-[500px] w-full overflow-hidden">
-        {/* Fade effect overlays */}
-        {/* <div className="absolute top-0 left-0 w-12 h-full bg-gradient-to-r from-white dark:from-black to-transparent z-10 "></div>
-        <div className="absolute top-0 right-0 w-12 h-full bg-gradient-to-l from-white dark:from-black to-transparent z-10 "></div> */}
         <AnimatePresence initial={false} custom={direction}>
           <motion.div
             key={page}
@@ -127,13 +76,11 @@ export default function ProductCarousel() {
             }}
             className="absolute w-full h-full"
           >
-            <div className="grid lg:grid-cols-3 grid-cols-1 gap-6 h-full  place-items-center">
+            <div className="grid lg:grid-cols-3 grid-cols-1 md:grid-cols-2 gap-6 h-full  place-items-center">
               {visibleProducts.map((product, i) => (
                 <ProductCard
-                  key={product.id}
-                  name={product.name}
-                  formula={product.description}
-                  image={product.image}
+                  key={product?.id || i} // Usar ID único o índice como fallback
+                  product={product}
                   isBigger={widthsize > 1024 ? i === 1 : true}
                 />
               ))}
@@ -199,7 +146,7 @@ const variants = {
 
 // Utility functions
 const wrap = (min: number, max: number, v: number) => {
-  // asegura que el valor v esté dentro del rango min y max
+  if (max <= min) return min; // Evitar división por cero
   const rangeSize = max - min;
   return ((((v - min) % rangeSize) + rangeSize) % rangeSize) + min;
 };

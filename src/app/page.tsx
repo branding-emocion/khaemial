@@ -2,6 +2,8 @@
 import ProductCarousel from "@/components/ProductCarousel/ProductCarousel";
 import HeroSection from "@/components/page/HeroSection";
 import AnimatedServicesCard from "@/components/page/AnimatedServicesCard";
+import ProductList from "@/components/ProductList";
+import TechAssistantSection from "@/components/page/TechAssistantSection";
 
 export default function Home() {
   const services = [
@@ -31,7 +33,7 @@ export default function Home() {
         className="bg-azul h-screen flex flex-col items-center justify-center p-10 gap-4"
       >
         <div className="flex flex-col items-center">
-          <h1 className="text-3xl font-semibold text-blanquito">
+          <h1 className="md:text-5xl text-3xl font-bold text-blanquito">
             Nuestros Servicios
           </h1>
           <br />
@@ -54,8 +56,10 @@ export default function Home() {
       {/* ya me fui :p att: kevin  <3tqm*/}
       <section className="py-32 px-10 w-full">
         <div className="flex flex-col gap-2 items-center">
-          <h1 className="text-3xl font-bold">Productos Destacados</h1>
-          <p className="text-gray-600">
+          <h1 className="lg:text-5xl font-bold text-azul text-3xl">
+            Productos Destacados
+          </h1>
+          <p className="text-gray-600 md:text-lg text-base">
             Descubre nuestra selección de productos premium.
           </p>
         </div>
@@ -66,6 +70,9 @@ export default function Home() {
           </button>
         </div>
         <ProductCarousel />
+        <div className="my-32"></div>
+        <TechAssistantSection />
+        {/* <ProductList></ProductList> */}
       </section>
       {/* <FloatingRivas></FloatingRivas> */}
     </section>

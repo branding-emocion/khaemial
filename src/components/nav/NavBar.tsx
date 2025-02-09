@@ -5,13 +5,11 @@ import Link from "next/link";
 import { useState } from "react";
 import MobileMenu from "./MobileMenu";
 import Image from "next/image";
+import Cart from "../Cart/Cart";
 
 export default function NavBar() {
   const [isOpen, setIsOpen] = useState(false);
 
-  const openTrolley = () => {
-    alert("Trolley not working yet :c");
-  };
   const links: LinkMenu[] = [
     { href: "/", text: "Inicio" },
     { href: "/productos", text: "Productos" },
@@ -22,7 +20,7 @@ export default function NavBar() {
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-black/10 bg-white">
-      <div className="flex h-16 items-center justify-between px-10 md:px-20">
+      <div className="flex h-16 items-center justify-between sm:px-10 px-5 md:px-20">
         <Link
           href="/"
           className="flex font-bold gap-2 items-center text-azul-masDark text-lg md:text-xl"
@@ -30,9 +28,10 @@ export default function NavBar() {
           <Image
             src="/khemia_logotipo_dark.png"
             alt="Khemia Industrial Logo"
-            width={200}
+            width={220}
             height={20}
-            className="hover:scale-105 transition-transform"
+            priority={true}
+            className="hover:scale-105 transition-transform w-auto h-auto"
           />
           {/* <p>Khemia Industrial</p> */}
         </Link>
@@ -50,9 +49,10 @@ export default function NavBar() {
               </Link>
             ))}
           </div>
-          <button onClick={openTrolley}>
+          {/* <button onClick={openTrolley}>
             <CarritoIcon size={24} color={"#1A237E"} />
-          </button>
+          </button> */}
+          <Cart></Cart>
         </nav>
 
         {/* Mobile Navigation */}
@@ -84,9 +84,10 @@ export default function NavBar() {
               </svg>
             )}
           </button>
-          <button onClick={openTrolley}>
+          {/* <button onClick={openTrolley}>
             <CarritoIcon size={24} color={"#1A237E"} />
-          </button>
+          </button> */}
+          <Cart></Cart>
         </div>
 
         {/* Mobile Menu */}

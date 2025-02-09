@@ -37,7 +37,7 @@ export default function Home() {
             Nuestros Servicios
           </h1>
           <br />
-          <p className="text-blanquito">
+          <p className="text-blanquito text-center">
             Soportadas en una gestión eficiente y un equipo especializado
           </p>
         </div>
@@ -54,12 +54,12 @@ export default function Home() {
         </div>
       </section>
       {/* ya me fui :p att: kevin  <3tqm*/}
-      <section className="py-32 px-10 w-full">
+      <section className="py-32 lg:px-10 md:px-5 px-4 w-full">
         <div className="flex flex-col gap-2 items-center">
-          <h1 className="lg:text-5xl font-bold text-azul text-3xl">
+          <h1 className="lg:text-5xl font-bold text-azul text-3xl text-center">
             Productos Destacados
           </h1>
-          <p className="text-gray-600 md:text-lg text-base">
+          <p className="text-gray-600 md:text-lg text-base text-center">
             Descubre nuestra selección de productos premium.
           </p>
         </div>

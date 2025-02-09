@@ -48,7 +48,7 @@ export default function ProductCarousel() {
   }, [products, itemsPerPage, imageIndex]); // Memoizar para mejor rendimiento
 
   return (
-    <div className="relative w-full max-w-6xl mx-auto px-12 py-12">
+    <div className="relative w-full max-w-6xl mx-auto px-4 py-12">
       <div className="relative h-[500px] w-full overflow-hidden">
         <AnimatePresence initial={false} custom={direction}>
           <motion.div
@@ -76,7 +76,7 @@ export default function ProductCarousel() {
             }}
             className="absolute w-full h-full"
           >
-            <div className="grid lg:grid-cols-3 grid-cols-1 md:grid-cols-2 gap-6 h-full  place-items-center">
+            <div className="grid lg:grid-cols-3 grid-cols-1 md:grid-cols-2 md:gap-6 h-full  place-items-center">
               {visibleProducts.map((product, i) => (
                 <ProductCard
                   key={product?.id || i} // Usar ID único o índice como fallback
@@ -90,14 +90,14 @@ export default function ProductCarousel() {
       </div>
 
       <button
-        className="absolute left-0 top-1/2 -translate-y-1/2 w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center hover:bg-gray-50 transition-colors"
+        className="absolute left-0 top-1/2 -translate-y-1/2 w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center hover:bg-gray-50 transition-colors z-10"
         onClick={() => paginate(-1)}
       >
         <FaArrowLeft className="w-6 h-6 text-azul-light" />
       </button>
 
       <button
-        className="absolute right-0 top-1/2 -translate-y-1/2 w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center hover:bg-gray-50 transition-colors"
+        className="absolute right-0 top-1/2 -translate-y-1/2 w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center hover:bg-gray-50 transition-colors z-10"
         onClick={() => paginate(1)}
       >
         <FaArrowRight className="w-6 h-6 text-azul-light" />

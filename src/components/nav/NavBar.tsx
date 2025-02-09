@@ -28,10 +28,10 @@ export default function NavBar() {
           <Image
             src="/khemia_logotipo_dark.png"
             alt="Khemia Industrial Logo"
-            width={220}
+            width={200}
             height={20}
             priority={true}
-            className="hover:scale-105 transition-transform w-auto h-auto"
+            className="hover:scale-105 transition-transform"
           />
           {/* <p>Khemia Industrial</p> */}
         </Link>

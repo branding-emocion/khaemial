@@ -15,28 +15,38 @@ export default function MobileMenu({
   links,
   onClose,
 }: MobileMenuProps) {
-
   const sidebarRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const handleClickOutsite = (event: MouseEvent) => {
-      if (sidebarRef.current && !sidebarRef.current.contains(event.target as Node)) {
+      if (
+        sidebarRef.current &&
+        !sidebarRef.current.contains(event.target as Node)
+      ) {
         onClose();
       }
-    }
-    
+    };
+
     if (isOpen) {
       document.addEventListener("mousedown", handleClickOutsite);
     }
 
     return () => {
       document.removeEventListener("mousedown", handleClickOutsite);
-    }
-  }, [open, onClose]);
+    };
+  }, [isOpen, onClose]);
 
   return (
-    <div className={`fixed inset-0 z-50 ${isOpen ? "pointer-events-auto" : "pointer-events-none"}`}>
-      <div className={`absolute inset-0 bg-black transition-opacity duration-500 ${isOpen ? "opacity-50" : "opacity-0"}`}></div>
+    <div
+      className={`fixed inset-0 z-50 ${
+        isOpen ? "pointer-events-auto" : "pointer-events-none"
+      }`}
+    >
+      <div
+        className={`absolute inset-0 bg-black transition-opacity duration-500 ${
+          isOpen ? "opacity-50" : "opacity-0"
+        }`}
+      ></div>
       <div
         ref={sidebarRef}
         className={`absolute top-0 right-0 w-[300px] sm:w-[400px] h-full bg-white shadow-lg transform transition-transform duration-500 ease-in-out ${
@@ -46,7 +56,10 @@ export default function MobileMenu({
         <div className="">
           <div className="p-4 flex justify-between items-center">
             <h2 className="text-xl font-semibold">Menu</h2>
-            <button onClick={onClose} className="text-gray-500 hover:text-gray-700">
+            <button
+              onClick={onClose}
+              className="text-gray-500 hover:text-gray-700"
+            >
               <FaExpandAlt className="h-5 w-5" />
             </button>
           </div>

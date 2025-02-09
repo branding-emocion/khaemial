@@ -28,7 +28,7 @@ export default function NavBar() {
             width={180}
             height={20}
             priority={true}
-            className="hover:scale-105 transition-transform border-2"
+            className="hover:scale-105 transition-transform "
           />
           {/* <p>Khemia Industrial</p> */}
         </Link>

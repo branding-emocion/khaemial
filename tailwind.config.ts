@@ -21,7 +21,7 @@ export default {
           masDark: "#1A237E",
         },
       },
-    },
+    }
   },
   plugins: [],
 } satisfies Config;

@@ -16,28 +16,28 @@
     {
       "id": 3,
       "name": "Wireless Headphones",
-      "category": "Accessories",
+      "category": "Electronics",
       "description": "Noise-canceling wireless headphones with long battery life.",
       "image": "/imagen.jpg"
     },
     {
       "id": 4,
       "name": "Mechanical Keyboard",
-      "category": "Accessories",
+      "category": "Electronics",
       "description": "RGB backlit mechanical keyboard with customizable keys.",
       "image":"/imagen.jpg"
     },
     {
       "id": 5,
       "name": "Gaming Mouse",
-      "category": "Accessories",
+      "category": "Electronics",
       "description": "Ergonomic gaming mouse with programmable buttons.",
       "image": "/imagen.jpg"
     },
     {
       "id": 6,
       "name": "Smartwatch",
-      "category": "Wearables",
+      "category": "Electronics",
       "description": "Water-resistant smartwatch with health tracking features.",
       "image":"/imagen.jpg"
     }

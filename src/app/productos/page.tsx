@@ -95,8 +95,8 @@ export default function PageProductos() {
                             >
                                 <IoGridOutline
                                     size={20}
-                                    className={`text-gray-400 ${
-                                        viewMode === "grid" ? "text-azul-dark" : ""
+                                    className={` ${
+                                        viewMode === "grid" ? "text-azul-dark" : "text-gray-400"
                                     }`}
                                 />
                             </button>
@@ -106,8 +106,8 @@ export default function PageProductos() {
                             >
                                 <FaList 
                                     size={20} 
-                                    className={`text-gray-400 ${
-                                        viewMode === "list" ? "text-azul-dark" : ""
+                                    className={`${
+                                        viewMode === "list" ? "text-azul-dark" : "text-gray-400"
                                     }`}
                                 />
                             </button>

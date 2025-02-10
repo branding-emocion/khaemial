@@ -1,4 +1,7 @@
+"use client"
+import React, { useTransition } from "react";
 import { Button } from "../ui/button";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "../ui/select";
 
 interface Category {
   id: string;
@@ -16,7 +19,25 @@ export default function CategoryButtons({
   selectedCategory,
   onSelectedCategory,
 }: CategoryButtonsProps) {
-  return (
+
+  const [isPending, startTransition] = useTransition()
+
+  const SelectComponent = () => (
+    <Select value={selectedCategory} onValueChange={(value) => startTransition(() => onSelectedCategory(value))}>
+      <SelectTrigger className="w-full">
+        <SelectValue placeholder="Select a category" />
+      </SelectTrigger>
+      <SelectContent>
+        {categories.map((category) => (
+          <SelectItem key={category.id} value={category.id}>
+            {category.label}
+          </SelectItem>
+        ))}
+      </SelectContent>
+    </Select>
+  )
+
+  const ButtonRow = () => (
     <div className="flex gap-2">
       {categories.map((category) => (
         <Button
@@ -36,4 +57,15 @@ export default function CategoryButtons({
       ))}
     </div>
   );
+
+  return (
+    <>
+      <div className="md:hidden">
+        <SelectComponent />
+      </div>
+      <div className="hidden md:block">
+        <ButtonRow />
+      </div>
+    </>
+  )
 }

@@ -5,8 +5,6 @@ interface SearchInputProps {
     onChange: (value: string) => void;
 }
 
-
-
 export default function SearchInput({ value, onChange }: SearchInputProps) {
   return (
     <div className="relative mt-6">

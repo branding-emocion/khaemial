@@ -1,4 +1,3 @@
-import Image from "next/image";
 import ProductCardHorizontal from "./ProductCardHorizonal";
 
 interface Product {

@@ -23,7 +23,6 @@ export default function ProductGrid({ products }: ProductGridProps) {
             name: product.name,
             category: product.category,
             image: product.image,
-            description: "",
           }}
         />
       ))}

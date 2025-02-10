@@ -1,11 +1,11 @@
 "use client";
 import { LinkMenu } from "@/types/linksMenu";
 import CarritoIcon from "@/ux/icons/CarritoIcon";
-import KhemiaIcon from "@/ux/icons/KhemiaIcon";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import MobileMenu from "./MobileMenu";
 import { FaShoppingCart, FaBars } from "react-icons/fa";
+import Image from "next/image";
 
 export default function NavBar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -26,6 +26,7 @@ export default function NavBar() {
   const openTrolley = () => {
     alert("Trolley not working yet :c");
   };
+  
   const links: LinkMenu[] = [
     { href: "/", text: "Inicio" },
     { href: "/productos", text: "Productos" },
@@ -35,14 +36,18 @@ export default function NavBar() {
   ];
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-black/10 bg-white shadow-sm">
-      <div className="flex h-16 items-center justify-between px-10 md:px-20">
-        <Link
-          href="/"
-          className="flex font-bold gap-2 items-center text-azul-light text-lg md:text-xl"
-        >
-          <KhemiaIcon size={32} color={"#1188E9"} />
-          <p>Khemia Industrial</p>
+    <header className="sticky top-0 z-50 w-full border-b border-black/10 bg-white">
+      <div className="flex h-16 items-center justify-between sm:px-10 px-5 md:px-20">
+        <Link href="/" className="flex justify-center items-center">
+          <Image
+            src="/khemia_logotipo_dark.png"
+            alt="Khemia Industrial Logo"
+            width={180}
+            height={20}
+            priority={true}
+            className="hover:scale-105 transition-transform "
+          />
+          {/* <p>Khemia Industrial</p> */}
         </Link>
 
         {/* Desktop Navigation */}

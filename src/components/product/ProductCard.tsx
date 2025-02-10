@@ -1,7 +1,7 @@
 import Image from "next/image";
-import { Product } from "@/types/product";
+import { ProductCart } from "@/types/productCart";
 
-export default function ProductCard({ product }: { product: Product }) {
+export default function ProductCard({ product }: { product: ProductCart }) {
     const { name, category, description, image } = product;
     return (
         <article className="w-full rounded-md border-2 border-black/10 shadow-sm group hover:cursor-pointer overflow-hidden hover:border-azul-light transition-colors duration-300 flex flex-col">

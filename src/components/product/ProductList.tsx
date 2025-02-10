@@ -21,7 +21,6 @@ export default function ProductList({ products }: ProductListProps) {
                     category: product.category,
                     name: product.name,
                     image: product.image,
-                    description: "",
                 }} />
             ))}
         </div>

@@ -7,9 +7,25 @@ export default function Footer() {
   return (
     <footer className="bg-azul text-white py-12">
       <div className="container mx-auto px-4">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 md:gap-8 gap-10 mb-8">
+          {/* Center Column */}
+          <div className="order-1 md:order-2 flex flex-col items-center text-center">
+            <Image
+              src="/khemia_logotype.webp"
+              alt="Khemia Industrial Logo"
+              width={200}
+              height={60}
+              className="mb-4"
+            />
+            <div className="w-full h-full flex items-center justify-center">
+              <p className="text-sm italic max-w-md text-white/70">
+                "El éxito comienza desde que empiezas a pensar que sí puedes"
+              </p>
+            </div>
+          </div>
+
           {/* Left Column */}
-          <div>
+          <div className="order-2 md:order-1">
             <h3 className="font-semibold text-xl mb-4 text-center">
               Relacionados
             </h3>
@@ -24,29 +40,13 @@ export default function Footer() {
                 Servicios
               </Link>
               <Link href="#" className="hover:text-blue-300 transition-colors">
-                Contact
+                Contacto
               </Link>
             </nav>
           </div>
 
-          {/* Center Column */}
-          <div className="flex flex-col items-center text-center">
-            <Image
-              src="/khemia_logo.webp"
-              alt="Khemia Industrial Logo"
-              width={200}
-              height={60}
-              className="mb-4"
-            />
-            <div className="w-full h-full flex items-center justify-center">
-              <p className="text-sm italic max-w-md text-white/70">
-                "El éxito Comienza desde que empiezas a pensar que sí puedes"
-              </p>
-            </div>
-          </div>
-
           {/* Right Column */}
-          <div className="flex flex-col items-center ">
+          <div className="order-3 flex flex-col items-center ">
             <h3 className="font-semibold text-xl mb-4">Conecta con Nosotros</h3>
             <div className=" w-full h-full flex items-center justify-center">
               <div className="flex space-x-4 justify-center ">

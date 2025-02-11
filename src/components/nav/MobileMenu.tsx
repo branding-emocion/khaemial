@@ -65,7 +65,7 @@ export default function MobileMenu({
           </div>
           <nav className="space-y-4 flex flex-col ">
             {links.map((link, index) => (
-              <MobileLink key={index} href={link.href} text={link.text} />
+              <MobileLink onClose={onClose} key={index} href={link.href} text={link.text} />
             ))}
           </nav>
         </div>
@@ -74,11 +74,12 @@ export default function MobileMenu({
   );
 }
 
-function MobileLink({ href, text }: LinkMenu) {
+function MobileLink({ href, text, onClose }: LinkMenu & { onClose: () => void }) {
   return (
     <Link
       href={href}
       className="text-[#374151] hover:text-azul-light text-base font-semibold px-4 py-4 border-b border-black/10  transition-colors duration-300"
+      onClick={onClose}
     >
       {text}
     </Link>

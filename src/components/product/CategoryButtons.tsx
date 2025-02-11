@@ -1,0 +1,71 @@
+"use client"
+import React, { useTransition } from "react";
+import { Button } from "../ui/button";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "../ui/select";
+
+interface Category {
+  id: string;
+  label: string;
+}
+
+interface CategoryButtonsProps {
+  categories: Category[];
+  selectedCategory: string;
+  onSelectedCategory: (id: string) => void;
+}
+
+export default function CategoryButtons({
+  categories,
+  selectedCategory,
+  onSelectedCategory,
+}: CategoryButtonsProps) {
+
+  const [isPending, startTransition] = useTransition()
+
+  const SelectComponent = () => (
+    <Select value={selectedCategory} onValueChange={(value) => startTransition(() => onSelectedCategory(value))}>
+      <SelectTrigger className="w-full">
+        <SelectValue placeholder="Select a category" />
+      </SelectTrigger>
+      <SelectContent>
+        {categories.map((category) => (
+          <SelectItem key={category.id} value={category.id}>
+            {category.label}
+          </SelectItem>
+        ))}
+      </SelectContent>
+    </Select>
+  )
+
+  const ButtonRow = () => (
+    <div className="flex gap-2">
+      {categories.map((category) => (
+        <Button
+          key={category.id}
+          variant="ghost"
+          className={`
+            whitespace-nowrap relative
+            ${
+            selectedCategory === category.id
+                ? "text-primary font-medium after:absolute after:bottom-[-9px] after:left-0 after:right-0 after:h-[2px] after:bg-azul"
+                : "text-muted-foreground"
+            }`}
+          onClick={() => onSelectedCategory(category.id)}
+        >
+          {category.label}
+        </Button>
+      ))}
+    </div>
+  );
+
+  return (
+    <>
+      <div className="md:hidden">
+        <SelectComponent />
+      </div>
+      <div className="hidden md:block">
+        <ButtonRow />
+      </div>
+    </>
+  )
+}

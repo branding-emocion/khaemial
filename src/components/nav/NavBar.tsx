@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import MobileMenu from "./MobileMenu";
 import { FaShoppingCart, FaBars } from "react-icons/fa";
 import Image from "next/image";
+import Cart from "../Cart/Cart";
 
 export default function NavBar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -23,10 +24,6 @@ export default function NavBar() {
     };
   }, []);
 
-  const openTrolley = () => {
-    alert("Trolley not working yet :c");
-  };
-  
   const links: LinkMenu[] = [
     { href: "/", text: "Inicio" },
     { href: "/productos", text: "Productos" },
@@ -57,12 +54,8 @@ export default function NavBar() {
               <NavLink key={index} href={link.href} text={link.text} />
             ))}
           </div>
-          <button
-            className="hover:bg-gray-100 p-2 rounded-md transition-colors duration-300"
-            onClick={openTrolley}
-          >
-            <FaShoppingCart className="w-5 h-5 text-gray-700 transition-colors duration-300" />
-          </button>
+          {/* <FaShoppingCart className="w-5 h-5 text-gray-700 transition-colors duration-300" /> */}
+          <Cart></Cart>
         </nav>
 
         {/* Mobile Navigation */}
@@ -73,12 +66,8 @@ export default function NavBar() {
           >
             <FaBars className="w-5 h-5 text-gray-700 transition-colors duration-300" />
           </button>
-          <button
-            className="hover:bg-gray-100 p-2 rounded-md transition-colors duration-300"
-            onClick={openTrolley}
-          >
-            <FaShoppingCart className="w-5 h-5 text-gray-700 transition-colors duration-300" />
-          </button>
+          {/* <FaShoppingCart className="w-5 h-5 text-gray-700 transition-colors duration-300" /> */}
+          <Cart></Cart>
         </div>
 
         {/* Mobile Menu */}

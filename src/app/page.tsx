@@ -4,7 +4,6 @@ import HeroSection from "@/components/page/HeroSection";
 import AnimatedServicesCard from "@/components/page/AnimatedServicesCard";
 import ProductList from "@/components/ProductList";
 import TechAssistantSection from "@/components/page/TechAssistantSection";
-
 export default function Home() {
   const services = [
     {

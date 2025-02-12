@@ -1,6 +1,6 @@
 "use client";
 
-import { ProductCart } from "@/types/productCart";
+import { ProductCart } from "@/types/productNew";
 import CarritoIcon from "@/ux/icons/CarritoIcon";
 import Image from "next/image";
 
@@ -19,7 +19,7 @@ export default function ProductCardDetail({
     <article className="md:flex gap-10 items-center">
       <div className="relative w-full min-h-[400px] md:w-[50%]">
         <Image
-          src={image}
+          src={image || "/images.jpg"}
           alt={name}
           layout="fill"
           objectFit="cover"

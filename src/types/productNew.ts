@@ -38,4 +38,8 @@ export type PresentacionType =
   | "Tableta"
   | string;
 
-export type AplicacionType = "Nutriente" | "Limpiador" | "Tratamientos" | string;
+export type AplicacionType =
+  | "Nutriente"
+  | "Limpiador"
+  | "Tratamientos"
+  | string;

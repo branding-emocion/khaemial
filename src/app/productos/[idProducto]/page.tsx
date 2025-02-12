@@ -52,7 +52,7 @@ async function DetailProduct({ params }: { params: Params }) {
         return (
             <section>
                 <ProductHeader 
-                    title={`Resultados de búsqueda de: ${productName}`} 
+                    title={`Resultados de búsqueda de: ${params.idProducto}`} 
                     name={`Resultados de búsqueda de: ${productName}`} 
                     />
                 <div className="flex flex-col items-center justify-center p-10">

@@ -1,6 +1,6 @@
 "use client";
 
-import { ProductNew } from "@/types/newProduct";
+import { ProductNew } from "@/types/productNew";
 import CarritoIcon from "@/ux/icons/CarritoIcon";
 import { FaFileAlt, FaSearch } from "react-icons/fa";
 import Image from "next/image";

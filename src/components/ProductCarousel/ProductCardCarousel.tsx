@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { useCart } from "@/hooks/use-cart";
-import { ProductCart } from "@/types/productCart";
+import { ProductCart } from "@/types/product";
 // import { Button } from "@/components/ui/button";
 // import { Card, CardContent } from "@/components/ui/card";
 
@@ -9,7 +9,7 @@ interface ProductCardProps {
   isBigger?: boolean;
 }
 
-export function ProductCard({ product, isBigger }: ProductCardProps) {
+export function ProductCardCarousel({ product, isBigger }: ProductCardProps) {
   const { addProduct } = useCart();
   return (
     <div

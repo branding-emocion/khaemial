@@ -1,7 +1,6 @@
-import { ProductCart } from "@/types/productCart";
+import { ProductCart } from "@/types/product";
 import { createJSONStorage, persist } from "zustand/middleware";
 import { create } from "zustand";
-import { storage } from "three/tsl";
 interface CartStore {
   items: ProductCart[];
   addProduct: (productItem: ProductCart) => void; //colocamos void para indicar que es una funcion que no retorna nada
@@ -22,27 +21,27 @@ export const useCart = create(
         ); //buscamos si el producto ya existe
 
         if (productExist) {
-          //si el producto ya existe, aumentamos la cantidad
+          //si el producto ya existe, aumentamos la quantity
           const newProducts = currentProducts.map((product) =>
             product.id === productItem.id
-              ? { ...product, cantidad: product.cantidad + 1 }
+              ? { ...product, quantity: product.quantity + 1 }
               : product
           );
           set({ items: newProducts });
         } else {
           //si el producto no existe, lo agregamos al array
-          productItem.cantidad = 1;
+          productItem.quantity = 1;
           set({ items: [...currentProducts, productItem] });
         }
       },
       removeProduct: (id: number) => {
         const productExist = get().items.find((product) => product.id === id);
         if (!productExist) return;
-        if (productExist.cantidad > 1) {
+        if (productExist.quantity > 1) {
           set({
             items: get().items.map((product) =>
               product.id === id
-                ? { ...product, cantidad: product.cantidad - 1 }
+                ? { ...product, quantity: product.quantity - 1 }
                 : product
             ),
           });

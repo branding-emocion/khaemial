@@ -1,0 +1,187 @@
+"use client";
+
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { type QuoteFormValues, quoteFormSchema } from "@/types/quote-form";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from "@/components/ui/form";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Button } from "@/components/ui/button";
+import CartList from "./CartList";
+
+interface QuoteModalProps {
+  isOpen: boolean;
+  onClose: () => void;
+  onSubmit: (data: QuoteFormValues) => void;
+  message: string;
+  total?: number;
+}
+
+export default function FromModal({
+  isOpen,
+  onClose,
+  onSubmit,
+  message,
+  total,
+}: QuoteModalProps) {
+  const form = useForm<QuoteFormValues>({
+    resolver: zodResolver(quoteFormSchema),
+    defaultValues: {
+      fullName: "",
+      documentNumber: "",
+      email: "",
+      phone: "",
+      volume: "",
+      details: "",
+    },
+  });
+
+  const handleFormSubmit = (e: any) => {
+    e.preventDefault();
+    onSubmit(form.getValues());
+    form.reset();
+  };
+
+  return (
+    <Dialog
+      open={isOpen}
+      onOpenChange={() => {
+        onClose();
+        form.reset();
+      }}
+    >
+      <DialogContent className="xl:max-w-[1200px] lg:max-w-[900px] md:max-w-[750px] max-w-[75%] h-5/6 overflow-auto">
+        <DialogHeader>
+          <div className="flex items-center justify-between">
+            <DialogTitle className="text-xl font-semibold">
+              Cotizar Producto
+            </DialogTitle>
+          </div>
+        </DialogHeader>
+        <div className="grid md:grid-cols-2 grid-cols-1 gap-4 p-4">
+          <Form {...form}>
+            <form onSubmit={handleFormSubmit} className="space-y-4">
+              <FormField
+                control={form.control}
+                name="fullName"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel className="">
+                      Nombre Completo | Razón Social
+                    </FormLabel>
+                    <FormControl>
+                      <Input {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                name="documentNumber"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>DNI | RUC (Solo números)</FormLabel>
+                    <FormControl>
+                      <Input type="number" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <div className="grid md:grid-cols-2 grid-cols-1 gap-4">
+                <FormField
+                  control={form.control}
+                  name="email"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Email (Requerido)</FormLabel>
+                      <FormControl>
+                        <Input type="email" {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name="phone"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Teléfono (Requerido)</FormLabel>
+                      <FormControl>
+                        <Input type="tel" {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              </div>
+              {/* <FormField
+              control={form.control}
+              name="volume"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Volumen (Requerido)</FormLabel>
+                  <FormControl>
+                    <Input {...field} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            /> */}
+              <FormField
+                control={form.control}
+                name="details"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Detalles sobre tu requerimiento</FormLabel>
+                    <FormControl>
+                      <Textarea
+                        placeholder="Cantidad, formato..."
+                        className="resize-none"
+                        {...field}
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <Button
+                type="submit"
+                className="w-full bg-azul-light hover:bg-azul-contrast"
+              >
+                Enviar
+              </Button>
+            </form>
+          </Form>
+          <div className="flex flex-col justify-between">
+            <div className="text-lg font-semibold text-center">
+              Resumen de Compra
+            </div>
+            <div className="overflow-auto h-96">
+              <CartList></CartList>
+            </div>
+            <div className="flex items-center justify-between text-lg font-semibold">
+              <span>Total</span>
+              <span>S/. {total && total.toFixed(2)}</span>
+            </div>
+          </div>
+        </div>
+      </DialogContent>
+    </Dialog>
+  );
+}

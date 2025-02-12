@@ -3,8 +3,8 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { FaArrowLeft, FaArrowRight } from "react-icons/fa";
 import { useState, useEffect, useMemo } from "react";
-import { ProductCard } from "./ProductCardCarousel";
-import { ProductCart } from "@/types/productCart";
+import { ProductCardCarousel } from "./ProductCardCarousel";
+import { ProductCart } from "@/types/product";
 export default function ProductCarousel() {
   const [products, setProducts] = useState<ProductCart[]>([]);
   const [[page, direction], setPage] = useState([0, 0]);
@@ -78,7 +78,7 @@ export default function ProductCarousel() {
           >
             <div className="grid lg:grid-cols-3 grid-cols-1 md:grid-cols-2 md:gap-6 h-full  place-items-center">
               {visibleProducts.map((product, i) => (
-                <ProductCard
+                <ProductCardCarousel
                   key={product?.id || i} // Usar ID único o índice como fallback
                   product={product}
                   isBigger={widthsize > 1024 ? i === 1 : true}

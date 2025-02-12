@@ -4,8 +4,7 @@ import { Button } from "../ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "../ui/select";
 
 interface Category {
-  id: string;
-  label: string;
+  name: string;
 }
 
 interface CategoryButtonsProps {
@@ -29,8 +28,8 @@ export default function CategoryButtons({
       </SelectTrigger>
       <SelectContent>
         {categories.map((category) => (
-          <SelectItem key={category.id} value={category.id}>
-            {category.label}
+          <SelectItem key={category.name} value={category.name}>
+            {category.name}
           </SelectItem>
         ))}
       </SelectContent>
@@ -41,18 +40,18 @@ export default function CategoryButtons({
     <div className="flex gap-2">
       {categories.map((category) => (
         <Button
-          key={category.id}
+          key={category.name}
           variant="ghost"
           className={`
             whitespace-nowrap relative
             ${
-            selectedCategory === category.id
+            selectedCategory === category.name
                 ? "text-primary font-medium after:absolute after:bottom-[-9px] after:left-0 after:right-0 after:h-[2px] after:bg-azul"
                 : "text-muted-foreground"
             }`}
-          onClick={() => onSelectedCategory(category.id)}
+          onClick={() => onSelectedCategory(category.name)}
         >
-          {category.label}
+          {category.name}
         </Button>
       ))}
     </div>

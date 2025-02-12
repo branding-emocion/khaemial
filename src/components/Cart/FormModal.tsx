@@ -2,7 +2,7 @@
 
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { type QuoteFormValues, quoteFormSchema } from "@/types/quote-form";
+import { type fromValues, fromSchema } from "@/types/quoteFrom";
 import {
   Dialog,
   DialogContent,
@@ -25,7 +25,7 @@ import CartList from "./CartList";
 interface QuoteModalProps {
   isOpen: boolean;
   onClose: () => void;
-  onSubmit: (data: QuoteFormValues) => void;
+  onSubmit: (data: fromValues) => void;
   message: string;
   total?: number;
 }
@@ -37,24 +37,29 @@ export default function FromModal({
   message,
   total,
 }: QuoteModalProps) {
-  const form = useForm<QuoteFormValues>({
-    resolver: zodResolver(quoteFormSchema),
+  const form = useForm<fromValues>({
+    resolver: zodResolver(fromSchema),
     defaultValues: {
       fullName: "",
       documentNumber: "",
       email: "",
       phone: "",
-      volume: "",
       details: "",
     },
   });
 
-  const handleFormSubmit = (e: any) => {
-    e.preventDefault();
-    onSubmit(form.getValues());
-    form.reset();
-  };
+  // const handleFormSubmit = (e: any) => {
+  //   e.preventDefault();
+  //   form.handleSubmit(() => {
+  //     onSubmit(form.getValues());
+  //     form.reset();
+  //   });
+  // };
 
+  const handleFormSubmit = form.handleSubmit((data) => {
+    onSubmit(data);
+    form.reset();
+  });
   return (
     <Dialog
       open={isOpen}
@@ -74,34 +79,36 @@ export default function FromModal({
         <div className="grid md:grid-cols-2 grid-cols-1 gap-4 p-4">
           <Form {...form}>
             <form onSubmit={handleFormSubmit} className="space-y-4">
-              <FormField
-                control={form.control}
-                name="fullName"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel className="">
-                      Nombre Completo | Razón Social
-                    </FormLabel>
-                    <FormControl>
-                      <Input {...field} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              <FormField
-                control={form.control}
-                name="documentNumber"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>DNI | RUC (Solo números)</FormLabel>
-                    <FormControl>
-                      <Input type="number" {...field} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
+              <div className="grid md:grid-cols-2 grid-cols-1 gap-4">
+                <FormField
+                  control={form.control}
+                  name="fullName"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel className="">
+                        Nombre Completo | Razón Social
+                      </FormLabel>
+                      <FormControl>
+                        <Input {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name="documentNumber"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>DNI | RUC (Solo números)</FormLabel>
+                      <FormControl>
+                        <Input type="number" {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              </div>
               <div className="grid md:grid-cols-2 grid-cols-1 gap-4">
                 <FormField
                   control={form.control}

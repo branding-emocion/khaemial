@@ -7,7 +7,7 @@ import { useEffect, useState } from "react";
 import { useCart } from "@/hooks/use-cart";
 
 import { phoneNumber } from "@/data/const";
-import { type QuoteFormValues } from "@/types/quote-form";
+import { type fromValues } from "@/types/quoteFrom";
 
 import CartList from "./CartList";
 import FromModal from "./FormModal";
@@ -32,7 +32,7 @@ export default function Cart() {
       "%0A"
     )}%0A%0ACantidad de productos: ${totalProducts}%0A%0ATotal del Pedido: $${total}`;
 
-  const handleQuoteSubmit = (data: QuoteFormValues) => {
+  const handleQuoteSubmit = (data: fromValues) => {
     const fullMessage = `${message}%0A%0ADatos del comprador:%0A%0ANombre: ${data.fullName}%0ADNI/RUC: ${data.documentNumber}%0AEmail: ${data.email}%0ATeléfono: ${data.phone}%0ADetalles: ${data.details}`;
     window.open(`https://wa.me/${phoneNumber}?text=${fullMessage}`, "_blank");
     setShowQuoteModal(false);

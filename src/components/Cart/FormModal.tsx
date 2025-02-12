@@ -3,6 +3,8 @@
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { type fromValues, fromSchema } from "@/types/quoteFrom";
+import { FaWhatsapp } from "react-icons/fa";
+import { IoMdMail } from "react-icons/io";
 import {
   Dialog,
   DialogContent,
@@ -76,68 +78,72 @@ export default function FromModal({
             </DialogTitle>
           </div>
         </DialogHeader>
-        <div className="grid md:grid-cols-2 grid-cols-1 gap-4 p-4">
+        <div className="grid md:grid-cols-2 grid-cols-1 gap-8 p-4">
           <Form {...form}>
-            <form onSubmit={handleFormSubmit} className="space-y-4">
-              <div className="grid md:grid-cols-2 grid-cols-1 gap-4">
-                <FormField
-                  control={form.control}
-                  name="fullName"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel className="">
-                        Nombre Completo | Razón Social
-                      </FormLabel>
-                      <FormControl>
-                        <Input {...field} />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-                <FormField
-                  control={form.control}
-                  name="documentNumber"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>DNI | RUC (Solo números)</FormLabel>
-                      <FormControl>
-                        <Input type="number" {...field} />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-              </div>
-              <div className="grid md:grid-cols-2 grid-cols-1 gap-4">
-                <FormField
-                  control={form.control}
-                  name="email"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Email (Requerido)</FormLabel>
-                      <FormControl>
-                        <Input type="email" {...field} />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-                <FormField
-                  control={form.control}
-                  name="phone"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Teléfono (Requerido)</FormLabel>
-                      <FormControl>
-                        <Input type="tel" {...field} />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-              </div>
-              {/* <FormField
+            <form
+              onSubmit={handleFormSubmit}
+              className="space-y-4 flex flex-col justify-between"
+            >
+              <div className="">
+                <div className="grid md:grid-cols-2 grid-cols-1 gap-4">
+                  <FormField
+                    control={form.control}
+                    name="fullName"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel className="">
+                          Nombre Completo | Razón Social
+                        </FormLabel>
+                        <FormControl>
+                          <Input {...field} />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                  <FormField
+                    control={form.control}
+                    name="documentNumber"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>DNI | RUC (Solo números)</FormLabel>
+                        <FormControl>
+                          <Input type="number" {...field} />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                </div>
+                <div className="grid md:grid-cols-2 grid-cols-1 gap-4">
+                  <FormField
+                    control={form.control}
+                    name="email"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Email (Requerido)</FormLabel>
+                        <FormControl>
+                          <Input type="email" {...field} />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                  <FormField
+                    control={form.control}
+                    name="phone"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Teléfono (Requerido)</FormLabel>
+                        <FormControl>
+                          <Input type="tel" {...field} />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                </div>
+                {/* <FormField
               control={form.control}
               name="volume"
               render={({ field }) => (
@@ -150,29 +156,38 @@ export default function FromModal({
                 </FormItem>
               )}
             /> */}
-              <FormField
-                control={form.control}
-                name="details"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Detalles sobre tu requerimiento</FormLabel>
-                    <FormControl>
-                      <Textarea
-                        placeholder="Cantidad, formato..."
-                        className="resize-none"
-                        {...field}
-                      />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              <Button
-                type="submit"
-                className="w-full bg-azul-light hover:bg-azul-contrast"
-              >
-                Enviar
-              </Button>
+                <FormField
+                  control={form.control}
+                  name="details"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Detalles sobre tu requerimiento</FormLabel>
+                      <FormControl>
+                        <Textarea
+                          placeholder="Cantidad, formato..."
+                          className="resize-none"
+                          {...field}
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              </div>
+              <div className="grid md:grid-cols-2 grid-cols-1 gap-4">
+                <Button
+                  type="submit"
+                  className="w-full bg-green-500 hover:bg-azul-contrast flex items-center justify-center"
+                >
+                  WhatsApp <FaWhatsapp className="" />
+                </Button>
+                <Button
+                  type="submit"
+                  className="w-full bg-red-500 hover:bg-azul-contrast flex items-center justify-center"
+                >
+                  Correo <IoMdMail className="" />
+                </Button>
+              </div>
             </form>
           </Form>
           <div className="flex flex-col justify-between">

@@ -2,16 +2,14 @@
 
 import { FaShoppingCart } from "react-icons/fa";
 import { IoIosCloseCircleOutline } from "react-icons/io";
-
-import { useEffect, useState } from "react";
 import { useCart } from "@/hooks/use-cart";
+import { phoneNumber } from "@/utils/consts";
+import { useEffect, useState } from "react";
 
-import { phoneNumber } from "@/data/const";
 import { type fromValues } from "@/types/quoteFrom";
 
 import CartList from "./CartList";
 import FromModal from "./FormModal";
-
 export default function Cart() {
   const { items, removeAll } = useCart();
   const [showQuoteModal, setShowQuoteModal] = useState(false);

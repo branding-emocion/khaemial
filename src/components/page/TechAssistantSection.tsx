@@ -1,7 +1,7 @@
 "use client";
 import React from "react";
 import Button from "../Button/Button";
-import { phoneNumber } from "@/data/const";
+import { phoneNumber } from "@/utils/consts";
 export default function TechAssistantSection() {
   return (
     <section>

@@ -1,13 +1,13 @@
-import { Product } from "@/types/product";
+import { ProductNew } from "@/types/productNew";
 import Image from "next/image";
 
 
-export default function ProductCardHorizontal({product}: {product: Product}) {
+export default function ProductCardHorizontal({product}: {product: ProductNew}) {
   return (
     <div className="w-full rounded-md border-2 border-black/10 shadow-sm group hover:cursor-pointer overflow-hidden hover:border-azul-light transition-colors duration-300 flex items-center gap-10">
         <div className="relative w-[150px] sm:w-[200px] h-[200px] group-hover:scale-110  transition-transform duration-300">
             <Image 
-                src={product.image}
+                src={product.image || "/placeholder.png"}
                 alt={product.name}
                 layout="fill"
                 objectFit="cover"

@@ -1,15 +1,9 @@
+import { ProductNew } from "@/data/data";
 import ProductCardHorizontal from "./ProductCardHorizonal";
 
-interface Product {
-    id: string;
-    name: string;
-    category: string;
-    image: string;
-    [key: string]: string | string[] | undefined;
-}
 
 interface ProductListProps {
-    products: Product[];
+    products: ProductNew[];
 }
 
 export default function ProductList({ products }: ProductListProps) {

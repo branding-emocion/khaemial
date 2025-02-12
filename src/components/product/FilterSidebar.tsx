@@ -7,12 +7,12 @@ import {
 
 interface Filter {
   id: string;
-  label: string;
+  name: string;
 }
 
 interface FilterCategory {
   id: string;
-  label: string;
+  name: string;
   filters: Filter[];
 }
 
@@ -31,22 +31,22 @@ export default function FilterSidebar({
     <aside className="space-y-6">
       <div className="font-medium text-lg">Filtros</div>
       <Accordion type="multiple" className="w-full">
-        {filterCategories.map((category) => (
-          <AccordionItem value={category.id} key={category.id}>
-            <AccordionTrigger>{category.label}</AccordionTrigger>
+        {filterCategories.map((group) => (
+          <AccordionItem value={group.id} key={group.id}>
+            <AccordionTrigger>{group.name}</AccordionTrigger>
             <AccordionContent>
               <div className="space-y-1">
-                {category.filters.map((filter) => (
+                {group.filters.map((filter) => (
                   <button
                     key={filter.id}
-                    onClick={() => onFilterChange(category.id, filter.label)}
+                    onClick={() => onFilterChange(group.id, filter.name)}
                     className={`w-full text-left px-3 py-2 rounded-md transition-colors ${
-                      selectedFilters[category.id] === filter.label
+                      selectedFilters[group.id] === filter.name
                         ? "bg-azul text-primary-foreground"
                         : "hover:bg-muted"
                     }`}
                   >
-                    {filter.label}
+                    {filter.name}
                   </button>
                 ))}
               </div>

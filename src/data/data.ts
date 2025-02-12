@@ -1,102 +1,138 @@
 import { FilterCategory } from "@/types/filters";
-import { ProductNew } from "@/types/product";
+import { CategoriaType } from "@/types/productNew";
 
-const categories = [
-    { id: "all", label: "Todos" },
-    { id: "agroquimica", label: "Agroquímica" },
-    { id: "tratamiento-agua", label: "Tratamiento de Agua" },
-    { id: "quimica-fina", label: "Química Fina" },
-    { id: "productos-ecologicos", label: "Productos Ecológicos" },
-    { id: "aplicaciones-industriales", label: "Aplicaciones Industriales" },
+export interface ProductNew {
+  id: string
+  name: string
+  category: string
+  image: string
+  [key: string]: string | string[] | undefined
+}
+
+const categories: {name: CategoriaType}[] = [
+    { name: "Todas" },
+    { name: "Avícolas y Agropecuarios" },
+    { name: "Productos de Limpieza" },
+    { name: "Agroindustria y Agroquímico" },
+    { name: "Fertilizantes" },
 ];
-  
 
+// el id del filtro debe tener el mismo nombre que la key del objeto en el array de productos
 const filterCategories: FilterCategory[] = [
     {
-      id: "characteristics",
-      label: "Características",
+      id: "presentation",
+      name: "Presentación",
       filters: [
-        { id: "biodegradable", label: "Biodegradable" },
-        { id: "alta-pureza", label: "Alta Pureza" },
-        { id: "certificado", label: "Certificado" },
-        { id: "exportacion", label: "Exportación" },
+        { id: "bidon", name: "Bidon" },
+        { id: "Saco", name: "Saco" },
+        { id: "contenedor", name: "Contenedor" },
+        { id: "pastilla", name: "Pastilla" },
+        { id: "Tableta", name: "Tableta" },
       ],
     },
     {
       id: "applications",
-      label: "Aplicaciones",
+      name: "Aplicaciones",
       filters: [
-        { id: "agricultura", label: "Agricultura" },
-        { id: "industria", label: "Industria" },
-        { id: "laboratorio", label: "Laboratorio" },
-      ],
-    },
-    {
-      id: "packaging",
-      label: "Empaque",
-      filters: [
-        { id: "botella", label: "Botella" },
-        { id: "saco", label: "Saco" },
-        { id: "contenedor", label: "Contenedor" },
+        { id: "nutriente", name: "Nutriente" },
+        { id: "limpiador", name: "Limpiador" },
+        { id: "tratamientos", name: "Tratamientos" },
       ],
     },
 ];
 
 const products: ProductNew[] = [
-    {
-      id: "1",
-      name: "Cloro Granulado 65%-70% (Hipoclorito de Calcio)",
-      category: "Química Industrial",
-      image: "/imagen.jpg",
-      characteristics: ["Alta Pureza", "Certificado"],
-      applications: ["Industria"],
-      packaging: "Botella",
-    },
-    {
-      id: "2",
-      name: "Hipoclorito de Sodio",
-      category: "Química Industrial",
-      image: "/imagen.jpg",
-      characteristics: ["Biodegradable"],
-      applications: ["Agricultura"],
-      packaging: "Saco",
-    },
-    {
-      id: "3",
-      name: "Cloro para Piscinas",
-      category: "Químicos Naturales",
-      image: "/imagen.jpg",
-      characteristics: ["Exportación"],
-      applications: ["Laboratorio"],
-      packaging: "Contenedor",
-    },
-    {
-      id: "4",
-      name: "Hipoclorito de Calcio Granulado",
-      category: "Química Industrial",
-      image: "/imagen.jpg",
-      characteristics: ["Alta Pureza"],
-      applications: ["Industria", "Laboratorio"],
-      packaging: "Botella",
-    },
-    {
-      id: "5",
-      name: "Pack Cloro Tabletas + Sulfato de Aluminio + Sulfato de Cobre",
-      category: "Químicos Naturales",
-      image: "/imagen.jpg",
-      characteristics: ["Certificado", "Exportación"],
-      applications: ["Agricultura"],
-      packaging: "Saco",
-    },
-    {
-      id: "6",
-      name: "Hipoclorito de Sodio",
-      category: "Química Industrial",
-      image: "/imagen.jpg",
-      characteristics: ["Biodegradable", "Alta Pureza"],
-      applications: ["Industria"],
-      packaging: "Contenedor",
-    },
-]
+  {
+    id: "1",
+    name: "Fertilizante Orgánico Compostado",
+    category: "Productos de Limpieza",
+    image: "/imagen.jpg",
+    characteristics: ["100% Natural", "Mejora la fertilidad del suelo"],
+    applications: ["Nutriente"],
+    presentation: "Saco",
+  },
+  {
+    id: "2",
+    name: "Cloro en Tabletas para Piscinas",
+    category: "Tratamiento Agua",
+    image: "/imagen.jpg",
+    characteristics: ["Desinfectante", "Alto rendimiento"],
+    applications: ["Industria", "Piscinas"],
+    presentation: "Tableta",
+  },
+  {
+    id: "3",
+    name: "Insecticida Biológico para Cultivos",
+    category: "Agroindustria y Agroquímico",
+    image: "/imagen.jpg",
+    characteristics: ["Biodegradable", "No tóxico"],
+    applications: ["Agricultura"],
+    presentation: "Botella",
+  },
+  {
+    id: "4",
+    name: "Desinfectante Industrial Multiuso",
+    category: "Productos de Limpieza",
+    image: "/imagen.jpg",
+    characteristics: ["Elimina bacterias", "Uso en hospitales"],
+    applications: ["Industria", "Laboratorio"],
+    presentation: "Bidon",
+  },
+  {
+    id: "5",
+    name: "Alimento Balanceado para Aves",
+    category: "Avícolas y Agropecuarios",
+    image: "/imagen.jpg",
+    characteristics: ["Alto contenido proteico", "Fortificado con vitaminas"],
+    applications: ["Nutrición Animal"],
+    presentation: "Saco",
+  },
+  {
+    id: "6",
+    name: "Fertilizante NPK 15-15-15",
+    category: "Fertilizantes",
+    image: "/imagen.jpg",
+    characteristics: ["Liberación controlada", "Mejora la productividad"],
+    applications: ["Agricultura"],
+    presentation: "Saco",
+  },
+  {
+    id: "7",
+    name: "Hipoclorito de Sodio para Agua Potable",
+    category: "Tratamiento Agua",
+    image: "/imagen.jpg",
+    characteristics: ["Desinfección eficaz", "Uso industrial"],
+    applications: ["Industria"],
+    presentation: "Bidon",
+  },
+  {
+    id: "8",
+    name: "Herbicida Selectivo para Malezas",
+    category: "Agroindustria y Agroquímico",
+    image: "/imagen.jpg",
+    characteristics: ["Eficaz contra malezas", "Bajo impacto ambiental"],
+    applications: ["Agricultura"],
+    presentation: "Botella",
+  },
+  {
+    id: "9",
+    name: "Detergente Industrial para Equipos de Producción",
+    category: "Productos de Limpieza",
+    image: "/imagen.jpg",
+    characteristics: ["Remueve grasas y aceites", "No corrosivo"],
+    applications: ["Industria"],
+    presentation: "Bidon",
+  },
+  {
+    id: "10",
+    name: "Suplemento Mineral para Ganado",
+    category: "Avícolas y Agropecuarios",
+    image: "/imagen.jpg",
+    characteristics: ["Refuerza la salud ósea", "Mejora la producción de leche"],
+    applications: ["Nutrición Animal"],
+    presentation: "Pastilla",
+  },
+];
+
 
 export { categories, filterCategories, products };

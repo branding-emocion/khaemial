@@ -1,10 +1,10 @@
 export interface Filter {
     id: string
-    label: string
+    name: string
 }
 
 export interface FilterCategory {
     id: string
-    label: string
+    name: string
     filters: Filter[]
 }

@@ -1,0 +1,632 @@
+[
+  {
+    "id": 1,
+    "name": "Desinfectante Avícola Premium",
+    "description": "Desinfectante especial para granjas avícolas",
+    "category": "Avicolas y Agropecuarios",
+    "image": "https://via.placeholder.com/150/FF0000/FFFFFF?text=Product1",
+    "presentacion": "Bidon",
+    "aplicacion": "Tratamientos",
+    "price": 25.99,
+    "quantity": 0,
+    "informacion": [
+      {
+        "titulo": "Usos",
+        "descripcion": "Aplicar en superficies y equipos de granjas"
+      },
+      {
+        "titulo": "Almacenamiento",
+        "descripcion": "Mantener en lugar fresco y seco"
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "name": "Detergente Industrial",
+    "description": "Detergente concentrado para maquinaria",
+    "category": "Productos de Limpieza",
+    "image": "https://via.placeholder.com/150/00FF00/000000?text=Product2",
+    "presentacion": "Contenedor",
+    "aplicacion": "Limpiador",
+    "price": 42.5,
+    "quantity": 0,
+    "informacion": [
+      {
+        "titulo": "Usos",
+        "descripcion": "Diluir en agua para limpieza profunda"
+      },
+      {
+        "titulo": "Almacenamiento",
+        "descripcion": "Evitar exposición solar directa"
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "name": "Fertilizante NPK",
+    "description": "Fertilizante balanceado para cultivos",
+    "category": "Fertilizantes",
+    "image": "https://via.placeholder.com/150/0000FF/FFFFFF?text=Product3",
+    "presentacion": "Saco",
+    "aplicacion": "Nutriente",
+    "price": 18.75,
+    "quantity": 0,
+    "informacion": [
+      {
+        "titulo": "Usos",
+        "descripcion": "Aplicar en base a análisis de suelo"
+      },
+      {
+        "titulo": "Almacenamiento",
+        "descripcion": "Almacenar en área ventilada"
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "name": "Herbicida Selectivo",
+    "description": "Control de malezas en cultivos extensivos",
+    "category": "Agroindustria y agroquimico",
+    "image": "https://via.placeholder.com/150/FFFF00/000000?text=Product4",
+    "presentacion": "Bidon",
+    "aplicacion": "Tratamientos",
+    "price": 34.99,
+    "quantity": 0,
+    "informacion": [
+      {
+        "titulo": "Usos",
+        "descripcion": "Aplicar en etapas tempranas de malezas"
+      },
+      {
+        "titulo": "Almacenamiento",
+        "descripcion": "Mantener lejos de alimentos"
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "name": "Suplemento Vitamínico Avícola",
+    "description": "Mezcla vitamínica para aves de corral",
+    "category": "Avicolas y Agropecuarios",
+    "image": "https://via.placeholder.com/150/FFA500/FFFFFF?text=Product5",
+    "presentacion": "Saco",
+    "aplicacion": "Nutriente",
+    "price": 29.95,
+    "quantity": 0,
+    "informacion": [
+      {
+        "titulo": "Usos",
+        "descripcion": "Mezclar con alimento diario"
+      },
+      {
+        "titulo": "Almacenamiento",
+        "descripcion": "Conservar en envase hermético"
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "name": "Desengrasante Industrial",
+    "description": "Elimina grasas y aceites persistentes",
+    "category": "Productos de Limpieza",
+    "image": "https://via.placeholder.com/150/800080/FFFFFF?text=Product6",
+    "presentacion": "Contenedor",
+    "aplicacion": "Limpiador",
+    "price": 55.0,
+    "quantity": 0,
+    "informacion": [
+      {
+        "titulo": "Usos",
+        "descripcion": "Aplicar directamente sobre superficies"
+      },
+      {
+        "titulo": "Almacenamiento",
+        "descripcion": "No almacenar cerca de fuentes de calor"
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "name": "Fungicida Agrícola",
+    "description": "Control preventivo de hongos",
+    "category": "Agroindustria y agroquimico",
+    "image": "https://via.placeholder.com/150/008000/FFFFFF?text=Product7",
+    "presentacion": "Pastilla",
+    "aplicacion": "Tratamientos",
+    "price": 47.8,
+    "quantity": 0,
+    "informacion": [
+      {
+        "titulo": "Usos",
+        "descripcion": "Aplicar en riego por aspersión"
+      },
+      {
+        "titulo": "Almacenamiento",
+        "descripcion": "Mantener en envase original cerrado"
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "name": "Abono Orgánico",
+    "description": "Mejorador de suelo natural",
+    "category": "Fertilizantes",
+    "image": "https://via.placeholder.com/150/FFC0CB/000000?text=Product8",
+    "presentacion": "Saco",
+    "aplicacion": "Nutriente",
+    "price": 22.4,
+    "quantity": 0,
+    "informacion": [
+      {
+        "titulo": "Usos",
+        "descripcion": "Incorporar al suelo antes de siembra"
+      },
+      {
+        "titulo": "Almacenamiento",
+        "descripcion": "Proteger de la humedad"
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "name": "Antibiótico Avícola",
+    "description": "Tratamiento preventivo para aves",
+    "category": "Avicolas y Agropecuarios",
+    "image": "https://via.placeholder.com/150/00FFFF/000000?text=Product9",
+    "presentacion": "Tableta",
+    "aplicacion": "Tratamientos",
+    "price": 38.4,
+    "quantity": 0,
+    "informacion": [
+      {
+        "titulo": "Usos",
+        "descripcion": "Administrar en agua de bebida"
+      },
+      {
+        "titulo": "Almacenamiento",
+        "descripcion": "Conservar en envase original"
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "name": "Detergente para Tanques",
+    "description": "Limpieza profunda de depósitos de agua",
+    "category": "Productos de Limpieza",
+    "image": "https://via.placeholder.com/150/FF4500/FFFFFF?text=Product10",
+    "presentacion": "Contenedor",
+    "aplicacion": "Limpiador",
+    "price": 67.9,
+    "quantity": 0,
+    "informacion": [
+      {
+        "titulo": "Usos",
+        "descripcion": "Circulación en sistema de tanques"
+      },
+      {
+        "titulo": "Almacenamiento",
+        "descripcion": "Almacenar en área techada"
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "name": "Estimulante de Raíces",
+    "description": "Mejora el desarrollo radicular",
+    "category": "Fertilizantes",
+    "image": "https://via.placeholder.com/150/4B0082/FFFFFF?text=Product11",
+    "presentacion": "Bidon",
+    "aplicacion": "Nutriente",
+    "price": 29.99,
+    "quantity": 0,
+    "informacion": [
+      {
+        "titulo": "Usos",
+        "descripcion": "Aplicar en riego por goteo"
+      },
+      {
+        "titulo": "Almacenamiento",
+        "descripcion": "No congelar"
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "name": "Desinfectante de Equipos",
+    "description": "Para maquinaria agrícola",
+    "category": "Agroindustria y agroquimico",
+    "image": "https://via.placeholder.com/150/808000/FFFFFF?text=Product12",
+    "presentacion": "Bidon",
+    "aplicacion": "Limpiador",
+    "price": 45.5,
+    "quantity": 0,
+    "informacion": [
+      {
+        "titulo": "Usos",
+        "descripcion": "Aplicar con equipo de aspersión"
+      },
+      {
+        "titulo": "Almacenamiento",
+        "descripcion": "Mantener alejado de niños"
+      }
+    ]
+  },
+  {
+    "id": 13,
+    "name": "Vitaminas para Plantas",
+    "description": "Complejo vitamínico foliar",
+    "category": "Fertilizantes",
+    "image": "https://via.placeholder.com/150/FF69B4/000000?text=Product13",
+    "presentacion": "Pastilla",
+    "aplicacion": "Nutriente",
+    "price": 15.75,
+    "quantity": 0,
+    "informacion": [
+      {
+        "titulo": "Usos",
+        "descripcion": "Disolver en agua para aplicación foliar"
+      },
+      {
+        "titulo": "Almacenamiento",
+        "descripcion": "Evitar humedad ambiental"
+      }
+    ]
+  },
+  {
+    "id": 14,
+    "name": "Jabón Desengrasante",
+    "description": "Para limpieza de herramientas",
+    "category": "Productos de Limpieza",
+    "image": "https://via.placeholder.com/150/006400/FFFFFF?text=Product14",
+    "presentacion": "Pastilla",
+    "aplicacion": "Limpiador",
+    "price": 12.99,
+    "quantity": 0,
+    "informacion": [
+      {
+        "titulo": "Usos",
+        "descripcion": "Frotar directamente sobre superficies"
+      },
+      {
+        "titulo": "Almacenamiento",
+        "descripcion": "Mantener en envase sellado"
+      }
+    ]
+  },
+  {
+    "id": 15,
+    "name": "Aditivo Alimentario Avícola",
+    "description": "Mezcla probiótica para aves",
+    "category": "Avicolas y Agropecuarios",
+    "image": "https://via.placeholder.com/150/800000/FFFFFF?text=Product15",
+    "presentacion": "Saco",
+    "aplicacion": "Nutriente",
+    "price": 32.8,
+    "quantity": 0,
+    "informacion": [
+      {
+        "titulo": "Usos",
+        "descripcion": "Mezclar con alimento balanceado"
+      },
+      {
+        "titulo": "Almacenamiento",
+        "descripcion": "Consumir dentro de 3 meses"
+      }
+    ]
+  },
+  {
+    "id": 16,
+    "name": "Herbicida Total",
+    "description": "Control de malezas agresivas",
+    "category": "Agroindustria y agroquimico",
+    "image": "https://via.placeholder.com/150/000080/FFFFFF?text=Product16",
+    "presentacion": "Bidon",
+    "aplicacion": "Tratamientos",
+    "price": 58.2,
+    "quantity": 0,
+    "informacion": [
+      {
+        "titulo": "Usos",
+        "descripcion": "Aplicar con protección personal"
+      },
+      {
+        "titulo": "Almacenamiento",
+        "descripcion": "Almacenar bajo llave"
+      }
+    ]
+  },
+  {
+    "id": 17,
+    "name": "Limpiador Acidificante",
+    "description": "Para sistemas de riego",
+    "category": "Productos de Limpieza",
+    "image": "https://via.placeholder.com/150/8B0000/FFFFFF?text=Product17",
+    "presentacion": "Contenedor",
+    "aplicacion": "Limpiador",
+    "price": 89.0,
+    "quantity": 0,
+    "informacion": [
+      {
+        "titulo": "Usos",
+        "descripcion": "Circular por el sistema 2 horas"
+      },
+      {
+        "titulo": "Almacenamiento",
+        "descripcion": "Mantener separado de metales"
+      }
+    ]
+  },
+  {
+    "id": 18,
+    "name": "Fertilizante Foliar",
+    "description": "Nutrición rápida para cultivos",
+    "category": "Fertilizantes",
+    "image": "https://via.placeholder.com/150/FFD700/000000?text=Product18",
+    "presentacion": "Bidon",
+    "aplicacion": "Nutriente",
+    "price": 27.6,
+    "quantity": 0,
+    "informacion": [
+      {
+        "titulo": "Usos",
+        "descripcion": "Aplicar en horas de menor calor"
+      },
+      {
+        "titulo": "Almacenamiento",
+        "descripcion": "No almacenar cerca de semillas"
+      }
+    ]
+  },
+  {
+    "id": 19,
+    "name": "Desodorante Agrícola",
+    "description": "Control de olores en granjas",
+    "category": "Avicolas y Agropecuarios",
+    "image": "https://via.placeholder.com/150/2F4F4F/FFFFFF?text=Product19",
+    "presentacion": "Contenedor",
+    "aplicacion": "Limpiador",
+    "price": 74.3,
+    "quantity": 0,
+    "informacion": [
+      {
+        "titulo": "Usos",
+        "descripcion": "Diluir y aplicar en áreas críticas"
+      },
+      {
+        "titulo": "Almacenamiento",
+        "descripcion": "Mantener en área ventilada"
+      }
+    ]
+  },
+  {
+    "id": 20,
+    "name": "Protector de Cultivos",
+    "description": "Barrera contra plagas",
+    "category": "Agroindustria y agroquimico",
+    "image": "https://via.placeholder.com/150/9370DB/000000?text=Product20",
+    "presentacion": "Saco",
+    "aplicacion": "Tratamientos",
+    "price": 41.15,
+    "quantity": 0,
+    "informacion": [
+      {
+        "titulo": "Usos",
+        "descripcion": "Aplicar en perímetro del cultivo"
+      },
+      {
+        "titulo": "Almacenamiento",
+        "descripcion": "Proteger de la lluvia"
+      }
+    ]
+  },
+  {
+    "id": 21,
+    "name": "Limpiador de Ordeñadoras",
+    "description": "Desinfección de equipos lácteos",
+    "category": "Productos de Limpieza",
+    "image": "https://via.placeholder.com/150/FF6347/000000?text=Product21",
+    "presentacion": "Bidon",
+    "aplicacion": "Limpiador",
+    "price": 33.25,
+    "quantity": 0,
+    "informacion": [
+      {
+        "titulo": "Usos",
+        "descripcion": "Lavar equipos después de cada uso"
+      },
+      {
+        "titulo": "Almacenamiento",
+        "descripcion": "No mezclar con otros productos"
+      }
+    ]
+  },
+  {
+    "id": 22,
+    "name": "Enraizador Natural",
+    "description": "Estimula crecimiento de raíces",
+    "category": "Fertilizantes",
+    "image": "https://via.placeholder.com/150/3CB371/FFFFFF?text=Product22",
+    "presentacion": "Tableta",
+    "aplicacion": "Nutriente",
+    "price": 19.99,
+    "quantity": 0,
+    "informacion": [
+      {
+        "titulo": "Usos",
+        "descripcion": "Colocar en base de plantas"
+      },
+      {
+        "titulo": "Almacenamiento",
+        "descripcion": "Conservar en envase hermético"
+      }
+    ]
+  },
+  {
+    "id": 23,
+    "name": "Vacuna Avícola",
+    "description": "Prevención de enfermedades comunes",
+    "category": "Avicolas y Agropecuarios",
+    "image": "https://via.placeholder.com/150/8A2BE2/FFFFFF?text=Product23",
+    "presentacion": "Bidon",
+    "aplicacion": "Tratamientos",
+    "price": 95.5,
+    "quantity": 0,
+    "informacion": [
+      {
+        "titulo": "Usos",
+        "descripcion": "Aplicar según programa sanitario"
+      },
+      {
+        "titulo": "Almacenamiento",
+        "descripcion": "Refrigerar entre 2-8°C"
+      }
+    ]
+  },
+  {
+    "id": 24,
+    "name": "Desincrustante Industrial",
+    "description": "Elimina sedimentos calcáreos",
+    "category": "Productos de Limpieza",
+    "image": "https://via.placeholder.com/150/DC143C/FFFFFF?text=Product24",
+    "presentacion": "Contenedor",
+    "aplicacion": "Limpiador",
+    "price": 62.4,
+    "quantity": 0,
+    "informacion": [
+      {
+        "titulo": "Usos",
+        "descripcion": "Circular por sistemas obstruidos"
+      },
+      {
+        "titulo": "Almacenamiento",
+        "descripcion": "Evitar contacto con aluminio"
+      }
+    ]
+  },
+  {
+    "id": 25,
+    "name": "Corrector de Suelos",
+    "description": "Balancea el pH de la tierra",
+    "category": "Fertilizantes",
+    "image": "https://via.placeholder.com/150/20B2AA/000000?text=Product25",
+    "presentacion": "Saco",
+    "aplicacion": "Nutriente",
+    "price": 23.75,
+    "quantity": 0,
+    "informacion": [
+      {
+        "titulo": "Usos",
+        "descripcion": "Aplicar antes de la siembra"
+      },
+      {
+        "titulo": "Almacenamiento",
+        "descripcion": "Proteger de la humedad"
+      }
+    ]
+  },
+  {
+    "id": 26,
+    "name": "Insecticida Granulado",
+    "description": "Control de insectos de suelo",
+    "category": "Agroindustria y agroquimico",
+    "image": "https://via.placeholder.com/150/FF8C00/000000?text=Product26",
+    "presentacion": "Saco",
+    "aplicacion": "Tratamientos",
+    "price": 37.9,
+    "quantity": 0,
+    "informacion": [
+      {
+        "titulo": "Usos",
+        "descripcion": "Incorporar al suelo antes de plantar"
+      },
+      {
+        "titulo": "Almacenamiento",
+        "descripcion": "Mantener lejos de alimentos"
+      }
+    ]
+  },
+  {
+    "id": 27,
+    "name": "Detergente Enzimático",
+    "description": "Para residuos orgánicos",
+    "category": "Productos de Limpieza",
+    "image": "https://via.placeholder.com/150/7CFC00/000000?text=Product27",
+    "presentacion": "Bidon",
+    "aplicacion": "Limpiador",
+    "price": 28.45,
+    "quantity": 0,
+    "informacion": [
+      {
+        "titulo": "Usos",
+        "descripcion": "Dejar actuar 30 minutos antes de enjuagar"
+      },
+      {
+        "titulo": "Almacenamiento",
+        "descripcion": "No exponer a temperaturas extremas"
+      }
+    ]
+  },
+  {
+    "id": 28,
+    "name": "Suplemento Mineral",
+    "description": "Mezcla de minerales para ganado",
+    "category": "Avicolas y Agropecuarios",
+    "image": "https://via.placeholder.com/150/9932CC/FFFFFF?text=Product28",
+    "presentacion": "Saco",
+    "aplicacion": "Nutriente",
+    "price": 44.8,
+    "quantity": 0,
+    "informacion": [
+      {
+        "titulo": "Usos",
+        "descripcion": "Mezclar con sal mineralizada"
+      },
+      {
+        "titulo": "Almacenamiento",
+        "descripcion": "Proteger de la humedad"
+      }
+    ]
+  },
+  {
+    "id": 29,
+    "name": "Fertilizante Líquido",
+    "description": "Nutrición inmediata para plantas",
+    "category": "Fertilizantes",
+    "image": "https://via.placeholder.com/150/8B008B/FFFFFF?text=Product29",
+    "presentacion": "Bidon",
+    "aplicacion": "Nutriente",
+    "price": 31.6,
+    "quantity": 0,
+    "informacion": [
+      {
+        "titulo": "Usos",
+        "descripcion": "Aplicar en riego por goteo"
+      },
+      {
+        "titulo": "Almacenamiento",
+        "descripcion": "No almacenar cerca de semillas"
+      }
+    ]
+  },
+  {
+    "id": 30,
+    "name": "Herbicida Preemergente",
+    "description": "Control de malezas antes de brotar",
+    "category": "Agroindustria y agroquimico",
+    "image": "https://via.placeholder.com/150/FF1493/000000?text=Product30",
+    "presentacion": "Bidon",
+    "aplicacion": "Tratamientos",
+    "price": 52.7,
+    "quantity": 0,
+    "informacion": [
+      {
+        "titulo": "Usos",
+        "descripcion": "Aplicar en suelos húmedos"
+      },
+      {
+        "titulo": "Almacenamiento",
+        "descripcion": "Mantener en lugar fresco"
+      }
+    ]
+  }
+]

@@ -1,28 +1,39 @@
-interface Info {
-  titulo: string;
-  descripcion: string;
-}
-
 export interface Product {
   id: number;
   name: string;
-  category?: CategoriaType;
-  description?: string;
-  image?: string;
+  description: string;
 }
 
-export interface ProductNew extends Product {
+//detalles del producto
+export interface ProductCatalog extends Product {
+  category: CategoriaType;
+  image: string;
   presentacion?: PresentacionType;
   aplicacion?: AplicacionType;
-  informacion?: Info[];
-  // Record<number, string | string[] | undefined> es un objeto que puede tener cualquier cantidad de propiedades, pero todas las propiedades deben ser de tipo string o string[] o undefined
 }
 
+export interface ProductDetail extends ProductCatalog, ProductCart {
+  informacion?: Info[];
+}
+
+//usos y almacenamiento / detalle producto
+export interface Info {
+  titulo: TitleInfo;
+  descripcion: string;
+}
+
+//carrito de compras
 export interface ProductCart extends Product {
   price: number;
   quantity: number;
 }
 
+//Formato de params para detalle producto
+export interface Params {
+  idProducto: string;
+}
+
+//filtros
 type CategoriaType =
   | "Avicolas y Agropecuarios"
   | "Productos de Limpieza"
@@ -37,3 +48,5 @@ type PresentacionType =
   | "Tableta";
 
 type AplicacionType = "Nutriente" | "Limpiador" | "Tratamientos";
+
+type TitleInfo = "Usos" | "Almacenamiento" ;

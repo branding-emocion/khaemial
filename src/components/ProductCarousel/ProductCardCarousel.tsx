@@ -30,7 +30,9 @@ export function ProductCardCarousel({ product, isBigger }: ProductCardProps) {
         <h3 className="text-lg font-semibold text-center mb-2">
           {product.name}
         </h3>
-        <p className="text-gray-800 text-center mb-4">{product.id}</p>
+        <p className="text-gray-800 text-center mb-4">
+          {product.price.toFixed(2)}
+        </p>
         <div className="w-full flex justify-center gap-4 md:text-base text-sm">
           <button className="bg-azul-light hover:bg-azul-dark text-white py-2 px-4">
             Ver más

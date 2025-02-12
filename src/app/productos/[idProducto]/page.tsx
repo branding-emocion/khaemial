@@ -2,8 +2,8 @@ import ProductCardDetail from "@/components/product/ProductCardDetail";
 import ProductCard from "@/components/product/ProductCard";
 import { FaSearch } from "react-icons/fa";
 import ProductHeader from "@/components/product/ProductHeader";
-import { Product} from "@/types/newProduct";
-import { Params} from "@/types/newProduct";
+import { ProductDetail} from "@/types/product";
+import { Params} from "@/types/product";
 import ProductSelector from "@/components/product/ProductSelector";
 import {FaCheckCircle     } from "react-icons/fa";
 import Link from "next/link"
@@ -11,10 +11,10 @@ import Link from "next/link"
 const fs = require('fs');
 const path = require('path');
 
-async function getDetailProduct(productName: string): Promise<Product | null> {
+async function getDetailProduct(productName: string): Promise<ProductDetail | null> {
     const filePath = path.join(process.cwd(), 'src', 'data', 'products.json');
     const data = await fs.promises.readFile(filePath, 'utf-8'); 
-    const products: Product[] = JSON.parse(data); 
+    const products: ProductDetail[] = JSON.parse(data); 
 
     console.log("Buscando producto con nombre:", productName);
     console.log("Productos disponibles:", products.map(p => p.name));
@@ -29,10 +29,10 @@ async function getDetailProduct(productName: string): Promise<Product | null> {
 }
 
 
-async function getProductsByCategories(category: string): Promise<Product []> {
+async function getProductsByCategories(category: string): Promise<ProductDetail []> {
     const filePath = path.join(process.cwd(), 'src', 'data', 'products.json');
     const data = await fs.promises.readFile(filePath, 'utf-8'); 
-    const products: Product[] = JSON.parse(data); 
+    const products: ProductDetail[] = JSON.parse(data); 
     
     // Filtra los productos por la categoría dada
     const filteredProducts = products.filter(p => p.category === category);
@@ -53,7 +53,7 @@ async function DetailProduct({ params }: { params: Params }) {
             <section>
                 <ProductHeader 
                     title={`Resultados de búsqueda de: ${params.idProducto}`} 
-                    name={`Resultados de búsqueda de: ${productName}`} 
+                    name={`Resultados de búsqueda de: ${params.idProducto}`} 
                     />
                 <div className="flex flex-col items-center justify-center p-10">
                 <FaSearch className="w-16 h-16 text-gray-400" />

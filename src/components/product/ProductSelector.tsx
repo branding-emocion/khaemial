@@ -3,10 +3,10 @@
 import { useState } from "react";
 import { CheckCircle2, InfoIcon } from "lucide-react";
 import Head from "next/head";
-import { ProductNew } from "@/types/newProduct";
+import { ProductDetail } from "@/types/product";
 
 interface ProductDetailsProps {
-  product: ProductNew;
+  product: ProductDetail;
 }
 
 export default function ProductDetails({ product }: ProductDetailsProps) {

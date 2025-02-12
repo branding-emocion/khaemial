@@ -10,7 +10,8 @@ export default function ProductCard({ product }: { product: ProductNew }) {
     const { name, category, description, image } = product;
 
     const handleClick = () => {
-        router.push(`/productos/${encodeURIComponent(name.toLowerCase().replace(/ /g, "-"))}`);
+        // href={`/productos/${product.name.replace(/\s+/g, "-").toLowerCase()}`}
+        router.push(`/productos/${product.name.replace(/\s+/g, "-").toLowerCase()}`);
     }
     return (
         <article className="w-full rounded-md border-2 border-black/10 shadow-sm group hover:cursor-pointer overflow-hidden hover:border-azul-light transition-colors duration-300 flex flex-col"
@@ -37,5 +38,6 @@ export default function ProductCard({ product }: { product: ProductNew }) {
                 </button>
             </div>
         </article>
-    )
+    );
 }
+

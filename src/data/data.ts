@@ -47,7 +47,7 @@ const filterCategories: FilterCategory[] = [
 const products: ProductNew[] = [
   {
     id: "1",
-    name: "Fertilizante Orgánico Compostado",
+    name: "laptop gamer",
     category: "Productos de Limpieza",
     image: "/imagen.jpg",
     characteristics: ["100% Natural", "Mejora la fertilidad del suelo"],

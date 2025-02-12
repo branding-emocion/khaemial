@@ -1,8 +1,8 @@
 import { FaSearch as Search } from "react-icons/fa";
 
 interface SearchInputProps {
-    value: string;
-    onChange: (value: string) => void;
+  value: string;
+  onChange: (value: string) => void;
 }
 
 export default function SearchInput({ value, onChange }: SearchInputProps) {

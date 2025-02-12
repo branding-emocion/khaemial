@@ -3,6 +3,7 @@ import { Mona_Sans } from "next/font/google";
 import "./globals.css";
 import NavBar from "@/components/nav/NavBar";
 import Footer from "@/components/Footer";
+import { Toaster } from "@/components/ui/toaster";
 const monaSans = Mona_Sans({
   subsets: ["latin"],
 });
@@ -23,6 +24,7 @@ export default function RootLayout({
         <NavBar />
         <main className="">{children}</main>
         <Footer />
+        <Toaster />
       </body>
     </html>
   );

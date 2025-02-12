@@ -7,7 +7,7 @@ import { FaList } from "react-icons/fa6";
 import { IoGridOutline } from "react-icons/io5";
 import ProductGrid from "@/components/product/ProductGrid";
 import ProductList from "@/components/product/ProductList";
-import { categories, filterCategories, products } from "@/data/data";
+import { categories, filterCategories, ProductNew, products } from "@/data/data";
 
 export default function PageProductos() {
   const [selectedCategory, setSelectedCategory] = useState<string>("Todas");
@@ -31,7 +31,7 @@ export default function PageProductos() {
 
     for (const [filterGroup, value] of Object.entries(selectedFilters)) {
       if (value) {
-        const productValue = product[filterGroup];
+        const productValue = product[filterGroup as keyof ProductNew];
         if (Array.isArray(productValue)) {
           if (!productValue.includes(value)) return false;
         } else if (productValue !== value) {

@@ -6,7 +6,10 @@ export interface ProductNew {
   name: string
   category: string
   image: string
-  [key: string]: string | string[] | undefined
+  characteristics: string[] | string
+  applications: string[] | string
+  presentation: string
+  descipcion?: string
 }
 
 const categories: {name: CategoriaType}[] = [

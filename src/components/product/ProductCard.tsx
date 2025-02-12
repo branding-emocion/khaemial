@@ -1,11 +1,21 @@
+"use client"
+
 import Image from "next/image";
 import { ProductNew } from "@/types/productNew";
+import { useRouter } from "next/navigation";
 
 
 export default function ProductCard({ product }: { product: ProductNew }) {
+    const router = useRouter();
     const { name, category, description, image } = product;
+
+    const handleClick = () => {
+        router.push(`/productos/${encodeURIComponent(name.toLowerCase().replace(/ /g, "-"))}`);
+    }
     return (
-        <article className="w-full rounded-md border-2 border-black/10 shadow-sm group hover:cursor-pointer overflow-hidden hover:border-azul-light transition-colors duration-300 flex flex-col">
+        <article className="w-full rounded-md border-2 border-black/10 shadow-sm group hover:cursor-pointer overflow-hidden hover:border-azul-light transition-colors duration-300 flex flex-col"
+            onClick={handleClick}
+        >
             {/* Image */}
             <div className="relative w-full h-[200px] md:h-[300px] group-hover:scale-110  transition-transform duration-300">
                 <Image 

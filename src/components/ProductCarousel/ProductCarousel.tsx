@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { FaArrowLeft, FaArrowRight } from "react-icons/fa";
 import { use, useState, useEffect } from "react";
 import { ProductCard } from "./ProductCardCarousel";
-import { Product } from "@/types/product";
+import { Product } from "@/types/newProduct";
 import { transition } from "three/examples/jsm/tsl/display/TransitionNode.js";
 
 const products: Product[] = [

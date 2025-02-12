@@ -2,7 +2,7 @@ import { ChevronRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
-export default function ProductHeader({ title, breadcrumb }: { title: string; breadcrumb: string }) {
+export default function ProductHeader({ title, name }: { title: string; name: string }) {
   return (
     <div className="relative h-[300px] w-full overflow-hidden">
       <Image
@@ -14,13 +14,13 @@ export default function ProductHeader({ title, breadcrumb }: { title: string; br
       />
       <div className="absolute inset-0 bg-white/60" />
       <div className="relative h-full flex flex-col justify-center items-center text-gray-800">
-        <h1 className="text-4xl md:text-5xl font-semibold mb-4">{title}</h1>
+        <h1 className="text-4xl md:text-5xl font-semibold mb-4">{title.split(" ").map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(" ")}</h1>
         <nav className="flex items-center gap-2 text-sm md:text-base">
-          <Link href="/" className="text-azul-dark hover:text-blue-400 transition-colors">
+          <Link href="/" className="text-azul-dark hover:text-blue-400 transition-colors underline">
             Inicio
           </Link>
           <ChevronRight className="h-4 w-4" />
-          <span>{breadcrumb}</span>
+          <span>{name.split(" ").map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(" ")}</span>
         </nav>
       </div>
     </div>

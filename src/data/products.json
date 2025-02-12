@@ -1,45 +1,155 @@
 [
-    {
-      "id": 1,
-      "name": "Laptop Gamer",
-      "category": "Electronics",
-      "description": "High-performance laptop for gaming and work.",
-      "image": "/imagen.jpg"
-    },
+  {
+    "id": 1,
+    "name": "laptop gamer",
+    "category": "Electronics",
+    "description": "High-performance laptop for gaming and work.",
+    "image": "/imagen.jpg",
+    "presentacion": "Tableta",
+    "aplicacion": "Nutriente",
+    "informacion": [
+      {
+        "titulo": "usos",
+        "descripcion": "En la producción de Tripolifosfato y Sales. Nutriente bacterial. Tratamiento de agua potable. Control de corrosión (control de cobre y plomo). Fertirrigacion. Desincrustante y limpiador."
+      },
+      {
+        "titulo": "almacenamiento",
+        "descripcion": "Mantener el recipiente herméticamente cerrado. Proteger del daño físico. Almacene en un área fresca, seca y ventilada, lejos de fuentes de calor, humedad, incompatibilidades y luz solar directa."
+      }
+    ]
+  },
     {
       "id": 2,
       "name": "Smartphone Pro",
       "category": "Electronics",
-      "description": "A powerful smartphone with a high-resolution camera.",
-      "image": "/imagen.jpg"
+      "description": "High-end smartphone with advanced camera technology.",
+      "image": "/imagen.jpg",
+      "presentacion": "Contenedor",
+      "aplicacion": "Nutriente",
+      "informacion": [
+        {
+          "titulo": "usos",
+          "descripcion": "Ideal para fotografía profesional, juegos y productividad."
+        },
+        {
+          "titulo": "almacenamiento",
+          "descripcion": "Mantener en un lugar seco y fresco. Evitar golpes y caídas."
+        }
+      ]
     },
     {
       "id": 3,
-      "name": "Wireless Headphones",
-      "category": "Electronics",
-      "description": "Noise-canceling wireless headphones with long battery life.",
-      "image": "/imagen.jpg"
+      "name": "Fertilizante Orgánico",
+      "category": "Fertilizantes",
+      "description": "Mejora la calidad del suelo y el crecimiento de las plantas.",
+      "image": "/imagen.jpg",
+      "presentacion": "Saco",
+      "aplicacion": "Nutriente",
+      "informacion": [
+        {
+          "titulo": "usos",
+          "descripcion": "Aporta nutrientes esenciales para cultivos agrícolas."
+        },
+        {
+          "titulo": "almacenamiento",
+          "descripcion": "Guardar en un lugar seco y protegido de la humedad."
+        }
+      ]
     },
     {
       "id": 4,
-      "name": "Mechanical Keyboard",
-      "category": "Electronics",
-      "description": "RGB backlit mechanical keyboard with customizable keys.",
-      "image":"/imagen.jpg"
+      "name": "Detergente Industrial",
+      "category": "Productos de Limpieza",
+      "description": "Poderoso limpiador para superficies industriales.",
+      "image": "/imagen.jpg",
+      "presentacion": "Bidon",
+      "aplicacion": "Limpiador",
+      "informacion": [
+        {
+          "titulo": "usos",
+          "descripcion": "Elimina grasa y residuos difíciles en fábricas y talleres."
+        },
+        {
+          "titulo": "almacenamiento",
+          "descripcion": "Mantener en envase cerrado y lejos de fuentes de calor."
+        }
+      ]
     },
     {
       "id": 5,
-      "name": "Gaming Mouse",
-      "category": "Electronics",
-      "description": "Ergonomic gaming mouse with programmable buttons.",
-      "image": "/imagen.jpg"
+      "name": "Herbicida Selectivo",
+      "category": "Agroindustria y agroquimico",
+      "description": "Elimina malezas sin afectar cultivos.",
+      "image": "/imagen.jpg",
+      "presentacion": "Bidon",
+      "aplicacion": "Tratamientos",
+      "informacion": [
+        {
+          "titulo": "usos",
+          "descripcion": "Control efectivo de maleza en campos de cultivo."
+        },
+        {
+          "titulo": "almacenamiento",
+          "descripcion": "Almacenar en un área ventilada y protegida del sol."
+        }
+      ]
     },
     {
       "id": 6,
-      "name": "Smartwatch",
+      "name": "Purificador de Agua",
       "category": "Electronics",
-      "description": "Water-resistant smartwatch with health tracking features.",
-      "image":"/imagen.jpg"
-    }
-  ]
+      "description": "Sistema avanzado de purificación de agua potable.",
+      "image": "/imagen.jpg",
+      "presentacion": "Contenedor",
+      "aplicacion": "Tratamientos",
+      "informacion": [
+        {
+          "titulo": "usos",
+          "descripcion": "Filtra y purifica el agua para el consumo humano."
+        },
+        {
+          "titulo": "almacenamiento",
+          "descripcion": "Guardar en un lugar limpio y seco, lejos de químicos."
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Insecticida Biológico",
+      "category": "Agroindustria y agroquimico",
+      "description": "Protege cultivos sin dañar el medio ambiente.",
+      "image": "/imagen.jpg",
+      "presentacion": "Pastilla",
+      "aplicacion": "Tratamientos",
+      "informacion": [
+        {
+          "titulo": "usos",
+          "descripcion": "Elimina plagas sin afectar la biodiversidad del suelo."
+        },
+        {
+          "titulo": "almacenamiento",
+          "descripcion": "Mantener en un lugar fresco y seco, fuera del alcance de niños."
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "Desinfectante Multiusos",
+      "category": "Productos de Limpieza",
+      "description": "Elimina bacterias y virus en superficies del hogar y oficina.",
+      "image": "/imagen.jpg",
+      "presentacion": "Bidon",
+      "aplicacion": "Limpiador",
+      "informacion": [
+        {
+          "titulo": "usos",
+          "descripcion": "Desinfecta pisos, mesas, baños y áreas de contacto frecuente."
+        },
+        {
+          "titulo": "almacenamiento",
+          "descripcion": "Almacenar en un lugar fresco y seco, alejado del fuego."
+        }
+      ]
+    } 
+]
   

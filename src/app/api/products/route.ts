@@ -1,13 +1,6 @@
 import { NextResponse } from "next/server";
 import fs from "fs";
 import path from "path";
-import { ProductDetail } from "@/types/product";
-
-import { AplicacionType, CategoriaType, PresentacionType } from "@/types/product";
-interface productRequest {
-  id: number;
-  name: string;
-}
 
 export async function GET(req: Request) {
   try {
@@ -20,7 +13,7 @@ export async function GET(req: Request) {
     console.log("filePath", filePath);
     const fileContents = fs.readFileSync(filePath, "utf8");
     const products = JSON.parse(fileContents);
-  
+
     return NextResponse.json({
       success: true,
       tipo: "success",

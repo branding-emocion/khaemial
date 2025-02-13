@@ -4,7 +4,8 @@ import { Category, FilterGroup } from "@/types/filters";
 import { ProductCatalogComp } from "./ProductCatalogComp";
 
 async function getProducts(): Promise<ProductCatalog[]> {
-  const res = await fetch("/api/products");
+  const baseUrl = process.env.API_URL || "http://localhost:3000";
+  const res = await fetch(`${baseUrl}/api/products`);
   if (!res.ok) {
     throw new Error("Failed to fetch products");
   }

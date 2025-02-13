@@ -20,7 +20,7 @@ async function getCategories(): Promise<Category[]> {
     { name: "Todas" },
     { name: "Avicolas y Agropecuarios" },
     { name: "Productos de Limpieza" },
-    { name: "Agroindustria y agroquimico" },
+    { name: "Agroindustria y Agroquimico" },
     { name: "Fertilizantes" },
   ];
 }
@@ -57,5 +57,12 @@ export default async function PageProducts() {
   const f = await getFilterGroup();
   const categoryDefault = "Todas";
 
-  return <ProductCatalogComp iProducts={p} iCategories={c} iFilterGroup={f} iCategory={categoryDefault}/>;
+  return (
+    <ProductCatalogComp
+      iProducts={p}
+      iCategories={c}
+      iFilterGroup={f}
+      iCategory={categoryDefault}
+    />
+  );
 }

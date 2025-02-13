@@ -38,7 +38,7 @@ export type CategoriaType =
   | "Todas"
   | "Avicolas y Agropecuarios"
   | "Productos de Limpieza"
-  | "Agroindustria y agroquimico"
+  | "Agroindustria y Agroquimico"
   | "Fertilizantes";
 
 export type PresentacionType =

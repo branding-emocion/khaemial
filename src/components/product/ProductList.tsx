@@ -13,6 +13,7 @@ export default function ProductList({ products }: ProductListProps) {
           key={product.id}
           product={{
             id: Number(product.id),
+            description: product.description,
             category: product.category,
             name: product.name,
             image: product.image,

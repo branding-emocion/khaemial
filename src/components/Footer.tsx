@@ -10,13 +10,15 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-3 md:gap-8 gap-10 mb-8">
           {/* Center Column */}
           <div className="order-1 md:order-2 flex flex-col items-center text-center">
-            <Image
-              src="/khemia_logotype.webp"
-              alt="Khemia Industrial Logo"
-              width={200}
-              height={60}
-              className="mb-4"
-            />
+            <Link href="/">
+              <Image
+                src="/khemia_logotype.webp"
+                alt="Khemia Industrial Logo"
+                width={200}
+                height={60}
+                className="mb-4"
+              />
+            </Link>
             <div className="w-full h-full flex items-center justify-center">
               <p className="text-sm italic max-w-md text-white/70">
                 "El éxito comienza desde que empiezas a pensar que sí puedes"
@@ -33,13 +35,22 @@ export default function Footer() {
               <Link href="#" className="hover:text-blue-300 transition-colors">
                 Sobre Nosotros
               </Link>
-              <Link href="#" className="hover:text-blue-300 transition-colors">
+              <Link
+                href="/productos"
+                className="hover:text-blue-300 transition-colors"
+              >
                 Productos
               </Link>
-              <Link href="#" className="hover:text-blue-300 transition-colors">
+              <Link
+                href="/#Servicios"
+                className="hover:text-blue-300 transition-colors"
+              >
                 Servicios
               </Link>
-              <Link href="#" className="hover:text-blue-300 transition-colors">
+              <Link
+                href="/contacto"
+                className="hover:text-blue-300 transition-colors"
+              >
                 Contacto
               </Link>
             </nav>

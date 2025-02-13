@@ -8,7 +8,7 @@ import { FaCheckCircle } from "react-icons/fa";
 import Link from "next/link";
 
 async function getProducts(): Promise<ProductDetail[]> {
-  const res = await fetch("http://localhost:3000/api/products");
+  const res = await fetch("/api/products");
   const data = await res.json();
   return data.data;
 }

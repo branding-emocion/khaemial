@@ -32,7 +32,7 @@ export default function Page() {
       console.log("Correo enviado:", response.data);
       return response.data;
     } catch (error) {
-      console.error("Error enviando correo:", error);
+      console.error("Error al enviar correo en la pagina de envio:", error);
       throw error;
     }
   };

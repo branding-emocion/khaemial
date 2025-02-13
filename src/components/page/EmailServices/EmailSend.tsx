@@ -37,7 +37,7 @@ export default function EmailSend() {
       setData(data); // Actualiza el estado con la respuesta
       return data;
     } catch (error) {
-      console.error("Error enviando correo:", error);
+      console.error("Error enviando correo en el componente sendEmail:", error);
       throw error;
     }
   };

@@ -64,7 +64,7 @@ export async function POST(req: Request) {
       data: response.data,
     }); //esto es manejado con un then en el front, asi: .then((res) => console.log(res))
   } catch (error: any) {
-    console.error("Error enviando correo:", error);
+    console.error("Error enviando correo en el metodo post:", error);
     return NextResponse.json({
       success: false,
       tipo: "error",

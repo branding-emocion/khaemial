@@ -2,18 +2,22 @@ import { adapterCatalog } from "@/adapters/productAdapter";
 import { ProductCatalog, ProductDetail } from "@/types/product";
 import { Category, FilterGroup } from "@/types/filters";
 import { ProductCatalogComp } from "./ProductCatalogComp";
+export const dynamic = "force-dynamic";
 
 async function getProducts(): Promise<ProductCatalog[]> {
-  const baseUrl = process.env.API_URL || "http://localhost:3000";
-  const res = await fetch(`${baseUrl}/api/products`);
-  if (!res.ok) {
-    throw new Error("Failed to fetch products");
+  try {
+    const baseUrl = process.env.API_URL || "http://localhost:3000";
+    const res = await fetch(`${baseUrl}/api/products`);
+    if (!res.ok) {
+      throw new Error("Failed to fetch products");
+    }
+    const data = await res.json();
+    const products: ProductDetail[] = data.data;
+    return adapterCatalog(products);
+  } catch (error) {
+    console.error("Error fetching products:", error);
+    return []; // Retorna un array vacío como fallback
   }
-  const data = await res.json();
-
-  const products: ProductDetail[] = data.data;
-
-  return adapterCatalog(products);
 }
 
 async function getCategories(): Promise<Category[]> {

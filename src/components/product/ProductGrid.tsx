@@ -1,10 +1,10 @@
-import { Product } from "@/types/productNew";
+// import { Product } from "@/types/productNew";
 import ProductCard from "./ProductCard";
-import { ProductNew } from "@/data/data";
-
+// import { ProductNew } from "@/data/data";
+import { ProductCatalog } from "@/types/product";
 
 interface ProductGridProps {
-  products: ProductNew[];
+  products: ProductCatalog[];
 }
 
 export default function ProductGrid({ products }: ProductGridProps) {
@@ -15,8 +15,9 @@ export default function ProductGrid({ products }: ProductGridProps) {
           key={product.id}
           product={{
             id: Number(product.id),
+            description: product.description,
             name: product.name,
-            category: product.category?? "",
+            category: product.category ?? "",
             image: product.image,
           }}
         />

@@ -5,6 +5,7 @@ import { FaArrowLeft, FaArrowRight } from "react-icons/fa";
 import { useState, useEffect, useMemo } from "react";
 import { ProductCardCarousel } from "./ProductCardCarousel";
 import { ProductCart } from "@/types/product";
+import { getAllProducts } from "@/utils/fetch";
 export default function ProductCarousel() {
   const [products, setProducts] = useState<ProductCart[]>([]);
   const [[page, direction], setPage] = useState([0, 0]);

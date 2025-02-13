@@ -34,19 +34,20 @@ export interface Params {
 }
 
 //filtros
-type CategoriaType =
+export type CategoriaType =
+  | "Todas"
   | "Avicolas y Agropecuarios"
   | "Productos de Limpieza"
   | "Agroindustria y agroquimico"
   | "Fertilizantes";
 
-type PresentacionType =
+export type PresentacionType =
   | "Bidon"
   | "Saco"
   | "Contenedor"
   | "Pastilla"
   | "Tableta";
 
-type AplicacionType = "Nutriente" | "Limpiador" | "Tratamientos";
+export type AplicacionType = "Nutriente" | "Limpiador" | "Tratamientos";
 
-type TitleInfo = "Usos" | "Almacenamiento" ;
+export type TitleInfo = "Usos" | "Almacenamiento";

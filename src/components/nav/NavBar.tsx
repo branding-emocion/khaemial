@@ -14,7 +14,6 @@ export default function NavBar() {
   useEffect(() => {
     const handleResize = () => {
       if (window.innerWidth > 1024) {
-        console.log(window.innerWidth);
       }
     };
 

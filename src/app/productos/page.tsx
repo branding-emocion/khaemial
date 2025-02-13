@@ -1,138 +1,61 @@
-"use client";
-import SearchBar from "@/components/SearchBar/SearchBarItem";
-import { useState } from "react";
-import CategoryButtons from "@/components/product/CategoryButtons";
-import FilterSidebar from "@/components/product/FilterSidebar";
-import { FaList } from "react-icons/fa6";
-import { IoGridOutline } from "react-icons/io5";
-import ProductGrid from "@/components/product/ProductGrid";
-import ProductList from "@/components/product/ProductList";
-import { categories, filterCategories, ProductNew, products } from "@/data/data";
+import { adapterCatalog } from "@/adapters/productAdapter";
+import { ProductCatalog, ProductDetail } from "@/types/product";
+import { Category, FilterGroup } from "@/types/filters";
+import { ProductCatalogComp } from "./ProductCatalogComp";
 
-export default function PageProductos() {
-  const [selectedCategory, setSelectedCategory] = useState<string>("Todas");
-  const [selectedFilters, setSelectedFilters] = useState<Record<string, string | null>>({});
-  const [searchQuery, setSearchQuery] = useState<string>("");
-  const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
+async function getProducts(): Promise<ProductCatalog[]> {
+  const res = await fetch("http://localhost:3000/api/products");
+  if (!res.ok) {
+    throw new Error("Failed to fetch products");
+  }
+  const data = await res.json();
 
-  const handleFilterChange = (filterGroup: string, value: string) => {
-    setSelectedFilters((current) => ({
-      ...current,
-      [filterGroup]: current[filterGroup] === value ? null : value,
-    }));
+  const products: ProductDetail[] = data.data;
 
-  };
+  return adapterCatalog(products);
+}
 
-  const filteredProducts = products.filter((product) => {
-    // Primero comparamos por label, pero para encontrar la categoria usamos el id del selectedCategory
-    if (selectedCategory !== "Todas" && product.category !== selectedCategory ){
-      return false;
-    }
+async function getCategories(): Promise<Category[]> {
+  return [
+    { name: "Todas" },
+    { name: "Avicolas y Agropecuarios" },
+    { name: "Productos de Limpieza" },
+    { name: "Agroindustria y agroquimico" },
+    { name: "Fertilizantes" },
+  ];
+}
 
-    for (const [filterGroup, value] of Object.entries(selectedFilters)) {
-      if (value) {
-        const productValue = product[filterGroup as keyof ProductNew];
-        if (Array.isArray(productValue)) {
-          if (!productValue.includes(value)) return false;
-        } else if (productValue !== value) {
-          return false;
-        }
-      }
-    }
+// el id del filtro debe tener el mismo nombre que la key del objeto en el array de productos
+async function getFilterGroup(): Promise<FilterGroup[]> {
+  return [
+    {
+      id: "presentacion",
+      name: "Presentación",
+      filters: [
+        { id: "bidon", name: "Bidon" },
+        { id: "Saco", name: "Saco" },
+        { id: "contenedor", name: "Contenedor" },
+        { id: "pastilla", name: "Pastilla" },
+        { id: "Tableta", name: "Tableta" },
+      ],
+    },
+    {
+      id: "aplicacion",
+      name: "Aplicaciones",
+      filters: [
+        { id: "nutriente", name: "Nutriente" },
+        { id: "limpiador", name: "Limpiador" },
+        { id: "tratamientos", name: "Tratamientos" },
+      ],
+    },
+  ];
+}
 
-    if (
-      searchQuery &&
-      !product.name.toLowerCase().includes(searchQuery.toLowerCase())
-    ) {
-      return false;
-    }
+export default async function PageProducts() {
+  const p = await getProducts();
+  const c = await getCategories();
+  const f = await getFilterGroup();
+  const categoryDefault = "Todas";
 
-    return true;
-  });
-
-  const activeFilters = Object.entries(selectedFilters)
-    .filter(([_, value]) => value !== null)
-    .map(([filterGroup, value]) => ({
-      filterGroup,
-      value,
-    }));
-
-  return (
-    <section className="space-y-6 p-4">
-      {/* Search Input */}
-      <SearchBar value={searchQuery} onChange={setSearchQuery} />
-
-      {/* Header: Title and Category Buttons */}
-      <div className="flex items-center justify-between border-b pb-2">
-        <h1 className="text-2xl font-bold">Productos</h1>
-        <CategoryButtons
-          categories={categories}
-          selectedCategory={selectedCategory}
-          onSelectedCategory={setSelectedCategory}
-        />
-      </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-[240px_1fr] gap-6">
-        {/* Filters Sidebar */}
-        <FilterSidebar
-          filterCategories={filterCategories}
-          selectedFilters={selectedFilters}
-          onFilterChange={handleFilterChange}
-        />
-
-        {/* Maint Content */}
-        <div className="space-y-6">
-          {/* Results Sumary */}
-          <div className="flex justify-between items-center">
-            <h2 className="text-xl font-semibold ">
-              {filteredProducts.length} Productos encontrados
-            </h2>
-            <div className="flex gap-2">
-              {/* GRID */}
-              <button className="px-2" onClick={() => setViewMode("grid")}>
-                <IoGridOutline
-                  size={20}
-                  className={` ${
-                    viewMode === "grid" ? "text-azul-dark" : "text-gray-400"
-                  }`}
-                />
-              </button>
-              {/* LINE */}
-              <button className="px-2" onClick={() => setViewMode("list")}>
-                <FaList
-                  size={20}
-                  className={`${
-                    viewMode === "list" ? "text-azul-dark" : "text-gray-400"
-                  }`}
-                />
-              </button>
-            </div>
-          </div>
-          {/* Filters Selected */}
-          {activeFilters.length > 0 && (
-            <div className="flex flex-wrap gap-2">
-              {activeFilters.map(({ filterGroup, value }) => (
-                <div
-                  key={`{category}-${value}`}
-                  className="cursor-pointer text-xs font-semibold bg-gray-100 rounded-lg px-2 py-1 flex gap-1"
-                  onClick={() => handleFilterChange(filterGroup, value as string)}
-                >
-                  <span className="text-primary">{value}</span>
-                  <span className="text-muted-foreground">×</span>
-                </div>
-              ))}
-            </div>
-          )}
-
-          {/* Product Grid */}
-
-          {viewMode === "grid" ? (
-            <ProductGrid products={filteredProducts} />
-          ) : (
-            <ProductList products={filteredProducts} />
-          )}
-        </div>
-      </div>
-    </section>
-  );
+  return <ProductCatalogComp iProducts={p} iCategories={c} iFilterGroup={f} iCategory={categoryDefault}/>;
 }

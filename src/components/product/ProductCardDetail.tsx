@@ -1,26 +1,30 @@
 "use client";
 
-import { ProductNew } from "@/types/productNew";
+import { ProductDetail } from "@/types/product";
 import CarritoIcon from "@/ux/icons/CarritoIcon";
 import { FaFileAlt, FaSearch } from "react-icons/fa";
 import Image from "next/image";
 import { useState } from "react";
 import { MinusIcon, PlusIcon } from "lucide-react";
 import { useCart } from "@/hooks/use-cart";
+import { productAdapter } from "@/adapters/productAdapter";
 
 export default function ProductCardDetail({
   product,
 }: {
-  product: ProductNew;
+  product: ProductDetail;
 }) {
   const { name, category, description, image, presentacion } = product;
   const [isZoomed, setIsZoomed] = useState(false);
   const [quantity, setQuantity] = useState(1);
-  const [selectedSize, setSelectedSize] = useState("250ml");
   const { addProduct } = useCart();
 
   const addToCart = () => {
-    alert(`Added ${quantity} x ${selectedSize} to cart`);
+    //transformar productdetail a productcart y enviar a carrito
+    const productCart = productAdapter(product);
+    //modificar la cantidad del producto
+    addProduct(productCart, quantity);
+    // alert(`Added ${quantity} x ${selectedSize} to cart`);
   };
 
   const showFichaTecnica = () => {

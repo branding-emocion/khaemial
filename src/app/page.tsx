@@ -3,6 +3,7 @@ import ProductCarousel from "@/components/ProductCarousel/ProductCarousel";
 import HeroSection from "@/components/page/HeroSection";
 import AnimatedServicesCard from "@/components/page/AnimatedServicesCard";
 import TechAssistantSection from "@/components/page/TechAssistantSection";
+import Link from "next/link";
 export default function Home() {
   const services = [
     {
@@ -61,9 +62,12 @@ export default function Home() {
         </div>
         <br />
         <div className="flex md:justify-end justify-center">
-          <button className="text-azul-light px-4 py-2 rounded-full hover:bg-azul-light hover:text-blanquito transition-colors">
+          <Link
+            href="/productos"
+            className="text-azul-light px-4 py-2 rounded-full hover:bg-azul-light hover:text-blanquito transition-colors"
+          >
             Ver todos los productos
-          </button>
+          </Link>
         </div>
         <ProductCarousel />
         <div className="my-32"></div>

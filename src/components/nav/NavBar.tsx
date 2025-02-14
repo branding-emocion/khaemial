@@ -28,7 +28,7 @@ export default function NavBar() {
     { href: "/productos", text: "Productos" },
     { href: "/nosotros", text: "Nosotros" },
     { href: "/#Servicios", text: "Servicios" },
-    { href: "/send", text: "Probar Correo" },
+    { href: "/contacto", text: "Contacto" },
   ];
 
   return (

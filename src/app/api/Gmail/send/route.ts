@@ -1,5 +1,5 @@
 // import { NextApiRequest, NextApiResponse } from "next";
-import { NextRequest, NextResponse } from "next/server";
+import { NextResponse } from "next/server";
 import { google } from "googleapis";
 import { createMail } from "@/utils/gmail";
 import { auth } from "@/auth";
@@ -10,7 +10,7 @@ interface EmailRequest {
   message: string;
 }
 
-export async function POST(req: NextRequest, res: NextResponse) {
+export async function POST(req: Request) {
   console.log("Enviando correo");
   const session = await auth();
 

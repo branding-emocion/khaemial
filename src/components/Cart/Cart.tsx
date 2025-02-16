@@ -7,9 +7,10 @@ import { phoneNumber } from "@/utils/consts";
 import { useEffect, useState } from "react";
 import { useToast } from "@/hooks/use-toast";
 import { ToastAction } from "@/components/ui/toast";
+import { useSession } from "next-auth/react";
 
 import { type fromValues } from "@/types/quoteFrom";
-
+import { signIn } from "next-auth/react";
 import CartList from "./CartList";
 import FromModal from "./FormModal";
 type Data = {
@@ -22,6 +23,7 @@ export default function Cart() {
   const { items, removeAll } = useCart();
   const [showQuoteModal, setShowQuoteModal] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
+  const { data: session } = useSession();
 
   const total = items.reduce(
     (sum, item) => sum + item.price * item.quantity,
@@ -71,6 +73,10 @@ export default function Cart() {
   };
 
   const handleQuoteSubmitEmail = (data: fromValues) => {
+    if (!session) {
+      console.log("No estás autenticado, inicia sesión para enviar correos");
+      signIn("google");
+    }
     let fullMessage =
       messageEmail +
       ` \nDatos del comprador:\n\nNombre: ${data.fullName}\nDNI/RUC: ${data.documentNumber}\nEmail: ${data.email}\nTeléfono: ${data.phone}`;

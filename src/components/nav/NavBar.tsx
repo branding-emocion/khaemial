@@ -7,9 +7,10 @@ import MobileMenu from "./MobileMenu";
 import { FaShoppingCart, FaBars } from "react-icons/fa";
 import Image from "next/image";
 import Cart from "../Cart/Cart";
-
+import { useSession } from "next-auth/react";
 export default function NavBar() {
   const [isOpen, setIsOpen] = useState(false);
+  const { data: session } = useSession();
 
   useEffect(() => {
     const handleResize = () => {
@@ -52,6 +53,11 @@ export default function NavBar() {
             {links.map((link, index) => (
               <NavLink key={index} href={link.href} text={link.text} />
             ))}
+            {session?.user?.name ? (
+              <p>hay usuario, {session.user.name}</p>
+            ) : (
+              <p>no hay sesion</p>
+            )}
           </div>
           {/* <FaShoppingCart className="w-5 h-5 text-gray-700 transition-colors duration-300" /> */}
           <Cart></Cart>

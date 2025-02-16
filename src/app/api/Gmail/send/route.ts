@@ -2,7 +2,7 @@
 import { NextResponse } from "next/server";
 import { google } from "googleapis";
 import { createMail } from "@/utils/gmail";
-import { auth } from "@/auth";
+import { auth, signIn } from "@/auth";
 
 interface EmailRequest {
   to: string;
@@ -13,13 +13,23 @@ interface EmailRequest {
 export async function POST(req: Request) {
   console.log("Enviando correo");
   const session = await auth();
+  console.log("Session", session);
 
   if (!session) {
+    // signIn("google");
+    // redirect("/api/auth/signin?callbackUrl=/api/Gmail/send");
+    // No hay sesión, no se puede enviar el correo
+    // autenticar al usuario
     return NextResponse.json({
       success: false,
       tipo: "error",
-      message: "Usuario no autenticado, falta token de acceso",
+      message: "No estás autenticado, inicia sesión para enviar correos",
     });
+    // return NextResponse.json({
+    //   success: false,
+    //   tipo: "error",
+    //   message: "Usuario no autenticado, falta token de acceso",
+    // });
   }
 
   try {
@@ -66,7 +76,7 @@ export async function POST(req: Request) {
     return NextResponse.json({
       success: false,
       tipo: "error",
-      message: "Error enviando correo: " + error.message,
+      message: "Error enviando correo en la ruta: " + error.message,
     });
   }
 }

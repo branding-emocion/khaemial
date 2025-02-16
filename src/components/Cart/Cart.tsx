@@ -85,20 +85,6 @@ export default function Cart() {
             </div>
           </div>
 
-          {/* Cart Items */}
-          {/* <div className="flex-1 overflow-auto p-4">
-            {items.map((item) => (
-              <div key={item.id}>
-                {" "}
-                <CartItem
-                  product={item}
-                  onUpdateQuantity={addProduct}
-                  onDecreaseQuantity={removeProduct}
-                  onRemove={removeDirectProduct}
-                />{" "}
-              </div>
-            ))}
-          </div> */}
           <CartList />
 
           {/* Footer */}

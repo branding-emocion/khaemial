@@ -7,7 +7,8 @@ import { FaShoppingCart, FaBars } from "react-icons/fa";
 import Image from "next/image";
 import Cart from "../Cart/Cart";
 import { useSession } from "next-auth/react";
-import { SignOut } from "../page/GoogleServices/SignOut";
+import SignOut from "../page/GoogleServices/SignOut";
+import SignIn from "../page/GoogleServices/SignIn";
 import UserAvatar from "../page/GoogleServices/UserAvatar";
 export default function NavBar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -61,7 +62,7 @@ export default function NavBar() {
                 <SignOut></SignOut>
               </div>
             ) : (
-              <p>no hay sesion</p>
+              <SignIn></SignIn>
             )}
           </div>
           {/* <FaShoppingCart className="w-5 h-5 text-gray-700 transition-colors duration-300" /> */}

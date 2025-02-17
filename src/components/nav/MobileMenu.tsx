@@ -4,7 +4,8 @@ import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { FaExpandAlt } from "react-icons/fa";
 import { useSession } from "next-auth/react";
-import { SignOut } from "../page/GoogleServices/SignOut";
+import SignOut from "../page/GoogleServices/SignOut";
+import SignIn from "../page/GoogleServices/SignIn";
 import UserAvatar from "../page/GoogleServices/UserAvatar";
 
 interface MobileMenuProps {
@@ -83,7 +84,7 @@ export default function MobileMenu({
                 <SignOut></SignOut>
               </div>
             ) : (
-              <p>no hay sesion</p>
+              <SignIn></SignIn>
             )}
           </nav>
         </div>

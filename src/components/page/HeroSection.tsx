@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import Image from "next/image";
-import Button from "../Button/Button";
+import Link from "next/link";
 
 export default function HeroSection() {
   return (
@@ -72,7 +72,12 @@ export default function HeroSection() {
             }}
             className="flex mt-10"
           >
-            <Button text="Compra Ahora"></Button>
+            <Link
+              href="/productos"
+              className="bg-green-500 hover:bg-green-600 text-white py-2 px-4 rounded-md"
+            >
+              Compra Ahora
+            </Link>
           </motion.div>
         </div>
 
@@ -163,7 +168,12 @@ export default function HeroSection() {
             }}
             className="flex mt-10"
           >
-            <Button text="Compra Ahora"></Button>
+            <Link
+              href="/productos"
+              className="bg-green-500 hover:bg-green-600 text-white py-2 px-4 rounded-md"
+            >
+              Compra Ahora
+            </Link>
           </motion.div>
         </div>
       </div>

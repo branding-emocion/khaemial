@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { useCart } from "@/hooks/use-cart";
 import { ProductCart } from "@/types/product";
+import { useRouter } from "next/navigation";
 // import { Button } from "@/components/ui/button";
 // import { Card, CardContent } from "@/components/ui/card";
 
@@ -10,7 +11,17 @@ interface ProductCardProps {
 }
 
 export function ProductCardCarousel({ product, isBigger }: ProductCardProps) {
+  const router = useRouter();
   const { addProduct } = useCart();
+  const handleSeeMoreButton = () => {
+    // href={`/productos/${product.name.replace(/\s+/g, "-").toLowerCase()}`}
+    // href={`/productos/${encodeURIComponent(product.name.toLowerCase().replace(/ /g, "-"))}`}
+    router.push(
+      `/productos/${encodeURIComponent(
+        product.name.toLowerCase().replace(/ /g, "-")
+      )}`
+    );
+  };
   return (
     <div
       className={`w-full md:max-w-[300px] max-w-[230px] md:hover:scale-[1.10] hover:scale-105  transition-transform`}
@@ -34,11 +45,14 @@ export function ProductCardCarousel({ product, isBigger }: ProductCardProps) {
           {product.price.toFixed(2)}
         </p>
         <div className="w-full flex justify-center gap-4 md:text-base text-sm">
-          <button className="bg-azul-light hover:bg-azul-dark text-white py-2 px-4">
+          <button
+            className="bg-azul-light hover:bg-azul-dark text-white py-2 px-4 rounded-md"
+            onClick={handleSeeMoreButton}
+          >
             Ver más
           </button>
           <button
-            className=" bg-green-500 hover:bg-green-800 text-white py-2 px-4"
+            className=" bg-green-500 hover:bg-green-600 text-white py-2 px-4 rounded-md"
             onClick={() => addProduct(product)}
           >
             Comprar

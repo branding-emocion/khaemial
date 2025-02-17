@@ -5,15 +5,25 @@ import { IoIosCloseCircleOutline } from "react-icons/io";
 import { useCart } from "@/hooks/use-cart";
 import { phoneNumber } from "@/utils/consts";
 import { useEffect, useState } from "react";
+import { useToast } from "@/hooks/use-toast";
+import { ToastAction } from "@/components/ui/toast";
+import { useSession } from "next-auth/react";
 
 import { type fromValues } from "@/types/quoteFrom";
-
+import { signIn } from "next-auth/react";
 import CartList from "./CartList";
 import FromModal from "./FormModal";
+type Data = {
+  tipo: string;
+  message: string;
+};
 export default function Cart() {
+  const { toast } = useToast();
+  const [data, setData] = useState<Data>();
   const { items, removeAll } = useCart();
   const [showQuoteModal, setShowQuoteModal] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
+  const { data: session } = useSession();
 
   const total = items.reduce(
     (sum, item) => sum + item.price * item.quantity,
@@ -21,27 +31,96 @@ export default function Cart() {
   );
   const totalProducts = items.reduce((sum, item) => sum + item.quantity, 0);
 
-  const message = `¡Hola KhemiaBot! %0A%0A  Aquí está mi pedido  :%0A%0A${items
+  const messageWhatsApp = `¡Hola KhemiaBot! %0A%0A  Aquí está mi pedido  :%0A%0A${items
     .map(
       (item) =>
-        `- ${item.name} - (x${item.quantity}) : $${item.price * item.quantity}`
+        `- ${item.name} - (x${item.quantity}) : $${(
+          item.price * item.quantity
+        ).toFixed(2)}`
     )
     .join(
       "%0A"
-    )}%0A%0ACantidad de productos: ${totalProducts}%0A%0ATotal del Pedido: $${total}`;
+    )}%0A%0ACantidad de productos: ${totalProducts}%0A%0ATotal del Pedido: $${total.toFixed(
+    2
+  )}`;
 
-  const handleQuoteSubmit = (data: fromValues) => {
-    const fullMessage = `${message}%0A%0ADatos del comprador:%0A%0ANombre: ${data.fullName}%0ADNI/RUC: ${data.documentNumber}%0AEmail: ${data.email}%0ATeléfono: ${data.phone}%0ADetalles: ${data.details}`;
+  const messageEmail = `¡Hola KhemiaBot!\n\nAquí está mi pedido:\n\n${items
+    .map(
+      (item) =>
+        `- ${item.name} - (x${item.quantity}) : $${(
+          item.price * item.quantity
+        ).toFixed(2)}`
+    )
+    .join(
+      "\n"
+    )}\n\nCantidad de productos: ${totalProducts}\n\nTotal del Pedido: $${total.toFixed(
+    2
+  )}`;
+
+  const createMessage = (data: fromValues) => {
+    let fullMessage = `${messageWhatsApp}%0A%0ADatos del comprador:%0A%0ANombre: ${data.fullName}%0ADNI/RUC: ${data.documentNumber}%0AEmail: ${data.email}%0ATeléfono: ${data.phone}`;
+
+    data.details ? (fullMessage += `%0ADetalles: ${data.details}`) : null;
+    return fullMessage;
+  };
+
+  const handleQuoteSubmitWhatsApp = (data: fromValues) => {
+    setData({ tipo: "success", message: "Pedido enviado" });
+    const fullMessage = createMessage(data);
     window.open(`https://wa.me/${phoneNumber}?text=${fullMessage}`, "_blank");
     setShowQuoteModal(false);
     setIsOpen(false);
   };
 
+  const handleQuoteSubmitEmail = (data: fromValues) => {
+    if (!session) {
+      console.log("No estás autenticado, inicia sesión para enviar correos");
+      signIn("google");
+    }
+    let fullMessage =
+      messageEmail +
+      ` \nDatos del comprador:\n\nNombre: ${data.fullName}\nDNI/RUC: ${data.documentNumber}\nEmail: ${data.email}\nTeléfono: ${data.phone}`;
+
+    if (data.details) {
+      fullMessage += `\nDetalles: ${data.details}`;
+    }
+    sendEmail("quilichedeysi@gmail.com", "Cotizar Compra", fullMessage);
+  };
+
+  const sendEmail = async (to: String, subject: String, message: String) => {
+    try {
+      const response = await fetch("/api/Gmail/send", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ to, subject, message }),
+      }); // Envia el correo y espera la respuesta
+
+      const data = await response.json();
+      console.log("correo enviado (cliente)", data);
+      setData(data); // Actualiza el estado con la respuesta
+      return data;
+    } catch (error) {
+      console.error("Error enviando correo en el componente sendEmail:", error);
+      throw error;
+    }
+  };
   useEffect(() => {
     if (totalProducts === 0) {
       setShowQuoteModal(false);
     }
   }, [totalProducts]);
+
+  useEffect(() => {
+    if (!data) return;
+    toast({
+      title: data.tipo === "success" ? "!Felicidades!" : "Error",
+      description: data.message,
+      className: data.tipo === "success" ? "bg-green-200" : "bg-red-200",
+      action: <ToastAction altText="Cerrar Alerta">Hecho</ToastAction>,
+    });
+  }, [data]);
 
   return (
     <>
@@ -85,7 +164,21 @@ export default function Cart() {
             </div>
           </div>
 
-          <CartList />
+          {/* Cart Items */}
+          {/* <div className="flex-1 overflow-auto p-4">
+            {items.map((item) => (
+              <div key={item.id}>
+                {" "}
+                <CartItem
+                  product={item}
+                  onUpdateQuantity={addProduct}
+                  onDecreaseQuantity={removeProduct}
+                  onRemove={removeDirectProduct}
+                />{" "}
+              </div>
+            ))}
+          </div> */}
+          <CartList setIsOpenCart={setIsOpen} />
 
           {/* Footer */}
           <div className="border-t p-4 space-y-4">
@@ -126,8 +219,8 @@ export default function Cart() {
       <FromModal
         isOpen={showQuoteModal}
         onClose={() => setShowQuoteModal(false)}
-        onSubmit={handleQuoteSubmit}
-        message={message}
+        onSubmitWhatsApp={handleQuoteSubmitWhatsApp}
+        onSubmitEmail={handleQuoteSubmitEmail}
         total={total}
       />
     </>

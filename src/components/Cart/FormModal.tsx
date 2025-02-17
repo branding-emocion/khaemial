@@ -27,16 +27,16 @@ import CartList from "./CartList";
 interface QuoteModalProps {
   isOpen: boolean;
   onClose: () => void;
-  onSubmit: (data: fromValues) => void;
-  message: string;
+  onSubmitWhatsApp: (data: fromValues) => void;
+  onSubmitEmail: (data: fromValues) => void;
   total?: number;
 }
 
 export default function FromModal({
   isOpen,
   onClose,
-  onSubmit,
-  message,
+  onSubmitWhatsApp,
+  onSubmitEmail,
   total,
 }: QuoteModalProps) {
   const form = useForm<fromValues>({
@@ -57,9 +57,18 @@ export default function FromModal({
   //     form.reset();
   //   });
   // };
+  // const submit = (value: String) => {
+  //   switch (value) {
+  //     case "WhatsApp":
 
-  const handleFormSubmit = form.handleSubmit((data) => {
-    onSubmit(data);
+  // };
+
+  const handleWhatsAppSubmit = form.handleSubmit((data) => {
+    onSubmitWhatsApp(data);
+    form.reset();
+  });
+  const handleEmailSubmit = form.handleSubmit((data) => {
+    onSubmitEmail(data);
     form.reset();
   });
   return (
@@ -81,7 +90,7 @@ export default function FromModal({
         <div className="grid md:grid-cols-2 grid-cols-1 gap-8 p-4">
           <Form {...form}>
             <form
-              onSubmit={handleFormSubmit}
+              // onSubmit={handleFormSubmit}
               className="space-y-4 flex flex-col justify-between"
             >
               <div className="">
@@ -106,7 +115,7 @@ export default function FromModal({
                     name="documentNumber"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>DNI | RUC (Solo números)</FormLabel>
+                        <FormLabel>DNI | RUC</FormLabel>
                         <FormControl>
                           <Input type="number" {...field} />
                         </FormControl>
@@ -121,7 +130,7 @@ export default function FromModal({
                     name="email"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>Email (Requerido)</FormLabel>
+                        <FormLabel>Email</FormLabel>
                         <FormControl>
                           <Input type="email" {...field} />
                         </FormControl>
@@ -134,9 +143,9 @@ export default function FromModal({
                     name="phone"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>Teléfono (Requerido)</FormLabel>
+                        <FormLabel>Teléfono</FormLabel>
                         <FormControl>
-                          <Input type="tel" {...field} />
+                          <Input type="number" {...field} />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
@@ -148,7 +157,7 @@ export default function FromModal({
               name="volume"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Volumen (Requerido)</FormLabel>
+                  <FormLabel>Volumen</FormLabel>
                   <FormControl>
                     <Input {...field} />
                   </FormControl>
@@ -178,12 +187,14 @@ export default function FromModal({
                 <Button
                   type="submit"
                   className="w-full bg-green-500 hover:bg-azul-contrast flex items-center justify-center"
+                  onClick={handleWhatsAppSubmit}
                 >
                   WhatsApp <FaWhatsapp className="" />
                 </Button>
                 <Button
                   type="submit"
                   className="w-full bg-red-500 hover:bg-azul-contrast flex items-center justify-center"
+                  onClick={handleEmailSubmit}
                 >
                   Correo <IoMdMail className="" />
                 </Button>

@@ -3,6 +3,9 @@ import { LinkMenu } from "@/types/linksMenu";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { FaExpandAlt } from "react-icons/fa";
+import { useSession } from "next-auth/react";
+import { SignOut } from "../page/GoogleServices/SignOut";
+import UserAvatar from "../page/GoogleServices/UserAvatar";
 
 interface MobileMenuProps {
   isOpen: boolean;
@@ -16,6 +19,7 @@ export default function MobileMenu({
   onClose,
 }: MobileMenuProps) {
   const sidebarRef = useRef<HTMLDivElement>(null);
+  const { data: session } = useSession();
 
   useEffect(() => {
     const handleClickOutsite = (event: MouseEvent) => {
@@ -65,8 +69,22 @@ export default function MobileMenu({
           </div>
           <nav className="space-y-4 flex flex-col ">
             {links.map((link, index) => (
-              <MobileLink onClose={onClose} key={index} href={link.href} text={link.text} />
+              <MobileLink
+                onClose={onClose}
+                key={index}
+                href={link.href}
+                text={link.text}
+              />
             ))}
+            {session?.user?.name ? (
+              <div className="flex gap-2 items-center px-4 py-4">
+                {/* <p>hay usuario, {session.user.name}</p> */}
+                <UserAvatar></UserAvatar>
+                <SignOut></SignOut>
+              </div>
+            ) : (
+              <p>no hay sesion</p>
+            )}
           </nav>
         </div>
       </div>
@@ -74,7 +92,11 @@ export default function MobileMenu({
   );
 }
 
-function MobileLink({ href, text, onClose }: LinkMenu & { onClose: () => void }) {
+function MobileLink({
+  href,
+  text,
+  onClose,
+}: LinkMenu & { onClose: () => void }) {
   return (
     <Link
       href={href}

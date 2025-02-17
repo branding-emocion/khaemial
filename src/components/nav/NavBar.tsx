@@ -1,6 +1,5 @@
 "use client";
 import { LinkMenu } from "@/types/linksMenu";
-import CarritoIcon from "@/ux/icons/CarritoIcon";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import MobileMenu from "./MobileMenu";
@@ -8,6 +7,8 @@ import { FaShoppingCart, FaBars } from "react-icons/fa";
 import Image from "next/image";
 import Cart from "../Cart/Cart";
 import { useSession } from "next-auth/react";
+import { SignOut } from "../page/GoogleServices/SignOut";
+import UserAvatar from "../page/GoogleServices/UserAvatar";
 export default function NavBar() {
   const [isOpen, setIsOpen] = useState(false);
   const { data: session } = useSession();
@@ -54,7 +55,11 @@ export default function NavBar() {
               <NavLink key={index} href={link.href} text={link.text} />
             ))}
             {session?.user?.name ? (
-              <p>hay usuario, {session.user.name}</p>
+              <div className="flex gap-2 items-center">
+                {/* <p>hay usuario, {session.user.name}</p> */}
+                <UserAvatar></UserAvatar>
+                <SignOut></SignOut>
+              </div>
             ) : (
               <p>no hay sesion</p>
             )}

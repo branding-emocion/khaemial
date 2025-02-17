@@ -11,7 +11,14 @@ declare module "next-auth" {
 export const { handlers, auth, signIn, signOut } = NextAuth({
   providers: [
     Google({
-      authorization: { params: { access_type: "offline", prompt: "consent" } },
+      authorization: {
+        params: {
+          access_type: "offline",
+          prompt: "consent",
+          scope:
+            "openid email profile https://www.googleapis.com/auth/gmail.send",
+        },
+      },
     }),
   ],
   callbacks: {

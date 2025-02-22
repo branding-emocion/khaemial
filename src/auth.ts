@@ -65,7 +65,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
       return token;
     },
     async session({ session, token }) {
-      session.error = token.error as "RefreshTokenError" | undefined;
+      session.error = token.error as "RefreshTokenError";
       session.accessToken = token.accessToken as string;
       return session;
     },

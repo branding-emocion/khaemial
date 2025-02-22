@@ -84,8 +84,9 @@ export default function Cart() {
     if (data.details) {
       fullMessage += `\nDetalles: ${data.details}`;
     }
-    sendEmail("quilichedeysi@gmail.com", "Cotizar Compra", fullMessage);
+    sendEmail("danielarmasabad@gmail.com", "Cotizar Compra", fullMessage);
   };
+
 
   const sendEmail = async (to: String, subject: String, message: String) => {
     try {

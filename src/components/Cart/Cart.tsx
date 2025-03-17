@@ -84,9 +84,12 @@ export default function Cart() {
     if (data.details) {
       fullMessage += `\nDetalles: ${data.details}`;
     }
-    sendEmail("danielarmasabad@gmail.com", "Cotizar Compra", fullMessage);
+    sendEmail(
+      "comercial@khemiaindustrialperu.com",
+      "Cotizar Compra",
+      fullMessage
+    );
   };
-
 
   const sendEmail = async (to: String, subject: String, message: String) => {
     try {

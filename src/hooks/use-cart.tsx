@@ -35,8 +35,8 @@ export const useCart = create(
           );
           set({ items: newProducts });
         } else {
-          //si el producto no existe, lo agregamos al array
-          productItem.quantity = 1;
+          //si el producto no existe, lo agregamos al array con la cantidad especificada
+          productItem.quantity = count ? count : 1;
           set({ items: [...currentProducts, productItem] });
         }
       },

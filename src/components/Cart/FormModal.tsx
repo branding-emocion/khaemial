@@ -57,7 +57,7 @@ export default function FromModal({
   //     form.reset();
   //   });
   // };
-  // const submit = (value: String) => {
+  // const submit = -(value: String) => {
   //   switch (value) {
   //     case "WhatsApp":
 

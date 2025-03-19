@@ -73,10 +73,10 @@ async function DetailProduct({
     return (
       <section>
         <ProductHeader title={DetailProduct.name} name={DetailProduct.name} />
-        <div className="p-10">
+        <div className="pb-5 w-full">
           <ProductCardDetail product={DetailProduct} />
         </div>
-        <div className="flex justify-center items-center py-10">
+        <div className="flex justify-center items-center pb-5">
           <ProductSelector product={DetailProduct} />
         </div>
         <div>

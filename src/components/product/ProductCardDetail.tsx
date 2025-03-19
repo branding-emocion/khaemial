@@ -20,11 +20,8 @@ export default function ProductCardDetail({
   const { addProduct } = useCart();
 
   const addToCart = () => {
-    //transformar productdetail a productcart y enviar a carrito
     const productCart = productAdapter(product);
-    //modificar la cantidad del producto
     addProduct(productCart, quantity);
-    // alert(`Added ${quantity} x ${selectedSize} to cart`);
   };
 
   const showFichaTecnica = () => {
@@ -45,10 +42,9 @@ export default function ProductCardDetail({
   };
 
   return (
-    <article className="md:flex gap-10 items-center">
-      {/* Imagen del producto */}
+    <article className="md:flex gap-12 items-center bg-gradient-to-r from-blue-200 via-blue-400 to-blue-600 shadow-lg rounded-xl p-6 text-white">
       <div
-        className="relative w-full min-h-[400px] md:w-[50%] overflow-hidden"
+        className="relative w-full min-h-[400px] md:w-[50%] overflow-hidden rounded-lg"
         onMouseEnter={() => setIsZoomed(true)}
         onMouseLeave={() => setIsZoomed(false)}
       >
@@ -58,82 +54,70 @@ export default function ProductCardDetail({
             alt={name}
             layout="fill"
             objectFit={isZoomed ? "cover" : "cover"}
-            className={`rounded-sm transition-transform duration-300 ${
+            className={`rounded-lg transition-transform duration-300 ${
               isZoomed ? "scale-150" : "scale-100"
             }`}
           />
         ) : (
-          <div className="w-full h-full flex items-center justify-center bg-gray-200">
-            <span className="text-gray-500">Sin imagen</span>
+          <div className="w-full h-full flex items-center justify-center bg-gray-300 rounded-lg">
+            <span className="text-gray-800">Sin imagen</span>
           </div>
         )}
         <FaSearch
-          className="absolute top-2 right-2 text-white bg-black/50 rounded-full p-1 cursor-pointer"
+          className="absolute top-2 right-2 text-white bg-black/50 rounded-full p-1 cursor-pointer hover:bg-black/70 transition"
           size={24}
         />
       </div>
 
-      {/* Información del producto */}
-      <div className="py-4 space-y-6 md:space-y-8 md:w-[50%]">
-        <div className="space-y-2 md:space-y-4">
-          <h1 className="text-4xl font-bold">
-            {name
-              .split(" ")
-              .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-              .join(" ")}
-          </h1>
-          <p className="text-gray-700">{category ?? "Sin categoría"}</p>
-          <div className="bg-gray-100 p-3 rounded-lg">
-            <p className="text-gray-700 font-semibold">Presentación:</p>
-            <p className="text-gray-600 font-medium">
-              {presentacion ?? "No especificado"}
-            </p>
+      <div className="py-4 space-y-6 md:w-[50%]">
+        <div className="space-y-3">
+          <h1 className="text-4xl font-bold capitalize text-white">{name}</h1>
+          <p className="text-sm bg-blue-300 px-3 py-1 rounded-full inline-block text-black">
+            {category ?? "Sin categoría"}
+          </p>
+          <div className="bg-blue-500 p-4 rounded-lg border border-white">
+            <p className="font-semibold">Presentación:</p>
+            <p className="font-medium">{presentacion ?? "No especificado"}</p>
           </div>
         </div>
         <div>
           <h3 className="font-bold">Descripción</h3>
-          <p className="text-gray-700">
-            {description ?? "No hay descripción disponible"}
-          </p>
+          <p>{description ?? "No hay descripción disponible"}</p>
         </div>
-        {/* Selección de cantidad */}
         <div className="space-y-2">
           <label className="font-semibold">Cantidad</label>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-3">
             <button
-              className="p-2 border rounded bg-gray-200"
+              className="p-3 border rounded-lg bg-blue-500 hover:bg-blue-400 transition"
               onClick={decreaseQuantity}
               disabled={quantity <= 1}
             >
-              <MinusIcon className="h-4 w-4" />
+              <MinusIcon className="h-5 w-5 text-white" />
             </button>
-            <span className="w-12 text-center text-lg font-semibold">
-              {quantity}
-            </span>
+            <span className="w-12 text-center text-lg font-semibold">{quantity}</span>
             <button
-              className="p-2 border rounded bg-gray-200"
+              className="p-3 border rounded-lg bg-blue-500 hover:bg-blue-400 transition"
               onClick={increaseQuantity}
             >
-              <PlusIcon className="h-4 w-4" />
+              <PlusIcon className="h-5 w-5 text-white" />
             </button>
           </div>
         </div>
 
-        {/* Botones de acción */}
         <div className="w-full flex flex-col gap-4">
           <button
-            className="py-3 w-full bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-700 transition-colors flex items-center justify-center gap-2"
+            className="py-3 w-full bg-blue-500 text-white rounded-lg font-semibold hover:bg-blue-700 transition flex items-center justify-center gap-2 shadow-md"
             onClick={addToCart}
           >
             Agregar al Carrito
             <CarritoIcon color="white" size={20} />
           </button>
           <button
-            className="py-3 w-full border border-blue-600 text-blue-600 rounded-lg font-semibold hover:bg-blue-100 transition-colors flex items-center justify-center gap-2"
+            className="py-3 w-full border border-white text-white rounded-lg font-semibold hover:bg-white hover:text-blue-900 transition flex items-center justify-center gap-2 shadow-sm"
             onClick={showFichaTecnica}
           >
             Ficha Técnica
-            <FaFileAlt color="black" size={20} />
+            <FaFileAlt size={20} />
           </button>
         </div>
       </div>

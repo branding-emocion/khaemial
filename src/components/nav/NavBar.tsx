@@ -1,19 +1,21 @@
 "use client";
-import { LinkMenu } from "@/types/linksMenu";
-import CarritoIcon from "@/ux/icons/CarritoIcon";
+import { useState, useEffect } from "react";
 import Link from "next/link";
-import { useEffect, useState } from "react";
-import MobileMenu from "./MobileMenu";
-import { FaShoppingCart, FaBars } from "react-icons/fa";
 import Image from "next/image";
+import { FaBars } from "react-icons/fa";
 import Cart from "../Cart/Cart";
+import MobileMenu from "./MobileMenu";
+import { motion } from "framer-motion";
 
 export default function NavBar() {
   const [isOpen, setIsOpen] = useState(false);
+  const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+  let timeoutId: NodeJS.Timeout;
 
   useEffect(() => {
     const handleResize = () => {
       if (window.innerWidth > 1024) {
+        setIsOpen(false);
       }
     };
 
@@ -23,13 +25,21 @@ export default function NavBar() {
     };
   }, []);
 
-  const links: LinkMenu[] = [
+  const links = [
     { href: "/", text: "Inicio" },
-    { href: "/productos", text: "Productos" },
+    { href: "/productos", text: "Productos" },  
     { href: "/nosotros", text: "Nosotros" },
     { href: "/#Servicios", text: "Servicios" },
     { href: "/send", text: "Probar Correo" },
   ];
+
+  const subCategories = [
+    { href: `/productos?category=${encodeURIComponent("Avicolas y Agropecuarios")}`, text: "Avícolas y Agropecuarios" },
+    { href: `/productos?category=${encodeURIComponent("Productos de Limpieza")}`, text: "Productos de Limpieza" },
+    { href: `/productos?category=${encodeURIComponent("Agroindustria y Agroquimico")}`, text: "Agroindustria y Agroquímico" },
+    { href: `/productos?category=${encodeURIComponent("Fertilizantes")}`, text: "Fertilizantes" },
+  ];
+  
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-black/10 bg-white">
@@ -40,53 +50,64 @@ export default function NavBar() {
             alt="Khemia Industrial Logo"
             width={180}
             height={20}
-            priority={true}
-            className="hover:scale-105 transition-transform "
+            priority
+            className="hover:scale-105 transition-transform"
           />
-          {/* <p>Khemia Industrial</p> */}
         </Link>
 
         {/* Desktop Navigation */}
         <nav className="hidden lg:flex gap-10 items-center">
-          <div className="flex gap-6 items-center">
-            {links.map((link, index) => (
-              <NavLink key={index} href={link.href} text={link.text} />
-            ))}
+          <Link href="/" className="text-[#374151] font-semibold hover:text-azul-light">
+            Inicio
+          </Link>
+          <div className="relative" onMouseEnter={() => {
+            clearTimeout(timeoutId);
+            setIsDropdownOpen(true);
+          }} onMouseLeave={() => {
+            timeoutId = setTimeout(() => setIsDropdownOpen(false), 300);
+          }}>
+            <Link href="/productos" className="text-[#374151] font-semibold hover:text-azul-light">
+              Productos
+            </Link>
+            {isDropdownOpen && (
+              <motion.div
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: 10 }}
+                className="absolute left-0 mt-2 w-56 bg-white border border-gray-200 shadow-lg rounded-lg overflow-hidden"
+              >
+                {subCategories.map((sub, index) => (
+                  <Link
+                    key={index}
+                    href={sub.href}
+                    className="block px-4 py-3 text-gray-700 hover:bg-azul-light hover:text-white transition-colors"
+                  >
+                    {sub.text}
+                  </Link>
+                ))}
+              </motion.div>
+            )}
           </div>
-          {/* <FaShoppingCart className="w-5 h-5 text-gray-700 transition-colors duration-300" /> */}
-          <Cart></Cart>
+
+          {links.filter(link => link.text!="Inicio" && link.text!="Productos" ).map((link, index) => (
+            <Link key={index} href={link.href} className="text-[#374151] font-semibold hover:text-azul-light">
+              {link.text}
+            </Link>
+          ))}
+          <Cart />
         </nav>
 
         {/* Mobile Navigation */}
         <div className="lg:hidden flex gap-2 items-center">
-          <button
-            className="hover:bg-gray-100 p-2 rounded-md transition-colors duration-300"
-            onClick={() => setIsOpen(!isOpen)}
-          >
-            <FaBars className="w-5 h-5 text-gray-700 transition-colors duration-300" />
+          <button className="hover:bg-gray-100 p-2 rounded-md transition-colors duration-300" onClick={() => setIsOpen(!isOpen)}>
+            <FaBars className="w-5 h-5 text-gray-700" />
           </button>
-          {/* <FaShoppingCart className="w-5 h-5 text-gray-700 transition-colors duration-300" /> */}
-          <Cart></Cart>
+          <Cart />
         </div>
 
         {/* Mobile Menu */}
-        <MobileMenu
-          isOpen={isOpen}
-          links={links}
-          onClose={() => setIsOpen(false)}
-        />
+        <MobileMenu isOpen={isOpen} links={links} onClose={() => setIsOpen(false)} />
       </div>
     </header>
-  );
-}
-
-function NavLink({ href, text }: LinkMenu) {
-  return (
-    <Link
-      href={href}
-      className="text-[#374151] transition-colors duration-300 hover:text-azul-light font-semibold"
-    >
-      {text}
-    </Link>
   );
 }

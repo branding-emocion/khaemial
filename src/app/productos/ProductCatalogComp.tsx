@@ -1,6 +1,6 @@
 "use client";
 import SearchBar from "@/components/SearchBar/SearchBarItem";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import CategoryButtons from "@/components/product/CategoryButtons";
 import FilterSidebar from "@/components/product/FilterSidebar";
 import { FaList } from "react-icons/fa6";
@@ -9,6 +9,7 @@ import ProductGrid from "@/components/product/ProductGrid";
 import ProductList from "@/components/product/ProductList";
 import { Category, FilterGroup } from "@/types/filters";
 import { type ProductCatalog } from "@/types/product";
+import { useRouter,useSearchParams } from "next/navigation";
 
 interface ProductCatalogProps {
   iProducts: ProductCatalog[];
@@ -23,12 +24,26 @@ export function ProductCatalogComp({
   iCategory,
   iFilterGroup,
 }: ProductCatalogProps) {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+
   const [selectedCategory, setSelectedCategory] = useState<string>(iCategory);
   const [selectedFilters, setSelectedFilters] = useState<
     Record<string, string | null>
   >({});
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
+
+  useEffect(() => {
+    setSelectedCategory(iCategory);
+  }, [iCategory]);
+
+  const handleCategoryChange = (category: string) => {
+    setSelectedCategory(category);
+    const params = new URLSearchParams(searchParams.toString());
+    params.set("category", encodeURIComponent(category));
+    router.push(`/productos?${params.toString()}`, { scroll: false });
+  };
 
   const handleFilterChange = (filterGroup: string, value: string) => {
     setSelectedFilters((current) => ({
@@ -82,7 +97,7 @@ export function ProductCatalogComp({
         <CategoryButtons
           categories={iCategories}
           selectedCategory={selectedCategory}
-          onSelectedCategory={setSelectedCategory}
+          onSelectedCategory={handleCategoryChange}
         />
       </div>
 

@@ -5,6 +5,7 @@ import { IoIosCloseCircleOutline } from "react-icons/io";
 import { useCart } from "@/hooks/use-cart";
 import { phoneNumber } from "@/utils/consts";
 import { useEffect, useState } from "react";
+import { useExchangeRate } from "@/hooks/use-exchange-rate";
 
 import { type fromValues } from "@/types/quoteFrom";
 
@@ -15,21 +16,25 @@ export default function Cart() {
   const [showQuoteModal, setShowQuoteModal] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
 
-  const total = items.reduce(
-    (sum, item) => sum + item.price * item.quantity,
-    0
-  );
+  const exchangeRate = useExchangeRate();
+
+  // const total = items.reduce(
+  //   (sum, item) => sum + item.price * item.quantity,
+  //   0
+  // );
+  // const totalProducts = items.reduce((sum, item) => sum + item.quantity, 0);
+
+  const totalUSD = items.reduce((sum, item) => sum + item.price * item.quantity, 0);
+  const totalPEN = exchangeRate ? totalUSD * exchangeRate : null;
   const totalProducts = items.reduce((sum, item) => sum + item.quantity, 0);
 
-  const message = `¡Hola KhemiaBot! %0A%0A  Aquí está mi pedido  :%0A%0A${items
-    .map(
-      (item) =>
-        `- ${item.name} - (x${item.quantity}) : $${item.price * item.quantity}`
-    )
-    .join(
-      "%0A"
-    )}%0A%0ACantidad de productos: ${totalProducts}%0A%0ATotal del Pedido: $${total}`;
-
+  const message = `¡Hola KhemiaBot! %0A%0A Aquí está mi pedido:%0A%0A${items
+    .map((item) => `- ${item.name} - (x${item.quantity}) : $${(item.price * item.quantity).toFixed(2)}`)
+    .join("%0A")}%0A%0A` + 
+    `Cantidad de productos: ${totalProducts}%0A` + 
+    `Total en USD: $ ${totalUSD.toFixed(2)}%0A` +
+    `Total en Soles: S/. ${totalPEN ? totalPEN.toFixed(2) : "Cargando..."}`;
+  
   const handleQuoteSubmit = (data: fromValues) => {
     const fullMessage = `${message}%0A%0ADatos del comprador:%0A%0ANombre: ${data.fullName}%0ADNI/RUC: ${data.documentNumber}%0AEmail: ${data.email}%0ATeléfono: ${data.phone}%0ADetalles: ${data.details}`;
     window.open(`https://wa.me/${phoneNumber}?text=${fullMessage}`, "_blank");
@@ -104,10 +109,13 @@ export default function Cart() {
           {/* Footer */}
           <div className="border-t p-4 space-y-4">
             <div className="flex items-center justify-between text-lg font-semibold">
-              <span>Total</span>
-              <span>S/. {total.toFixed(2)}</span>
+              <span>Total en USD</span>
+              <span>$ {totalUSD.toFixed(2)}</span>
             </div>
-            <br />
+            <div className="flex items-center justify-between text-lg font-semibold">
+              <span>Total en Soles</span>
+              <span>{totalPEN !== null ? `S/. ${totalPEN.toFixed(2)}` : "Cargando..."}</span>
+            </div>
             {totalProducts > 0 && (
               <div className="flex gap-4">
                 <button
@@ -142,7 +150,7 @@ export default function Cart() {
         onClose={() => setShowQuoteModal(false)}
         onSubmit={handleQuoteSubmit}
         message={message}
-        total={total}
+        total={totalUSD}
       />
     </>
   );

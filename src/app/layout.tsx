@@ -25,7 +25,7 @@ export default function RootLayout({
     <html lang="en">
       <head></head>
       <IubendaScripts /> 
-      <body >
+      <body className={`${monaSans.className} antialiased`}>
         <NavBar />
         <main>{children}</main>
         <Footer />

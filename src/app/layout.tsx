@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
 import { Mona_Sans } from "next/font/google";
+import Head from "next/head"; // ✅ Importar Head de next/head
 import "./globals.css";
 import NavBar from "@/components/nav/NavBar";
 import Footer from "@/components/Footer";
+import IubendaScripts from "@/components/IubendaScripts";
 import { Toaster } from "@/components/ui/toaster";
+
 const monaSans = Mona_Sans({
   subsets: ["latin"],
 });
@@ -20,9 +23,11 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${monaSans.className} antialiased`}>
+      <head></head>
+      <IubendaScripts /> 
+      <body >
         <NavBar />
-        <main className="">{children}</main>
+        <main>{children}</main>
         <Footer />
         <Toaster />
       </body>

@@ -1,8 +1,8 @@
 import { adapterCatalog } from "@/adapters/productAdapter";
 import { ProductCatalog, ProductDetail } from "@/types/product";
 import { Category, FilterGroup } from "@/types/filters";
-import { ProductCatalogComp } from "./ProductCatalogComp";
 export const dynamic = "force-dynamic";
+import CategoryFilterClient from "@/app/productos/CategoryFilterClient"
 
 async function getProducts(): Promise<ProductCatalog[]> {
   try {
@@ -60,14 +60,8 @@ export default async function PageProducts() {
   const p = await getProducts();
   const c = await getCategories();
   const f = await getFilterGroup();
-  const categoryDefault = "Todas";
 
   return (
-    <ProductCatalogComp
-      iProducts={p}
-      iCategories={c}
-      iFilterGroup={f}
-      iCategory={categoryDefault}
-    />
+    <CategoryFilterClient products={p} categories={c} filterGroup={f} />
   );
 }

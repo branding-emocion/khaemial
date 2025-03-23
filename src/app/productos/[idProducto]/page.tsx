@@ -76,7 +76,7 @@ async function DetailProduct({
         <div className="p-10">
           <ProductCardDetail product={DetailProduct} />
         </div>
-        <div className="flex justify-center items-center py-10">
+        <div className="flex justify-center items-center pb-5">
           <ProductSelector product={DetailProduct} />
         </div>
         <div>

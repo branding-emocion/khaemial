@@ -1,6 +1,9 @@
+"use client";
+
 import { FaMinus, FaPlus } from "react-icons/fa";
 import { FaTrashCan } from "react-icons/fa6";
 import { ProductCart } from "@/types/product";
+import { useExchangeRate } from "@/hooks/use-exchange-rate";
 // import { Button } from "@/components/ui/button";
 
 interface CartItemProps {
@@ -16,6 +19,11 @@ export function CartItem({
   onDecreaseQuantity,
   onRemove,
 }: CartItemProps) {
+  const exchangeRate = useExchangeRate();
+
+  const priceSol = exchangeRate ? product.price * exchangeRate : null;
+  const totalSol = exchangeRate ? (product.price * product.quantity) * exchangeRate : null;
+
   return (
     <div className="flex items-center gap-4 py-4 border-b-[1px] border-gray-200">
       <div className="flex flex-1 items-center gap-4 w-full">
@@ -24,7 +32,7 @@ export function CartItem({
             {product.name}
           </span>
           <span className="text-sm text-muted-foreground">
-            S/. {product.price.toFixed(2)}
+            $ {product.price.toFixed(2)}
           </span>
         </div>
       </div>
@@ -48,11 +56,17 @@ export function CartItem({
           <FaPlus className="md:w-4 md:h-4 w-3 hover:scale-110 rounded-full " />
         </button>
       </div>
-      <div className="flex justify-end">
-        <span className="font-medium text-foreground  text-sm">
-          S/. {(product.price * product.quantity).toFixed(2)}
+      <div className="flex flex-col items-end space-y-1">
+        <span className="font-semibold text-lg text-foreground">
+          ${" "}{(product.price * product.quantity).toFixed(2)}
         </span>
+        {totalSol !== null && (
+          <span className="text-sm text-muted-foreground">
+            S/. {totalSol.toFixed(2)}
+          </span>
+        )}
       </div>
+
       <button
         // variant="ghost"
         // size="icon"

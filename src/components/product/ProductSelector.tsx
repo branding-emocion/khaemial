@@ -26,18 +26,18 @@ export default function ProductDetails({ product }: ProductDetailsProps) {
         <meta name="author" content="KhemiaIndustry" />
       </Head>
 
-      <div className="w-full max-w-6xl mx-auto p-4 bg-gray-100 rounded-lg shadow-md">
+      <div className="w-full max-w-6xl mx-auto p-6 bg-gradient-to-r from-blue-100 to-indigo-200 rounded-lg shadow-lg border border-indigo-300">
         {/* Tabs Navigation */}
-        <div className="border-b bg-white p-2 rounded-t-lg shadow-sm">
+        <div className="border-b bg-indigo-100 p-3 rounded-t-lg shadow-md">
           <div className="flex flex-wrap -mb-px justify-center">
             {tabs.map((tab) => (
               <button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id)}
-                className={`inline-flex items-center px-6 py-3 text-sm font-medium border-b-2 transition-colors ${
+                className={`inline-flex items-center px-6 py-3 text-sm font-medium border-b-2 transition-colors rounded-md shadow-sm mx-2 ${
                   activeTab === tab.id
-                    ? "border-blue-500 text-blue-600"
-                    : "border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300"
+                    ? "border-indigo-500 text-indigo-700 bg-white"
+                    : "border-transparent text-gray-700 hover:text-indigo-500 hover:border-indigo-300"
                 }`}
               >
                 {tab.label}
@@ -47,15 +47,15 @@ export default function ProductDetails({ product }: ProductDetailsProps) {
         </div>
 
         {/* Tab Content */}
-        <div className="mt-6 p-6 bg-white rounded-b-lg shadow-sm">
+        <div className="mt-6 p-6 bg-white rounded-b-lg shadow-md">
           {activeTab === "descripcion" && (
             <div className="grid md:grid-cols-2 gap-8">
               <div className="space-y-6">
-                <h2 className="text-xl font-semibold mb-4">Descripción Detallada</h2>
+                <h2 className="text-xl font-semibold text-indigo-700 mb-4">Descripción Detallada</h2>
                 <p className="text-gray-600 leading-relaxed">{product.description}</p>
               </div>
               <div className="space-y-6">
-                <h3 className="text-lg font-semibold mb-3">Presentación</h3>
+                <h3 className="text-lg font-semibold text-indigo-600 mb-3">Presentación</h3>
                 <p className="text-gray-600 leading-relaxed">{product.presentacion}</p>
               </div>
             </div>
@@ -64,7 +64,7 @@ export default function ProductDetails({ product }: ProductDetailsProps) {
           {activeTab === "almacenamiento" && (
             <div className="grid md:grid-cols-2 gap-8">
               <div className="space-y-6">
-                <h3 className="text-lg font-semibold mb-3">Usos Principales</h3>
+                <h3 className="text-lg font-semibold text-indigo-600 mb-3">Usos Principales</h3>
                 <ul className="space-y-2">
                   {product.informacion
                     ?.find((info) => info.titulo.toLowerCase() === "usos")
@@ -79,7 +79,7 @@ export default function ProductDetails({ product }: ProductDetailsProps) {
                 </ul>
               </div>
               <div className="space-y-6">
-                <h3 className="text-lg font-semibold mb-3">Almacenamiento</h3>
+                <h3 className="text-lg font-semibold text-indigo-600 mb-3">Almacenamiento</h3>
                 <ul className="space-y-2">
                   {product.informacion
                     ?.find((info) => info.titulo.toLowerCase() === "almacenamiento")

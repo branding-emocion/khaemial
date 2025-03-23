@@ -1,19 +1,22 @@
 "use client";
 import { LinkMenu } from "@/types/linksMenu";
+import { useState, useEffect } from "react";
 import Link from "next/link";
-import { useEffect, useState } from "react";
-import MobileMenu from "./MobileMenu";
-import { FaShoppingCart, FaBars } from "react-icons/fa";
 import Image from "next/image";
+import { FaBars } from "react-icons/fa";
 import Cart from "../Cart/Cart";
 import { useSession } from "next-auth/react";
 import SignOut from "../page/GoogleServices/SignOut";
 import SignIn from "../page/GoogleServices/SignIn";
 import UserAvatar from "../page/GoogleServices/UserAvatar";
+import MobileMenu from "./MobileMenu";
+import { motion } from "framer-motion";
 export default function NavBar() {
   const [isOpen, setIsOpen] = useState(false);
   const [hasScrolled, setHasScrolled] = useState(false);
   const { data: session } = useSession();
+  const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+  let timeoutId: NodeJS.Timeout;
 
   useEffect(() => {
     const handleResize = () => {
@@ -42,12 +45,37 @@ export default function NavBar() {
     };
   }, []);
 
-  const links: LinkMenu[] = [
+  const links = [
     { href: "/", text: "Inicio" },
     { href: "/productos", text: "Productos" },
     { href: "/nosotros", text: "Nosotros" },
     { href: "/#Servicios", text: "Servicios" },
     { href: "/contacto", text: "Contacto" },
+  ];
+
+  const subCategories = [
+    {
+      href: `/productos?category=${encodeURIComponent(
+        "Avicolas y Agropecuarios"
+      )}`,
+      text: "Avícolas y Agropecuarios",
+    },
+    {
+      href: `/productos?category=${encodeURIComponent(
+        "Productos de Limpieza"
+      )}`,
+      text: "Productos de Limpieza",
+    },
+    {
+      href: `/productos?category=${encodeURIComponent(
+        "Agroindustria y Agroquimico"
+      )}`,
+      text: "Agroindustria y Agroquímico",
+    },
+    {
+      href: `/productos?category=${encodeURIComponent("Fertilizantes")}`,
+      text: "Fertilizantes",
+    },
   ];
 
   return (
@@ -76,24 +104,59 @@ export default function NavBar() {
 
         {/* Desktop Navigation */}
         <nav className="hidden lg:flex gap-10 items-center">
-          <div className="flex gap-6 items-center">
-            {links.map((link, index) => (
-              <NavLink
-                key={index}
-                href={link.href}
-                text={link.text}
-                inverted={hasScrolled}
-              />
-            ))}
-            {session?.user?.name ? (
-              <div className="flex gap-2 items-center">
-                <UserAvatar />
-                <SignOut />
-              </div>
-            ) : (
-              <SignIn inverted={hasScrolled} />
+          <Link
+            href="/"
+            className="text-[#374151] font-semibold hover:text-azul-light"
+          >
+            Inicio
+          </Link>
+          <div
+            className="relative"
+            onMouseEnter={() => {
+              clearTimeout(timeoutId);
+              setIsDropdownOpen(true);
+            }}
+            onMouseLeave={() => {
+              timeoutId = setTimeout(() => setIsDropdownOpen(false), 300);
+            }}
+          >
+            <Link
+              href="/productos"
+              className="text-[#374151] font-semibold hover:text-azul-light"
+            >
+              Productos
+            </Link>
+            {isDropdownOpen && (
+              <motion.div
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: 10 }}
+                className="absolute left-0 mt-2 w-56 bg-white border border-gray-200 shadow-lg rounded-lg overflow-hidden"
+              >
+                {subCategories.map((sub, index) => (
+                  <Link
+                    key={index}
+                    href={sub.href}
+                    className="block px-4 py-3 text-gray-700 hover:bg-azul-light hover:text-white transition-colors"
+                  >
+                    {sub.text}
+                  </Link>
+                ))}
+              </motion.div>
             )}
           </div>
+
+          {links
+            .filter((link) => link.text != "Inicio" && link.text != "Productos")
+            .map((link, index) => (
+              <Link
+                key={index}
+                href={link.href}
+                className="text-[#374151] font-semibold hover:text-azul-light"
+              >
+                {link.text}
+              </Link>
+            ))}
           <Cart />
         </nav>
 

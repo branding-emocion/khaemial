@@ -3,6 +3,7 @@ import React from "react";
 import { motion } from "framer-motion";
 import ServicesCart from "../ServicesCart/ServicesCartItem";
 import { useInView } from "react-intersection-observer";
+
 interface ServicesCartProps {
   title: string;
   description: string;
@@ -15,15 +16,16 @@ export default function AnimatedServicesCard({
   key,
 }: ServicesCartProps) {
   const [ref, inView] = useInView({
-    triggerOnce: true, // Solo activa una vez
-    threshold: 0.1, // Porcentaje del elemento visible para activar
+    triggerOnce: true,
+    threshold: 0.1,
   });
+
   return (
     <motion.div
       ref={ref}
-      initial={{ opacity: 0, scale: 0.5, y: 100 }}
+      initial={{ opacity: 0, scale: 0.5, y: 50 }}
       animate={inView ? { opacity: 1, scale: 1, y: 0 } : {}}
-      transition={{ duration: 1.0 }}
+      transition={{ duration: 0.8, type: "spring", stiffness: 50 }}
     >
       <ServicesCart
         title={title}

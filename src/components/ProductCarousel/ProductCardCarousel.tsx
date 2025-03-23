@@ -2,6 +2,9 @@ import Image from "next/image";
 import { useCart } from "@/hooks/use-cart";
 import { ProductCart } from "@/types/product";
 import { useRouter } from "next/navigation";
+import { useState, useEffect, useMemo } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { FaFlask, FaShieldAlt, FaCertificate, FaStar } from "react-icons/fa";
 // import { Button } from "@/components/ui/button";
 // import { Card, CardContent } from "@/components/ui/card";
 
@@ -10,55 +13,107 @@ interface ProductCardProps {
   isBigger?: boolean;
 }
 
-export function ProductCardCarousel({ product, isBigger }: ProductCardProps) {
+export function ProductCardCarousel({
+  product,
+  isBigger,
+}: {
+  product: ProductCart;
+  isBigger?: boolean;
+}) {
   const router = useRouter();
   const { addProduct } = useCart();
+
   const handleSeeMoreButton = () => {
-    // href={`/productos/${product.name.replace(/\s+/g, "-").toLowerCase()}`}
-    // href={`/productos/${encodeURIComponent(product.name.toLowerCase().replace(/ /g, "-"))}`}
     router.push(
       `/productos/${encodeURIComponent(
         product.name.toLowerCase().replace(/ /g, "-")
       )}`
     );
   };
+
+  // Opciones aleatorias para pureza y certificaciones (solo para demostración)
+  const purity = useMemo(
+    () => ["99.5%", "98%", "99.9%", "99%"][Math.floor(Math.random() * 4)],
+    []
+  );
+  const rating = useMemo(() => (4 + Math.random()).toFixed(1), []);
+
   return (
-    <div
-      className={`w-full md:max-w-[300px] max-w-[230px] md:hover:scale-[1.10] hover:scale-105  transition-transform`}
+    <motion.div
+      className={`w-full md:max-w-[320px] max-w-[270px] bg-white rounded-lg shadow-lg overflow-hidden 
+      ${isBigger ? "scale-105" : "scale-100"} transition-all duration-300`}
+      whileHover={{
+        scale: isBigger ? 1.08 : 1.05,
+        y: -5,
+        boxShadow:
+          "0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)",
+      }}
       key={product.id}
     >
-      <div className="md:p-6 p-4 flex flex-col items-center">
-        <div className="relative w-48 h-48 mb-4">
+      {/* Banner superior con pureza */}
+      <div className="bg-gradient-to-r from-blue-600 to-blue-700 text-white text-xs font-medium py-1 px-3 flex justify-between items-center">
+        <div className="flex items-center gap-1">
+          <FaFlask className="w-3 h-3" />
+          <span>Pureza: {purity}</span>
+        </div>
+        <div className="flex items-center gap-1">
+          <FaShieldAlt className="w-3 h-3" />
+          <span>Certificado</span>
+        </div>
+      </div>
+
+      <div className="p-5 flex flex-col items-center">
+        {/* Imagen del producto */}
+        <div className="relative w-48 h-48 mb-4 group">
+          <div className="absolute inset-0 bg-blue-50 rounded-full opacity-0 group-hover:opacity-30 transition-opacity"></div>
           <Image
             src={"/product_image.webp"}
             alt={product?.name || "Product image"}
-            // fill
             width={200}
             height={200}
-            className="object-contain"
+            className="object-contain drop-shadow-md transition-transform group-hover:scale-110 duration-300"
           />
+          {/* Etiqueta de clasificación */}
+          <div className="absolute top-0 right-0 bg-yellow-400 text-xs text-blue-900 font-bold px-2 py-1 rounded-full flex items-center gap-1">
+            <FaStar className="w-3 h-3" />
+            {rating}
+          </div>
         </div>
-        <h3 className="text-lg font-semibold text-center mb-2">
+
+        {/* Detalles del producto */}
+        <h3 className="text-xl font-bold text-blue-800 text-center mb-2">
           {product.name}
         </h3>
-        <p className="text-gray-800 text-center mb-4">
-          {product.price.toFixed(2)}
+
+        <div className="flex items-center justify-center gap-2 mb-3">
+          <FaCertificate className="text-blue-600 w-4 h-4" />
+          <p className="text-blue-600 text-sm font-medium">Grado Industrial</p>
+        </div>
+
+        <p className="text-gray-700 font-bold text-center mb-5 text-xl">
+          ${product.price.toFixed(2)}
         </p>
-        <div className="w-full flex justify-center gap-4 md:text-base text-sm">
-          <button
-            className="bg-azul-light hover:bg-azul-dark text-white py-2 px-4 rounded-md"
+
+        {/* Botones de acción */}
+        <div className="w-full flex justify-center gap-3">
+          <motion.button
+            className="bg-white border-2 border-blue-600 text-blue-600 py-2 px-4 rounded-md font-medium"
             onClick={handleSeeMoreButton}
+            whileHover={{ scale: 1.05, backgroundColor: "#EBF5FF" }}
+            whileTap={{ scale: 0.95 }}
           >
             Ver más
-          </button>
-          <button
-            className=" bg-green-500 hover:bg-green-600 text-white py-2 px-4 rounded-md"
+          </motion.button>
+          <motion.button
+            className="bg-blue-600 text-white py-2 px-4 rounded-md font-medium shadow-md"
             onClick={() => addProduct(product)}
+            whileHover={{ scale: 1.05, backgroundColor: "#2563EB" }}
+            whileTap={{ scale: 0.95 }}
           >
             Comprar
-          </button>
+          </motion.button>
         </div>
       </div>
-    </div>
+    </motion.div>
   );
 }

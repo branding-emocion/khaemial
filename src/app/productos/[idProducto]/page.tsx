@@ -43,10 +43,10 @@ async function DetailProduct({
   if (!DetailProduct) {
     return (
       <section>
-        <ProductHeader
+        {/* <ProductHeader
           title={`Resultados de búsqueda de: ${idProducto}`}
           name={`Resultados de búsqueda de: ${idProducto}`}
-        />
+        /> */}
         <div className="flex flex-col items-center justify-center p-10">
           <FaSearch className="w-16 h-16 text-gray-400" />
           <p className="text-center text-gray-500 text-lg mt-4 pb-4">
@@ -72,7 +72,7 @@ async function DetailProduct({
 
     return (
       <section>
-        <ProductHeader title={DetailProduct.name} name={DetailProduct.name} />
+        {/* <ProductHeader title={DetailProduct.name} name={DetailProduct.name} /> */}
         <div className="p-10">
           <ProductCardDetail product={DetailProduct} />
         </div>

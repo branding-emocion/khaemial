@@ -12,17 +12,33 @@ import SignIn from "../page/GoogleServices/SignIn";
 import UserAvatar from "../page/GoogleServices/UserAvatar";
 export default function NavBar() {
   const [isOpen, setIsOpen] = useState(false);
+  const [hasScrolled, setHasScrolled] = useState(false);
   const { data: session } = useSession();
 
   useEffect(() => {
     const handleResize = () => {
       if (window.innerWidth > 1024) {
+        setIsOpen(false);
+      }
+    };
+
+    const handleScroll = () => {
+      if (window.scrollY > 10) {
+        setHasScrolled(true);
+      } else {
+        setHasScrolled(false);
       }
     };
 
     window.addEventListener("resize", handleResize);
+    window.addEventListener("scroll", handleScroll);
+
+    // Verificar scroll inicial
+    handleScroll();
+
     return () => {
       window.removeEventListener("resize", handleResize);
+      window.removeEventListener("scroll", handleScroll);
     };
   }, []);
 
@@ -35,50 +51,67 @@ export default function NavBar() {
   ];
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-black/10 bg-white">
+    <header
+      className={`sticky top-0 z-50 w-full border-b transition-all duration-300 ${
+        hasScrolled
+          ? "border-white/10 bg-azul-contrast shadow-md"
+          : "border-black/10 bg-white"
+      }`}
+    >
       <div className="flex h-16 items-center justify-between sm:px-10 px-5 md:px-20">
         <Link href="/" className="flex justify-center items-center">
           <Image
-            src="/khemia_logotipo_dark.png"
+            src={
+              hasScrolled
+                ? "/khemia_logotype.webp"
+                : "/khemia_logotipo_dark.png"
+            }
             alt="Khemia Industrial Logo"
             width={180}
             height={20}
             priority={true}
-            className="hover:scale-105 transition-transform "
+            className="hover:scale-105 transition-transform"
           />
-          {/* <p>Khemia Industrial</p> */}
         </Link>
 
         {/* Desktop Navigation */}
         <nav className="hidden lg:flex gap-10 items-center">
           <div className="flex gap-6 items-center">
             {links.map((link, index) => (
-              <NavLink key={index} href={link.href} text={link.text} />
+              <NavLink
+                key={index}
+                href={link.href}
+                text={link.text}
+                inverted={hasScrolled}
+              />
             ))}
             {session?.user?.name ? (
               <div className="flex gap-2 items-center">
-                {/* <p>hay usuario, {session.user.name}</p> */}
-                <UserAvatar></UserAvatar>
-                <SignOut></SignOut>
+                <UserAvatar />
+                <SignOut />
               </div>
             ) : (
-              <SignIn></SignIn>
+              <SignIn />
             )}
           </div>
-          {/* <FaShoppingCart className="w-5 h-5 text-gray-700 transition-colors duration-300" /> */}
-          <Cart></Cart>
+          <Cart />
         </nav>
 
         {/* Mobile Navigation */}
         <div className="lg:hidden flex gap-2 items-center">
           <button
-            className="hover:bg-gray-100 p-2 rounded-md transition-colors duration-300"
+            className={`p-2 rounded-md transition-colors duration-300 ${
+              hasScrolled ? "hover:bg-gray-700" : "hover:bg-gray-100"
+            }`}
             onClick={() => setIsOpen(!isOpen)}
           >
-            <FaBars className="w-5 h-5 text-gray-700 transition-colors duration-300" />
+            <FaBars
+              className={`w-5 h-5 transition-colors duration-300 ${
+                hasScrolled ? "text-white" : "text-gray-700"
+              }`}
+            />
           </button>
-          {/* <FaShoppingCart className="w-5 h-5 text-gray-700 transition-colors duration-300" /> */}
-          <Cart></Cart>
+          <Cart />
         </div>
 
         {/* Mobile Menu */}
@@ -86,17 +119,26 @@ export default function NavBar() {
           isOpen={isOpen}
           links={links}
           onClose={() => setIsOpen(false)}
+          inverted={hasScrolled}
         />
       </div>
     </header>
   );
 }
-
-function NavLink({ href, text }: LinkMenu) {
+interface NavLinkProps {
+  href: string;
+  text: string;
+  inverted: boolean;
+}
+function NavLink({ href, text, inverted }: NavLinkProps) {
   return (
     <Link
       href={href}
-      className="text-[#374151] transition-colors duration-300 hover:text-azul-light font-semibold"
+      className={`transition-colors duration-300 font-semibold ${
+        inverted
+          ? "text-white hover:text-azul-light"
+          : "text-azul-contrast hover:text-azul-light"
+      }`}
     >
       {text}
     </Link>

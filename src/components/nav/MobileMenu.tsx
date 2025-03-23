@@ -12,12 +12,14 @@ interface MobileMenuProps {
   isOpen: boolean;
   onClose: () => void;
   links: LinkMenu[];
+  inverted?: boolean;
 }
 
 export default function MobileMenu({
   isOpen,
   links,
   onClose,
+  inverted = false,
 }: MobileMenuProps) {
   const sidebarRef = useRef<HTMLDivElement>(null);
   const { data: session } = useSession();
@@ -54,37 +56,47 @@ export default function MobileMenu({
       ></div>
       <div
         ref={sidebarRef}
-        className={`absolute top-0 right-0 w-[300px] sm:w-[400px] h-full bg-white shadow-lg transform transition-transform duration-500 ease-in-out ${
+        className={`absolute top-0 right-0 w-[300px] sm:w-[400px] h-full shadow-lg transform transition-all duration-500 ease-in-out ${
           isOpen ? "translate-x-0" : "translate-x-full"
-        }`}
+        } ${inverted ? "bg-[#374151]" : "bg-white"}`}
       >
         <div className="">
           <div className="p-4 flex justify-between items-center">
-            <h2 className="text-xl font-semibold">Menu</h2>
+            <h2
+              className={`text-xl font-semibold ${
+                inverted ? "text-white" : "text-gray-800"
+              }`}
+            >
+              Menu
+            </h2>
             <button
               onClick={onClose}
-              className="text-gray-500 hover:text-gray-700"
+              className={`hover:text-azul-light transition-colors duration-300 ${
+                inverted
+                  ? "text-gray-300 hover:text-white"
+                  : "text-gray-500 hover:text-gray-700"
+              }`}
             >
               <FaExpandAlt className="h-5 w-5" />
             </button>
           </div>
-          <nav className="space-y-4 flex flex-col ">
+          <nav className="space-y-4 flex flex-col">
             {links.map((link, index) => (
               <MobileLink
                 onClose={onClose}
                 key={index}
                 href={link.href}
                 text={link.text}
+                inverted={inverted}
               />
             ))}
             {session?.user?.name ? (
               <div className="flex gap-2 items-center px-4 py-4">
-                {/* <p>hay usuario, {session.user.name}</p> */}
-                <UserAvatar></UserAvatar>
-                <SignOut></SignOut>
+                <UserAvatar />
+                <SignOut />
               </div>
             ) : (
-              <SignIn></SignIn>
+              <SignIn />
             )}
           </nav>
         </div>
@@ -97,11 +109,17 @@ function MobileLink({
   href,
   text,
   onClose,
-}: LinkMenu & { onClose: () => void }) {
+  inverted = false,
+}: LinkMenu & { onClose: () => void; inverted?: boolean }) {
   return (
     <Link
       href={href}
-      className="text-[#374151] hover:text-azul-light text-base font-semibold px-4 py-4 border-b border-black/10  transition-colors duration-300"
+      className={`text-base font-semibold px-4 py-4 transition-colors duration-300 
+      ${
+        inverted
+          ? "text-white hover:text-azul-light border-b border-white/10"
+          : "text-[#374151] hover:text-azul-light border-b border-black/10"
+      }`}
       onClick={onClose}
     >
       {text}

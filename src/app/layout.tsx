@@ -5,6 +5,7 @@ import NavBar from "@/components/nav/NavBar";
 import Footer from "@/components/Footer";
 import { Toaster } from "@/components/ui/toaster";
 import { SessionProvider } from "next-auth/react";
+
 const monaSans = Mona_Sans({
   subsets: ["latin"],
 });
@@ -21,12 +22,16 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${monaSans.className} antialiased`}>
+      <body
+        className={`${monaSans.className} antialiased min-h-screen relative bg-gradient-to-b from-white via-blue-50 to-blue-100 overflow-x-hidden`}
+      >
         <SessionProvider>
-          <NavBar />
-          <main className="">{children}</main>
-          <Footer />
-          <Toaster />
+          <div className="flex flex-col min-h-screen relative z-10">
+            <NavBar />
+            <main className="flex-grow">{children}</main>
+            <Footer />
+            <Toaster />
+          </div>
         </SessionProvider>
       </body>
     </html>

@@ -1,17 +1,26 @@
 "use client";
 
 import { motion, AnimatePresence } from "framer-motion";
-import { FaArrowLeft, FaArrowRight } from "react-icons/fa";
+import {
+  FaArrowLeft,
+  FaArrowRight,
+  FaFlask,
+  FaShieldAlt,
+  FaCertificate,
+  FaStar,
+} from "react-icons/fa";
 import { useState, useEffect, useMemo } from "react";
 import { ProductCardCarousel } from "./ProductCardCarousel";
 import { ProductCart } from "@/types/product";
+import Link from "next/link";
+
 export default function ProductCarousel() {
   const [products, setProducts] = useState<ProductCart[]>([]);
   const [[page, direction], setPage] = useState([0, 0]);
   const [widthsize, setWidthsize] = useState(0);
   const itemsPerPage = widthsize > 1024 ? 3 : widthsize > 768 ? 2 : 1;
   const imageIndex = wrap(0, products.length, page * itemsPerPage);
-  const [isLoading, setIsLoading] = useState(true); // Nuevo estado para carga
+  const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -32,7 +41,7 @@ export default function ProductCarousel() {
     setWidthsize(window.innerWidth);
     window.addEventListener("resize", handleResize);
 
-    return () => window.removeEventListener("resize", handleResize); // Limpieza
+    return () => window.removeEventListener("resize", handleResize);
   }, []);
 
   const paginate = (newDirection: number) => {
@@ -45,11 +54,66 @@ export default function ProductCarousel() {
       const productIndex = wrap(0, products.length, imageIndex + i);
       return products[productIndex];
     });
-  }, [products, itemsPerPage, imageIndex]); // Memoizar para mejor rendimiento
+  }, [products, itemsPerPage, imageIndex]);
+
+  // Determinar el total de páginas
+  const pageCount = Math.ceil(products.length / itemsPerPage);
 
   return (
     <div className="relative w-full max-w-6xl mx-auto px-4 py-12">
-      <div className="relative h-[500px] w-full overflow-hidden">
+      {/* Encabezado de la sección */}
+      <div className="text-center mb-10">
+        <motion.h2
+          className="lg:text-5xl font-bold text-azul md:text-3xl sm:text-2xl  text-center mb-3"
+          initial={{ opacity: 0, y: -20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+        >
+          Productos Destacados
+        </motion.h2>
+        <motion.div
+          className="h-1 w-24 bg-blue-600 mx-auto mb-4"
+          initial={{ width: 0 }}
+          whileInView={{ width: 96 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8, delay: 0.3 }}
+        />
+        <motion.p
+          className="max-w-2xl text-gray-600 md:text-lg text-base mx-auto mb-3"
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8, delay: 0.5 }}
+        >
+          Descubra nuestra selección de productos químicos premium con pureza
+          garantizada
+        </motion.p>
+        <motion.div
+          className="flex justify-center"
+          initial={{ opacity: 0, y: 10 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6, delay: 0.7 }}
+        >
+          <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+            <Link
+              href="/productos"
+              className="text-azul-light px-4 py-2 rounded-full hover:bg-azul-light hover:text-blanquito transition-colors inline-block"
+            >
+              Ver todos los productos
+            </Link>
+          </motion.div>
+        </motion.div>
+      </div>
+
+      {/* Decoraciones de fondo */}
+      <div className="absolute inset-0 pointer-events-none z-0">
+        <div className="absolute -top-10 -left-10 w-40 h-40 bg-blue-100 rounded-full opacity-30 blur-xl"></div>
+        <div className="absolute -bottom-10 -right-10 w-40 h-40 bg-blue-100 rounded-full opacity-20 blur-xl"></div>
+      </div>
+
+      <div className="relative h-[520px] w-full overflow-hidden z-10">
         <AnimatePresence initial={false} custom={direction}>
           <motion.div
             key={page}
@@ -76,10 +140,10 @@ export default function ProductCarousel() {
             }}
             className="absolute w-full h-full"
           >
-            <div className="grid lg:grid-cols-3 grid-cols-1 md:grid-cols-2 md:gap-6 h-full  place-items-center">
+            <div className="grid lg:grid-cols-3 grid-cols-1 md:grid-cols-2 md:gap-8 h-full place-items-center">
               {visibleProducts.map((product, i) => (
                 <ProductCardCarousel
-                  key={product?.id || i} // Usar ID único o índice como fallback
+                  key={product?.id || i}
                   product={product}
                   isBigger={widthsize > 1024 ? i === 1 : true}
                 />
@@ -89,39 +153,52 @@ export default function ProductCarousel() {
         </AnimatePresence>
       </div>
 
-      <button
-        className="absolute left-0 top-1/2 -translate-y-1/2 w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center hover:bg-gray-50 transition-colors z-10"
+      {/* Controles de navegación con diseño mejorado */}
+      <motion.button
+        className="absolute left-2 top-1/2 -translate-y-1/2 w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center hover:bg-blue-50 transition-colors z-20 border border-blue-100"
         onClick={() => paginate(-1)}
+        whileHover={{ scale: 1.1 }}
+        whileTap={{ scale: 0.9 }}
       >
-        <FaArrowLeft className="w-6 h-6 text-azul-light" />
-      </button>
+        <FaArrowLeft className="w-5 h-5 text-blue-600" />
+      </motion.button>
 
-      <button
-        className="absolute right-0 top-1/2 -translate-y-1/2 w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center hover:bg-gray-50 transition-colors z-10"
+      <motion.button
+        className="absolute right-2 top-1/2 -translate-y-1/2 w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center hover:bg-blue-50 transition-colors z-20 border border-blue-100"
         onClick={() => paginate(1)}
+        whileHover={{ scale: 1.1 }}
+        whileTap={{ scale: 0.9 }}
       >
-        <FaArrowRight className="w-6 h-6 text-azul-light" />
-      </button>
+        <FaArrowRight className="w-5 h-5 text-blue-600" />
+      </motion.button>
 
-      <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2">
-        {Array.from({ length: Math.ceil(products.length / itemsPerPage) }).map(
-          (_, index) => (
-            <button
-              key={index}
-              onClick={() => {
-                const newPage = index;
-                setPage([newPage, newPage > page ? 1 : -1]);
-              }}
-              className={`w-2 h-2 rounded-full transition-colors ${
-                page === index ? "bg-blue-500" : "bg-gray-300"
-              }`}
-            />
-          )
-        )}
+      {/* Indicadores de página mejorados */}
+      <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 flex gap-2 bg-white py-2 px-4 rounded-full shadow-md border border-blue-50">
+        {Array.from({ length: pageCount }).map((_, index) => (
+          <motion.button
+            key={index}
+            onClick={() => {
+              const newPage = index;
+              setPage([newPage, newPage > page ? 1 : -1]);
+            }}
+            className={`w-3 h-3 rounded-full transition-colors ${
+              page === index ? "bg-blue-600" : "bg-gray-300"
+            }`}
+            whileHover={{ scale: 1.2 }}
+            whileTap={{ scale: 0.8 }}
+            animate={page === index ? { scale: [1, 1.2, 1] } : {}}
+            transition={{ duration: 0.5 }}
+          />
+        ))}
       </div>
     </div>
   );
 }
+
+// Agrega las importaciones necesarias
+import { useRouter } from "next/navigation";
+import { useCart } from "@/hooks/use-cart";
+import Image from "next/image";
 
 // Variants for animations
 const variants = {

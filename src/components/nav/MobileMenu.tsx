@@ -58,7 +58,7 @@ export default function MobileMenu({
         ref={sidebarRef}
         className={`absolute top-0 right-0 w-[300px] sm:w-[400px] h-full shadow-lg transform transition-all duration-500 ease-in-out ${
           isOpen ? "translate-x-0" : "translate-x-full"
-        } ${inverted ? "bg-[#374151]" : "bg-white"}`}
+        } ${inverted ? "bg-azul-contrast" : "bg-white"}`}
       >
         <div className="">
           <div className="p-4 flex justify-between items-center">
@@ -96,7 +96,7 @@ export default function MobileMenu({
                 <SignOut />
               </div>
             ) : (
-              <SignIn />
+              <SignIn inverted={inverted} />
             )}
           </nav>
         </div>
@@ -118,7 +118,7 @@ function MobileLink({
       ${
         inverted
           ? "text-white hover:text-azul-light border-b border-white/10"
-          : "text-[#374151] hover:text-azul-light border-b border-black/10"
+          : "text-azul-contrast hover:text-azul-light border-b border-black/10"
       }`}
       onClick={onClose}
     >

@@ -55,7 +55,7 @@ export default function NavBar() {
       className={`sticky top-0 z-50 w-full border-b transition-all duration-300 ${
         hasScrolled
           ? "border-white/10 bg-azul-contrast shadow-md"
-          : "border-black/10 bg-white"
+          : "border-black/10 "
       }`}
     >
       <div className="flex h-16 items-center justify-between sm:px-10 px-5 md:px-20">
@@ -64,7 +64,7 @@ export default function NavBar() {
             src={
               hasScrolled
                 ? "/khemia_logotype.webp"
-                : "/khemia_logotipo_dark.png"
+                : "/khemia_logotype_dark.webp"
             }
             alt="Khemia Industrial Logo"
             width={180}
@@ -91,7 +91,7 @@ export default function NavBar() {
                 <SignOut />
               </div>
             ) : (
-              <SignIn />
+              <SignIn inverted={hasScrolled} />
             )}
           </div>
           <Cart />

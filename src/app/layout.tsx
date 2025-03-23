@@ -5,6 +5,7 @@ import NavBar from "@/components/nav/NavBar";
 import Footer from "@/components/Footer";
 import { Toaster } from "@/components/ui/toaster";
 import { SessionProvider } from "next-auth/react";
+import BubblesBackground from "@/components/page/BubblesBackground";
 
 const monaSans = Mona_Sans({
   subsets: ["latin"],
@@ -23,8 +24,11 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${monaSans.className} antialiased min-h-screen relative bg-gradient-to-b from-white via-blue-50 to-blue-100 overflow-x-hidden`}
+        className={`${monaSans.className} antialiased min-h-screen relative bg-gradient-to-b from-blue-50 via-blue-100 to-blue-200 overflow-x-hidden`}
       >
+        {/* Fondo de burbujas animado con 40 burbujas */}
+        <BubblesBackground bubbleCount={200} minSize={5} maxSize={40} />
+
         <SessionProvider>
           <div className="flex flex-col min-h-screen relative z-10">
             <NavBar />

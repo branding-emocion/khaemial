@@ -1,7 +1,13 @@
-"use client"
+"use client";
 import React, { useTransition } from "react";
 import { Button } from "../ui/button";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "../ui/select";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "../ui/select";
 
 interface Category {
   name: string;
@@ -18,11 +24,15 @@ export default function CategoryButtons({
   selectedCategory,
   onSelectedCategory,
 }: CategoryButtonsProps) {
-
-  const [isPending, startTransition] = useTransition()
+  const [isPending, startTransition] = useTransition();
 
   const SelectComponent = () => (
-    <Select value={selectedCategory} onValueChange={(value) => startTransition(() => onSelectedCategory(value))}>
+    <Select
+      value={selectedCategory}
+      onValueChange={(value) =>
+        startTransition(() => onSelectedCategory(value))
+      }
+    >
       <SelectTrigger className="w-full">
         <SelectValue placeholder="Select a category" />
       </SelectTrigger>
@@ -34,7 +44,7 @@ export default function CategoryButtons({
         ))}
       </SelectContent>
     </Select>
-  )
+  );
 
   const ButtonRow = () => (
     <div className="flex gap-2">
@@ -45,7 +55,7 @@ export default function CategoryButtons({
           className={`
             whitespace-nowrap relative
             ${
-            selectedCategory === category.name
+              selectedCategory === category.name
                 ? "text-primary font-medium after:absolute after:bottom-[-9px] after:left-0 after:right-0 after:h-[2px] after:bg-azul"
                 : "text-muted-foreground"
             }`}
@@ -66,5 +76,5 @@ export default function CategoryButtons({
         <ButtonRow />
       </div>
     </>
-  )
+  );
 }

@@ -26,7 +26,6 @@ export default function RootLayout({
       <body
         className={`${monaSans.className} antialiased min-h-screen relative bg-gradient-to-b from-blue-50 via-blue-100 to-blue-200 overflow-x-hidden`}
       >
-        {/* Fondo de burbujas animado con 40 burbujas */}
         <BubblesBackground bubbleCount={200} minSize={5} maxSize={40} />
 
         <SessionProvider>

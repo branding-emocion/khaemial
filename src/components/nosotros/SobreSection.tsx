@@ -61,7 +61,7 @@ export default function SobreSection() {
             />
             {/* Insignia flotante */}
             <motion.div
-              className="absolute -right-6 -bottom-6 bg-white shadow-lg rounded-lg py-3 px-4"
+              className="absolute right-4 bottom-5 bg-white shadow-lg rounded-lg py-3 px-4"
               animate={{
                 y: [0, -10, 0],
               }}

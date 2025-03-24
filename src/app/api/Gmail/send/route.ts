@@ -1,13 +1,14 @@
-// import { NextApiRequest, NextApiResponse } from "next";
+// /app/api/Gmail/send/route.ts
 import { NextResponse } from "next/server";
 import { google } from "googleapis";
 import { createMail } from "@/utils/gmail";
-import { auth, signIn } from "@/auth";
+import { auth } from "@/auth";
 
 interface EmailRequest {
   to: string;
   subject: string;
   message: string;
+  htmlMessage?: string;
 }
 
 export async function POST(req: Request) {
@@ -16,20 +17,11 @@ export async function POST(req: Request) {
   console.log("Session", session);
 
   if (!session) {
-    // signIn("google");
-    // redirect("/api/auth/signin?callbackUrl=/api/Gmail/send");
-    // No hay sesión, no se puede enviar el correo
-    // autenticar al usuario
     return NextResponse.json({
       success: false,
       tipo: "error",
       message: "No estás autenticado, inicia sesión para enviar correos",
     });
-    // return NextResponse.json({
-    //   success: false,
-    //   tipo: "error",
-    //   message: "Usuario no autenticado, falta token de acceso",
-    // });
   }
 
   try {
@@ -42,12 +34,6 @@ export async function POST(req: Request) {
       });
     }
 
-    const mensaje = {
-      to: body.to,
-      subject: body.subject,
-      message: body.message,
-    };
-
     // Crear un cliente OAuth2 con las credenciales de la sesión
     const oauth2Client = new google.auth.OAuth2();
     oauth2Client.setCredentials({
@@ -56,7 +42,13 @@ export async function POST(req: Request) {
 
     const gmail = google.gmail({ version: "v1", auth: oauth2Client });
 
-    const rawMessage = createMail(mensaje.to, mensaje.subject, mensaje.message);
+    // Usar la versión actualizada de createMail que soporta HTML
+    const rawMessage = createMail(
+      body.to,
+      body.subject,
+      body.message,
+      body.htmlMessage // Pasar el contenido HTML si existe
+    );
 
     const response = await gmail.users.messages.send({
       userId: "me",

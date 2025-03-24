@@ -5,8 +5,6 @@ import { useRouter } from "next/navigation";
 import { useState, useEffect, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FaFlask, FaShieldAlt, FaCertificate, FaStar } from "react-icons/fa";
-// import { Button } from "@/components/ui/button";
-// import { Card, CardContent } from "@/components/ui/card";
 
 interface ProductCardProps {
   product: ProductCart;
@@ -31,12 +29,28 @@ export function ProductCardCarousel({
     );
   };
 
-  // Opciones aleatorias para pureza y certificaciones (solo para demostración)
-  const purity = useMemo(
-    () => ["99.5%", "98%", "99.9%", "99%"][Math.floor(Math.random() * 4)],
-    []
-  );
-  const rating = useMemo(() => (4 + Math.random()).toFixed(1), []);
+  // Use a deterministic approach based on product properties instead of random
+  const getPurityByProductId = (id: string | number) => {
+    const options = ["99.5%", "98%", "99.9%", "99%"];
+    // Use the product ID or a hash of the product name to select a purity option
+    const index =
+      typeof id === "number"
+        ? id % options.length
+        : String(id).charCodeAt(0) % options.length;
+    return options[index];
+  };
+
+  const getRatingByProductId = (id: string | number) => {
+    // Generate a rating between 4.0 and 5.0 based on product ID
+    const baseValue = typeof id === "number" ? id : String(id).charCodeAt(0);
+    // Create a value between 0 and 10, then divide by 10 to get 0-1.0, then add 4
+    const decimal = (baseValue % 11) / 10;
+    return (4 + decimal).toFixed(1);
+  };
+
+  // Use these deterministic functions
+  const purity = useMemo(() => getPurityByProductId(product.id), [product.id]);
+  const rating = useMemo(() => getRatingByProductId(product.id), [product.id]);
 
   return (
     <motion.div

@@ -1,23 +1,42 @@
 "use client";
-import { LinkMenu } from "@/types/linksMenu";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import Image from "next/image";
-import { FaBars } from "react-icons/fa";
+import { FaBars, FaChevronDown } from "react-icons/fa";
 import Cart from "../Cart/Cart";
 import { useSession } from "next-auth/react";
 import SignOut from "../page/GoogleServices/SignOut";
 import SignIn from "../page/GoogleServices/SignIn";
 import UserAvatar from "../page/GoogleServices/UserAvatar";
 import MobileMenu from "./MobileMenu";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 
 export default function NavBar() {
   const [isOpen, setIsOpen] = useState(false);
   const [hasScrolled, setHasScrolled] = useState(false);
   const { data: session } = useSession();
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+  const dropdownRef = useRef(null);
+  const pathname = usePathname();
+  const [activeHash, setActiveHash] = useState("");
   let timeoutId: NodeJS.Timeout;
+
+  // Detectar cambios en el hash de la URL
+  useEffect(() => {
+    const handleHashChange = () => {
+      setActiveHash(window.location.hash);
+    };
+
+    // Establecer hash inicial
+    setActiveHash(window.location.hash);
+
+    // Escuchar cambios en el hash
+    window.addEventListener("hashchange", handleHashChange);
+    return () => {
+      window.removeEventListener("hashchange", handleHashChange);
+    };
+  }, []);
 
   useEffect(() => {
     const handleResize = () => {
@@ -107,16 +126,20 @@ export default function NavBar() {
         <nav className="hidden lg:flex gap-10 items-center">
           <Link
             href="/"
-            className={`font-semibold transition-colors duration-300 ${
+            className={`font-semibold transition-colors duration-300 relative ${
               hasScrolled
                 ? "text-white hover:text-azul-light"
                 : "text-[#374151] hover:text-azul-light"
-            }`}
+            } ${pathname === "/" ? "text-azul-light" : ""}`}
           >
             Inicio
+            {pathname === "/" && (
+              <span className="absolute -bottom-1 left-0 w-full h-0.5 bg-azul-light rounded-full"></span>
+            )}
           </Link>
           <div
             className="relative"
+            ref={dropdownRef}
             onMouseEnter={() => {
               clearTimeout(timeoutId);
               setIsDropdownOpen(true);
@@ -125,34 +148,78 @@ export default function NavBar() {
               timeoutId = setTimeout(() => setIsDropdownOpen(false), 300);
             }}
           >
-            <Link
-              href="/productos"
-              className={`font-semibold transition-colors duration-300 ${
-                hasScrolled
-                  ? "text-white hover:text-azul-light"
-                  : "text-[#374151] hover:text-azul-light"
-              }`}
-            >
-              Productos
-            </Link>
-            {isDropdownOpen && (
-              <motion.div
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: 10 }}
-                className="absolute left-0 mt-2 w-56 bg-white border border-gray-200 shadow-lg rounded-lg overflow-hidden"
+            <div className="flex items-center gap-1 cursor-pointer">
+              <Link
+                href="/productos"
+                className={`font-semibold transition-colors duration-300 relative ${
+                  hasScrolled
+                    ? "text-white hover:text-azul-light"
+                    : "text-[#374151] hover:text-azul-light"
+                } ${
+                  pathname === "/productos" ||
+                  pathname.startsWith("/productos/")
+                    ? "text-azul-light"
+                    : ""
+                }`}
               >
-                {subCategories.map((sub, index) => (
-                  <Link
-                    key={index}
-                    href={sub.href}
-                    className="block px-4 py-3 text-gray-700 hover:bg-azul-light hover:text-white transition-colors"
-                  >
-                    {sub.text}
-                  </Link>
-                ))}
-              </motion.div>
-            )}
+                Productos
+                {(pathname === "/productos" ||
+                  pathname.startsWith("/productos/")) && (
+                  <span className="absolute -bottom-1 left-0 w-full h-0.5 bg-azul-light rounded-full"></span>
+                )}
+              </Link>
+              <FaChevronDown
+                className={`w-3 h-3 transition-all duration-300 ${
+                  hasScrolled
+                    ? "text-white group-hover:text-azul-light"
+                    : "text-[#374151] group-hover:text-azul-light"
+                } ${isDropdownOpen ? "rotate-180" : "rotate-0"}`}
+              />
+            </div>
+            <AnimatePresence>
+              {isDropdownOpen && (
+                <motion.div
+                  initial={{ opacity: 0, y: 10, scale: 0.95 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: 5, scale: 0.95 }}
+                  transition={{ duration: 0.2, ease: "easeOut" }}
+                  className="absolute left-0 mt-3 w-64 bg-white border border-gray-100 rounded-lg overflow-hidden shadow-lg backdrop-blur-sm"
+                  style={{
+                    boxShadow:
+                      "0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.05)",
+                    borderTop: "3px solid var(--azul-light, #0099ff)",
+                  }}
+                >
+                  <div className="py-2">
+                    {subCategories.map((sub, index) => (
+                      <Link
+                        key={index}
+                        href={sub.href}
+                        className={`flex items-center px-5 py-3 hover:bg-gray-50 transition-all duration-200 ${
+                          pathname === sub.href ||
+                          pathname.includes(
+                            encodeURIComponent(
+                              sub.text.toLowerCase().replace(/ /g, "-")
+                            )
+                          )
+                            ? "text-azul-light font-medium bg-gray-50"
+                            : "text-gray-700 hover:text-azul-light"
+                        }`}
+                      >
+                        <motion.span
+                          initial={{ x: 0 }}
+                          whileHover={{ x: 5 }}
+                          transition={{ duration: 0.2 }}
+                          className="block"
+                        >
+                          {sub.text}
+                        </motion.span>
+                      </Link>
+                    ))}
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
           </div>
           {links
             .filter((link) => link.text != "Inicio" && link.text != "Productos")
@@ -160,13 +227,33 @@ export default function NavBar() {
               <Link
                 key={index}
                 href={link.href}
-                className={`font-semibold transition-colors duration-300 ${
+                className={`font-semibold transition-colors duration-300 relative ${
                   hasScrolled
                     ? "text-white hover:text-azul-light"
                     : "text-[#374151] hover:text-azul-light"
+                } ${
+                  pathname === link.href ||
+                  (!link.href.includes("#") &&
+                    pathname.startsWith(link.href) &&
+                    link.href !== "/") ||
+                  (link.href.includes("#") &&
+                    pathname === "/" &&
+                    activeHash === link.href.substring(link.href.indexOf("#")))
+                    ? "text-azul-light"
+                    : ""
                 }`}
               >
                 {link.text}
+                {(pathname === link.href ||
+                  (!link.href.includes("#") &&
+                    pathname.startsWith(link.href) &&
+                    link.href !== "/") ||
+                  (link.href.includes("#") &&
+                    pathname === "/" &&
+                    activeHash ===
+                      link.href.substring(link.href.indexOf("#")))) && (
+                  <span className="absolute -bottom-1 left-0 w-full h-0.5 bg-azul-light rounded-full"></span>
+                )}
               </Link>
             ))}
           <SignIn inverted={hasScrolled}></SignIn>
@@ -209,16 +296,57 @@ interface NavLinkProps {
 }
 
 function NavLink({ href, text, inverted }: NavLinkProps) {
+  const pathname = usePathname();
+  const [isActive, setIsActive] = useState(false);
+
+  useEffect(() => {
+    const checkActive = () => {
+      // Si es un enlace exacto o un enlace de sección sin hash
+      if (pathname === href) {
+        return true;
+      }
+
+      // Si es una subpágina (pero no para la página de inicio)
+      if (!href.includes("#") && pathname.startsWith(href) && href !== "/") {
+        return true;
+      }
+
+      // Si es un enlace con hash (sección en la página principal)
+      if (href.includes("#") && pathname === "/") {
+        const currentHash = window.location.hash;
+        const linkHash = href.substring(href.indexOf("#"));
+        return currentHash === linkHash;
+      }
+
+      return false;
+    };
+
+    setIsActive(checkActive());
+
+    // Actualizar cuando cambie el hash
+    const handleHashChange = () => {
+      setIsActive(checkActive());
+    };
+
+    window.addEventListener("hashchange", handleHashChange);
+    return () => {
+      window.removeEventListener("hashchange", handleHashChange);
+    };
+  }, [href, pathname]);
+
   return (
     <Link
       href={href}
-      className={`transition-colors duration-300 font-semibold ${
+      className={`transition-colors duration-300 font-semibold relative ${
         inverted
           ? "text-white hover:text-azul-light"
           : "text-azul-contrast hover:text-azul-light"
-      }`}
+      } ${isActive ? "text-azul-light" : ""}`}
     >
       {text}
+      {isActive && (
+        <span className="absolute -bottom-1 left-0 w-full h-0.5 bg-azul-light rounded-full"></span>
+      )}
     </Link>
   );
 }

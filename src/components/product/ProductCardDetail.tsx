@@ -102,9 +102,7 @@ export default function ProductCardDetail({
                 {category ?? "Producto Químico"}
               </div>
               <div className="h-1 w-1 rounded-full bg-gray-300"></div>
-              <div className="text-gray-500 text-sm">
-                Código: QM-{Math.floor(Math.random() * 10000)}
-              </div>
+              <div className="text-gray-500 text-sm">Código: QM</div>
             </div>
 
             <h1 className="text-3xl font-bold text-gray-800 leading-tight">

@@ -9,7 +9,7 @@ const Providers = ({ children }: { children: ReactNode }) => {
     <>
       {children}
       <ProgressBar
-        height="16px"
+        height="4px"
         color="#fffd00"
         options={{ showSpinner: false }}
         shallowRouting

@@ -27,12 +27,6 @@ export default function Cart({ inverted }: { inverted: boolean }) {
 
   const exchangeRate = useExchangeRate();
 
-  // const total = items.reduce(
-  //   (sum, item) => sum + item.price * item.quantity,
-  //   0
-  // );
-  // const totalProducts = items.reduce((sum, item) => sum + item.quantity, 0);
-
   const totalUSD = items.reduce(
     (sum, item) => sum + item.price * item.quantity,
     0
@@ -85,37 +79,301 @@ export default function Cart({ inverted }: { inverted: boolean }) {
     if (!session) {
       console.log("No estás autenticado, inicia sesión para enviar correos");
       signIn("google");
+      return;
     }
-    let fullMessage =
-      messageEmail +
-      ` \nDatos del comprador:\n\nNombre: ${formData.fullName}\nDNI/RUC: ${formData.documentNumber}\nEmail: ${formData.email}\nTeléfono: ${formData.phone}`;
 
+    // Crear tabla HTML con los productos
+    const productsTable = items
+      .map(
+        (item) => `
+      <tr>
+        <td style="border: 1px solid #ddd; padding: 8px;">${item.name}</td>
+        <td style="border: 1px solid #ddd; padding: 8px; text-align: center;">${
+          item.quantity
+        }</td>
+        <td style="border: 1px solid #ddd; padding: 8px; text-align: right;">$${item.price.toFixed(
+          2
+        )}</td>
+        <td style="border: 1px solid #ddd; padding: 8px; text-align: right;">$${(
+          item.price * item.quantity
+        ).toFixed(2)}</td>
+      </tr>
+    `
+      )
+      .join("");
+
+    // Template HTML para el correo
+    const htmlContent = `<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solicitud de Cotización - KHEMIA INDUSTRIAL</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+        .container {
+            max-width: 650px;
+            margin: 0 auto;
+            background-color: #FFFFFF;
+            border: 1px solid #ddd;
+        }
+        .header {
+            background-color: #0E2744;
+            color: white;
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            width: 150px;
+            height: 50px;
+            background-color: #FFFFFF;
+            border-radius: 4px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            color: #0E2744;
+        }
+        .title-section {
+            text-align: center;
+            border-bottom: 2px solid #1188E9;
+            padding: 10px 0;
+            margin: 0 20px;
+        }
+        .title {
+            color: #0E2744;
+            font-size: 20px;
+            font-weight: bold;
+            margin: 0;
+        }
+        .content {
+            padding: 20px;
+        }
+        .section {
+            margin-bottom: 20px;
+        }
+        .section-title {
+            background-color: #1188E9;
+            color: white;
+            padding: 8px 15px;
+            font-weight: bold;
+            border-radius: 4px;
+        }
+        .section-content {
+            padding: 10px 15px;
+            background-color: #f9f9f9;
+            border: 1px solid #eee;
+        }
+        .customer-data {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        .customer-data th, .customer-data td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        .customer-data th {
+            background-color: #06426F;
+            color: white;
+        }
+        .products-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        .products-table th, .products-table td {
+            border: 1px solid #ddd;
+            padding: 8px;
+        }
+        .products-table th {
+            background-color: #06426F;
+            color: white;
+            text-align: left;
+        }
+        .products-table tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        .footer {
+            background-color: #0E2744;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            font-size: 12px;
+        }
+        .contact {
+            color: #1188E9;
+            font-weight: bold;
+        }
+        .total-row {
+            font-weight: bold;
+            background-color: #e9f5ff !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">KHEMIA INDUSTRIAL</div>
+            <div>Versión: 01</div>
+        </div>
+        
+        <div class="title-section">
+            <h1 class="title">SOLICITUD DE COTIZACIÓN</h1>
+        </div>
+        
+        <div class="content">
+            <div class="section">
+                <div class="section-title">PRODUCTOS SOLICITADOS</div>
+                <div class="section-content">
+                    <table class="products-table">
+                        <thead>
+                            <tr>
+                                <th>Producto</th>
+                                <th style="text-align: center;">Cantidad</th>
+                                <th style="text-align: right;">Precio Unit.</th>
+                                <th style="text-align: right;">Subtotal</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${productsTable}
+                            <tr class="total-row">
+                                <td colspan="2" style="text-align: right; padding: 8px;">Total en USD:</td>
+                                <td colspan="2" style="text-align: right; padding: 8px;">$${totalUSD.toFixed(
+                                  2
+                                )}</td>
+                            </tr>
+                            <tr class="total-row">
+                                <td colspan="2" style="text-align: right; padding: 8px;">Total en Soles:</td>
+                                <td colspan="2" style="text-align: right; padding: 8px;">S/. ${totalPEN?.toFixed(
+                                  2
+                                )}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <div class="section">
+                <div class="section-title">DATOS DEL CLIENTE</div>
+                <div class="section-content">
+                    <table class="customer-data">
+                        <tr>
+                            <th>Nombre Completo</th>
+                            <td>${formData.fullName}</td>
+                        </tr>
+                        <tr>
+                            <th>DNI/RUC</th>
+                            <td>${formData.documentNumber}</td>
+                        </tr>
+                        <tr>
+                            <th>Email</th>
+                            <td>${formData.email}</td>
+                        </tr>
+                        <tr>
+                            <th>Teléfono</th>
+                            <td>${formData.phone}</td>
+                        </tr>
+                        <tr>
+                            <th>Detalles Adicionales</th>
+                            <td>${
+                              formData.details ||
+                              "No se proporcionaron detalles adicionales"
+                            }</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+            
+            <div class="section">
+                <div class="section-title">INFORMACIÓN ADICIONAL</div>
+                <div class="section-content">
+                    <p>Los datos proporcionados en esta solicitud son responsabilidad del cliente. Esta cotización será procesada por nuestro equipo comercial a la brevedad posible.</p>
+                    <p>KHEMIA INDUSTRIAL S.A.C. agradece su interés en nuestros productos y servicios.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>Dirección: AV.05 DE ABRIL MZA. Q LOTE 3 URB SANTA SOFIA LA LIBERTAD - TRUJILLO</p>
+            <p>Central de Ventas: 977 158 411</p>
+            <p>E-mail: <span class="contact">gerencia.logistica@khemiaindustrial.com</span></p>
+            <p>TRUJILLO - PERÚ</p>
+        </div>
+    </div>
+</body>
+</html>`;
+
+    // También creamos una versión de texto plano para clientes de correo que no soporten HTML
+    let plainTextContent = `COTIZACIÓN DE COMPRA - KHEMIA INDUSTRIAL\n\n`;
+    plainTextContent += `PRODUCTOS SOLICITADOS:\n`;
+    items.forEach((item) => {
+      plainTextContent += `- ${item.name} (x${item.quantity}): $${(
+        item.price * item.quantity
+      ).toFixed(2)}\n`;
+    });
+    plainTextContent += `\nTotal en USD: $${totalUSD.toFixed(2)}\n`;
+    plainTextContent += `Total en Soles: S/. ${totalPEN?.toFixed(2)}\n\n`;
+    plainTextContent += `DATOS DEL CLIENTE:\n`;
+    plainTextContent += `Nombre: ${formData.fullName}\n`;
+    plainTextContent += `DNI/RUC: ${formData.documentNumber}\n`;
+    plainTextContent += `Email: ${formData.email}\n`;
+    plainTextContent += `Teléfono: ${formData.phone}\n`;
     if (formData.details) {
-      fullMessage += `\nDetalles: ${formData.details}`;
+      plainTextContent += `Detalles: ${formData.details}\n`;
     }
+
+    // Enviar el correo con ambos formatos
     sendEmail(
       "comercial@khemiaindustrialperu.com",
-      "Cotizar Compra",
-      fullMessage
+      "Cotización de Compra - Khemia Industrial",
+      htmlContent,
+      plainTextContent
     );
+
+    // Mostrar mensaje de éxito
+    setData({ tipo: "success", message: "Cotización enviada por correo" });
+    setShowQuoteModal(false);
+    setIsOpen(false);
   };
 
-  const sendEmail = async (to: String, subject: String, message: String) => {
+  const sendEmail = async (
+    to: String,
+    subject: String,
+    htmlMessage: String,
+    textMessage: String
+  ) => {
     try {
       const response = await fetch("/api/Gmail/send", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({ to, subject, message }),
-      }); // Envia el correo y espera la respuesta
+        body: JSON.stringify({
+          to,
+          subject,
+          message: textMessage,
+          htmlMessage: htmlMessage,
+          isHtml: true,
+        }),
+      });
 
       const data = await response.json();
       console.log("correo enviado (cliente)", data);
-      setData(data); // Actualiza el estado con la respuesta
+      setData(data);
       return data;
     } catch (error) {
       console.error("Error enviando correo en el componente sendEmail:", error);
+      setData({ tipo: "error", message: "Error al enviar el correo" });
       throw error;
     }
   };
@@ -184,20 +442,6 @@ export default function Cart({ inverted }: { inverted: boolean }) {
             </div>
           </div>
 
-          {/* Cart Items */}
-          {/* <div className="flex-1 overflow-auto p-4">
-            {items.map((item) => (
-              <div key={item.id}>
-                {" "}
-                <CartItem
-                  product={item}
-                  onUpdateQuantity={addProduct}
-                  onDecreaseQuantity={removeProduct}
-                  onRemove={removeDirectProduct}
-                />{" "}
-              </div>
-            ))}
-          </div> */}
           <CartList setIsOpenCart={setIsOpen} />
 
           {/* Footer */}
@@ -222,14 +466,6 @@ export default function Cart({ inverted }: { inverted: boolean }) {
                 >
                   Limpiar Todo
                 </button>
-                {/* <Link
-                  href={`https://wa.me/${phoneNumber}?text=${message}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full py-2 px-4 bg-azul-light hover:bg-azul-contrast text-white rounded-md"
-                >
-                  Cotizar Compra
-                </Link> */}
                 <button
                   onClick={() => {
                     setShowQuoteModal(true);

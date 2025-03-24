@@ -28,15 +28,15 @@ export default function RootLayout({
         className={`${monaSans.className} antialiased min-h-screen relative bg-gradient-to-b from-blue-50 via-blue-100 to-blue-200 overflow-x-hidden`}
       >
         <SessionProvider>
-          <div className="">
-            <NavBar />
-            <main>
-              <Providers>{children}</Providers>
-            </main>
-            <CookieConsentDrawer />
-            <Footer />
-            <Toaster />
-          </div>
+          <Providers>
+            <div className="">
+              <NavBar />
+              <main>{children}</main>
+              <CookieConsentDrawer />
+              <Footer />
+              <Toaster />
+            </div>
+          </Providers>
         </SessionProvider>
       </body>
     </html>

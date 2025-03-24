@@ -1,13 +1,10 @@
 import type { Metadata } from "next";
 import { Mona_Sans } from "next/font/google";
-import Head from "next/head"; // ✅ Importar Head de next/head
 import "./globals.css";
 import NavBar from "@/components/nav/NavBar";
 import Footer from "@/components/Footer";
-import IubendaScripts from "@/components/IubendaScripts";
 import { Toaster } from "@/components/ui/toaster";
 import { SessionProvider } from "next-auth/react";
-import BubblesBackground from "@/components/page/BubblesBackground";
 import CookieConsentDrawer from "@/components/page/DeysiCookie";
 
 const monaSans = Mona_Sans({
@@ -30,7 +27,7 @@ export default function RootLayout({
       <body
         className={`${monaSans.className} antialiased min-h-screen relative bg-gradient-to-b from-blue-50 via-blue-100 to-blue-200 overflow-x-hidden`}
       >
-        <BubblesBackground bubbleCount={200} minSize={5} maxSize={40} />
+        {/* <BubblesBackground bubbleCount={200} minSize={5} maxSize={40} /> */}
         <SessionProvider>
           <div className="flex flex-col min-h-screen relative z-10">
             <NavBar />

@@ -63,7 +63,7 @@ export default function MobileMenu({
         <div className="">
           <div className="p-4 flex justify-between items-center">
             <h2
-              className={`text-xl font-semibold ${
+              className={`text-xl font-semibold transition-colors duration-300 ${
                 inverted ? "text-white" : "text-gray-800"
               }`}
             >
@@ -71,10 +71,10 @@ export default function MobileMenu({
             </h2>
             <button
               onClick={onClose}
-              className={`hover:text-azul-light transition-colors duration-300 ${
+              className={`transition-colors duration-300 ${
                 inverted
-                  ? "text-gray-300 hover:text-white"
-                  : "text-gray-500 hover:text-gray-700"
+                  ? "text-white hover:text-azul-light"
+                  : "text-gray-500 hover:text-azul-light"
               }`}
             >
               <FaExpandAlt className="h-5 w-5" />

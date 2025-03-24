@@ -11,6 +11,7 @@ import SignIn from "../page/GoogleServices/SignIn";
 import UserAvatar from "../page/GoogleServices/UserAvatar";
 import MobileMenu from "./MobileMenu";
 import { motion } from "framer-motion";
+
 export default function NavBar() {
   const [isOpen, setIsOpen] = useState(false);
   const [hasScrolled, setHasScrolled] = useState(false);
@@ -106,7 +107,11 @@ export default function NavBar() {
         <nav className="hidden lg:flex gap-10 items-center">
           <Link
             href="/"
-            className="text-[#374151] font-semibold hover:text-azul-light"
+            className={`font-semibold transition-colors duration-300 ${
+              hasScrolled
+                ? "text-white hover:text-azul-light"
+                : "text-[#374151] hover:text-azul-light"
+            }`}
           >
             Inicio
           </Link>
@@ -122,7 +127,11 @@ export default function NavBar() {
           >
             <Link
               href="/productos"
-              className="text-[#374151] font-semibold hover:text-azul-light"
+              className={`font-semibold transition-colors duration-300 ${
+                hasScrolled
+                  ? "text-white hover:text-azul-light"
+                  : "text-[#374151] hover:text-azul-light"
+              }`}
             >
               Productos
             </Link>
@@ -145,19 +154,23 @@ export default function NavBar() {
               </motion.div>
             )}
           </div>
-
           {links
             .filter((link) => link.text != "Inicio" && link.text != "Productos")
             .map((link, index) => (
               <Link
                 key={index}
                 href={link.href}
-                className="text-[#374151] font-semibold hover:text-azul-light"
+                className={`font-semibold transition-colors duration-300 ${
+                  hasScrolled
+                    ? "text-white hover:text-azul-light"
+                    : "text-[#374151] hover:text-azul-light"
+                }`}
               >
                 {link.text}
               </Link>
             ))}
-          <Cart />
+          <SignIn inverted={hasScrolled}></SignIn>
+          <Cart inverted={hasScrolled} />
         </nav>
 
         {/* Mobile Navigation */}
@@ -174,7 +187,7 @@ export default function NavBar() {
               }`}
             />
           </button>
-          <Cart />
+          <Cart inverted={hasScrolled} />
         </div>
 
         {/* Mobile Menu */}
@@ -188,11 +201,13 @@ export default function NavBar() {
     </header>
   );
 }
+
 interface NavLinkProps {
   href: string;
   text: string;
   inverted: boolean;
 }
+
 function NavLink({ href, text, inverted }: NavLinkProps) {
   return (
     <Link

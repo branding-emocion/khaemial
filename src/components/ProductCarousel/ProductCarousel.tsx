@@ -60,7 +60,7 @@ export default function ProductCarousel() {
   const pageCount = Math.ceil(products.length / itemsPerPage);
 
   return (
-    <div className="relative w-full max-w-6xl mx-auto px-4 py-12">
+    <div className="relative w-full max-w-6xl mx-auto px-16 py-12">
       {/* Encabezado de la sección */}
       <div className="text-center mb-10">
         <motion.h2
@@ -153,9 +153,9 @@ export default function ProductCarousel() {
         </AnimatePresence>
       </div>
 
-      {/* Controles de navegación con diseño mejorado */}
+      {/* Controles de navegación fuera de las cards pero centrados verticalmente */}
       <motion.button
-        className="absolute left-2 top-1/2 -translate-y-1/2 w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center hover:bg-blue-50 transition-colors z-20 border border-blue-100"
+        className="absolute -left-6 top-1/2 -translate-y-1/2 w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center hover:bg-blue-50 transition-colors z-20 border border-blue-100"
         onClick={() => paginate(-1)}
         whileHover={{ scale: 1.1 }}
         whileTap={{ scale: 0.9 }}
@@ -164,7 +164,7 @@ export default function ProductCarousel() {
       </motion.button>
 
       <motion.button
-        className="absolute right-2 top-1/2 -translate-y-1/2 w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center hover:bg-blue-50 transition-colors z-20 border border-blue-100"
+        className="absolute -right-6 top-1/2 -translate-y-1/2 w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center hover:bg-blue-50 transition-colors z-20 border border-blue-100"
         onClick={() => paginate(1)}
         whileHover={{ scale: 1.1 }}
         whileTap={{ scale: 0.9 }}
@@ -173,7 +173,7 @@ export default function ProductCarousel() {
       </motion.button>
 
       {/* Indicadores de página mejorados */}
-      <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 flex gap-2 bg-white py-2 px-4 rounded-full shadow-md border border-blue-50">
+      <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 md:flex gap-2 bg-white py-2 px-4 rounded-full shadow-md border border-blue-50 hidden">
         {Array.from({ length: pageCount }).map((_, index) => (
           <motion.button
             key={index}

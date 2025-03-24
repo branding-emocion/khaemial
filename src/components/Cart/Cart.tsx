@@ -17,7 +17,7 @@ type Data = {
   tipo: string;
   message: string;
 };
-export default function Cart() {
+export default function Cart({ inverted }: { inverted: boolean }) {
   const { toast } = useToast();
   const [data, setData] = useState<Data>();
   const { items, removeAll } = useCart();
@@ -142,9 +142,15 @@ export default function Cart() {
         onClick={() => setIsOpen(true)}
         className="relative p-2 hover:shadow-lg rounded-full"
       >
-        <FaShoppingCart className="h-6 w-6 text-azul" />
+        <FaShoppingCart
+          className={`h-6 w-6 ${inverted ? "text-white" : "text-azul"}`}
+        />
         {items.length > 0 && (
-          <span className="absolute -right-1 -top-2 flex h-5 w-5 items-center justify-center rounded-full bg-azul-contrast text-xs text-white">
+          <span
+            className={`absolute -right-2 -top-2 flex h-5 w-5 items-center justify-center rounded-full  text-xs font-semibold text-white ${
+              inverted ? "bg-azul-light " : "bg-azul-contrast "
+            }`}
+          >
             {totalProducts.toFixed(0)}
           </span>
         )}

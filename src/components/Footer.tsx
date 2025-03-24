@@ -80,7 +80,6 @@ export default function Footer() {
         {/* Información de Contacto */}
         <div className="border-t border-gray-700 pt-6 text-sm text-gray-300 text-center">
           <div className="grid md:grid-cols-3 gap-6 place-items-center">
-            
             {/* Dirección */}
             <div className="flex items-center gap-2">
               <FaLocationDot className="w-4 h-4 text-blue-300" />
@@ -108,13 +107,14 @@ export default function Footer() {
               </Link>
             </div>
           </div>
-          
+
           {/* Copyright */}
           <p className="mt-6 text-gray-400 text-sm">
             Copyright © 2025 Khemia Industrial Perú
-            
           </p>
-          <a href="https://www.iubenda.com/privacy-policy/43565732/" title="Política de Privacidad ">Política de Privacidad</a>
+          <Link href="/privacidad" title="Política de Privacidad ">
+            Política de Privacidad
+          </Link>
         </div>
       </div>
     </footer>

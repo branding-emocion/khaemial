@@ -7,7 +7,7 @@ import { FaChevronDown } from "react-icons/fa";
 
 export default function HeroSection() {
   return (
-    <section className="w-full h-[calc(100vh-64px)] relative bg-gradient-to-b to-blue-100 overflow-hidden">
+    <section className="w-full h-[calc(100vh-64px)] relative  overflow-hidden">
       {/* Elementos decorativos - burbujas químicas */}
       <div className="absolute inset-0 pointer-events-none">
         <motion.div

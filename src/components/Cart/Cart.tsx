@@ -115,10 +115,7 @@ export default function Cart() {
       setData(data); // Actualiza el estado con la respuesta
       return data;
     } catch (error) {
-      console.error(
-        "Error enviando correo en el componente sendEmail:",
-        error
-      );
+      console.error("Error enviando correo en el componente sendEmail:", error);
       throw error;
     }
   };
@@ -139,50 +136,50 @@ export default function Cart() {
     });
   }, [data]);
 
-    return (
-      <>
-        <button
-          onClick={() => setIsOpen(true)}
-          className="relative p-2 hover:shadow-lg rounded-full"
-        >
-          <FaShoppingCart className="h-6 w-6 text-azul" />
-          {items.length > 0 && (
-            <span className="absolute -right-1 -top-2 flex h-5 w-5 items-center justify-center rounded-full bg-azul-contrast text-xs text-white">
-              {totalProducts.toFixed(0)}
-            </span>
-          )}
-        </button>
-
-        {/* Overlay */}
-        {isOpen && (
-          <div
-            className="fixed inset-0 bg-black bg-opacity-50 z-50"
-            onClick={() => setIsOpen(false)}
-          />
+  return (
+    <>
+      <button
+        onClick={() => setIsOpen(true)}
+        className="relative p-2 hover:shadow-lg rounded-full"
+      >
+        <FaShoppingCart className="h-6 w-6 text-azul" />
+        {items.length > 0 && (
+          <span className="absolute -right-1 -top-2 flex h-5 w-5 items-center justify-center rounded-full bg-azul-contrast text-xs text-white">
+            {totalProducts.toFixed(0)}
+          </span>
         )}
+      </button>
 
-        {/* Sidebar */}
+      {/* Overlay */}
+      {isOpen && (
         <div
-          className={`fixed top-0 right-0 h-full xl:w-[28%] lg:w-[30%] md:w-[40%] sm:w-[50%] w-[60%] bg-white shadow-lg transform transition-transform duration-300 ease-in-out z-50 ${
-            isOpen ? "translate-x-0" : "translate-x-full"
-          }`}
-        >
-          <div className="flex flex-col h-full">
-            {/* Header */}
-            <div className="p-4 border-b">
-              <div className="flex items-center justify-between">
-                <h2 className="text-xl font-semibold">Carrito de Productos</h2>
-                <button
-                  onClick={() => setIsOpen(false)}
-                  className="p-2 hover:bg-gray-100 rounded-full"
-                >
-                  <IoIosCloseCircleOutline className="h-10 w-10 text-azul-contrast" />
-                </button>
-              </div>
-            </div>
+          className="fixed inset-0 bg-black bg-opacity-50 z-50"
+          onClick={() => setIsOpen(false)}
+        />
+      )}
 
-            {/* Cart Items */}
-            {/* <div className="flex-1 overflow-auto p-4">
+      {/* Sidebar */}
+      <div
+        className={`fixed top-0 right-0 h-full xl:w-[28%] lg:w-[30%] md:w-[40%] sm:w-[50%] w-[60%] bg-white shadow-lg transform transition-transform duration-300 ease-in-out z-50 ${
+          isOpen ? "translate-x-0" : "translate-x-full"
+        }`}
+      >
+        <div className="flex flex-col h-full">
+          {/* Header */}
+          <div className="p-4 border-b">
+            <div className="flex items-center justify-between">
+              <h2 className="text-xl font-semibold">Carrito de Productos</h2>
+              <button
+                onClick={() => setIsOpen(false)}
+                className="p-2 hover:bg-gray-100 rounded-full"
+              >
+                <IoIosCloseCircleOutline className="h-10 w-10 text-azul-contrast" />
+              </button>
+            </div>
+          </div>
+
+          {/* Cart Items */}
+          {/* <div className="flex-1 overflow-auto p-4">
             {items.map((item) => (
               <div key={item.id}>
                 {" "}
@@ -195,31 +192,31 @@ export default function Cart() {
               </div>
             ))}
           </div> */}
-            <CartList setIsOpenCart={setIsOpen} />
+          <CartList setIsOpenCart={setIsOpen} />
 
-            {/* Footer */}
-            <div className="border-t p-4 space-y-4">
-              <div className="flex items-center justify-between text-lg font-semibold">
-                <span>Total en USD</span>
-                <span>$ {totalUSD.toFixed(2)}</span>
-              </div>
-              <div className="flex items-center justify-between text-lg font-semibold">
-                <span>Total en Soles</span>
-                <span>
-                  {totalPEN !== null
-                    ? `S/. ${totalPEN.toFixed(2)}`
-                    : "Cargando..."}
-                </span>
-              </div>
-              {totalProducts > 0 && (
-                <div className="flex gap-4">
-                  <button
-                    className="w-full py-2 px-4 bg-red-500 hover:bg-red-800 text-white rounded-md"
-                    onClick={removeAll}
-                  >
-                    Limpiar Todo
-                  </button>
-                  {/* <Link
+          {/* Footer */}
+          <div className="border-t p-4 space-y-4">
+            <div className="flex items-center justify-between text-lg font-semibold">
+              <span>Total en USD</span>
+              <span>$ {totalUSD.toFixed(2)}</span>
+            </div>
+            <div className="flex items-center justify-between text-lg font-semibold">
+              <span>Total en Soles</span>
+              <span>
+                {totalPEN !== null
+                  ? `S/. ${totalPEN.toFixed(2)}`
+                  : "Cargando..."}
+              </span>
+            </div>
+            {totalProducts > 0 && (
+              <div className="flex gap-4">
+                <button
+                  className="w-full py-2 px-4 bg-red-500 hover:bg-red-800 text-white rounded-md"
+                  onClick={removeAll}
+                >
+                  Limpiar Todo
+                </button>
+                {/* <Link
                   href={`https://wa.me/${phoneNumber}?text=${message}`}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -227,27 +224,26 @@ export default function Cart() {
                 >
                   Cotizar Compra
                 </Link> */}
-                  <button
-                    onClick={() => {
-                      setShowQuoteModal(true);
-                    }}
-                    className="w-full py-2 px-4 bg-azul-light hover:bg-azul-contrast text-white rounded-md"
-                  >
-                    Cotizar Compra
-                  </button>
-                </div>
-              )}
-            </div>
+                <button
+                  onClick={() => {
+                    setShowQuoteModal(true);
+                  }}
+                  className="w-full py-2 px-4 bg-azul-light hover:bg-azul-contrast text-white rounded-md"
+                >
+                  Cotizar Compra
+                </button>
+              </div>
+            )}
           </div>
         </div>
-        <FromModal
-          isOpen={showQuoteModal}
-          onClose={() => setShowQuoteModal(false)}
-          onSubmitWhatsApp={handleQuoteSubmitWhatsApp}
-          onSubmitEmail={handleQuoteSubmitEmail}
-          total={totalUSD}
-        />
-      </>
-    );
-  };
+      </div>
+      <FromModal
+        isOpen={showQuoteModal}
+        onClose={() => setShowQuoteModal(false)}
+        onSubmitWhatsApp={handleQuoteSubmitWhatsApp}
+        onSubmitEmail={handleQuoteSubmitEmail}
+        total={totalPEN ?? 0}
+      />
+    </>
+  );
 }

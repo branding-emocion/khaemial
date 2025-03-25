@@ -119,7 +119,7 @@ export default function ProductSelector({ product }: ProductSelectorProps) {
                     <div className="w-1/3 font-medium text-gray-600">
                       Presentación:
                     </div>
-                    <div className="w-2/3 text-gray-800">
+                    <div className="w-2/3 text-gray-800 text-sm text-end">
                       {product.presentacion || "No especificado"}
                     </div>
                   </div>
@@ -127,7 +127,7 @@ export default function ProductSelector({ product }: ProductSelectorProps) {
                     <div className="w-1/3 font-medium text-gray-600">
                       Categoría:
                     </div>
-                    <div className="w-2/3 text-gray-800">
+                    <div className="w-2/3 text-gray-800 text-sm  text-end">
                       {product.category || "No especificado"}
                     </div>
                   </div>
@@ -135,7 +135,7 @@ export default function ProductSelector({ product }: ProductSelectorProps) {
                     <div className="w-1/3 font-medium text-gray-600">
                       Concentración:
                     </div>
-                    <div className="w-2/3 text-gray-800">
+                    <div className="w-2/3 text-gray-800 text-sm  text-end">
                       99% (Grado Industrial)
                     </div>
                   </div>
@@ -143,7 +143,7 @@ export default function ProductSelector({ product }: ProductSelectorProps) {
                     <div className="w-1/3 font-medium text-gray-600">
                       Disponibilidad:
                     </div>
-                    <div className="w-2/3 text-green-600 flex items-center">
+                    <div className="w-2/3 text-green-600 flex items-center text-sm  justify-end">
                       <CheckCircle2 size={16} className="mr-1" />
                       En stock
                     </div>

@@ -10,9 +10,12 @@ export interface ProductCatalog extends Product {
   image: string;
   presentacion?: PresentacionType;
   aplicacion?: AplicacionType;
+  stock?: number;
+  price?: number;
+  subcategory?: string;
 }
 
-export interface ProductDetail extends ProductCatalog, ProductCart {
+export interface ProductDetail extends ProductCatalog {
   informacion?: Info[];
 }
 

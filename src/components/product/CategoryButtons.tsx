@@ -53,10 +53,10 @@ export default function CategoryButtons({
           key={category.name}
           variant="ghost"
           className={`
-            whitespace-nowrap relative
+            whitespace-nowrap relative hover:bg-azul-dark hover:text-white transition-colors duration-300
             ${
               selectedCategory === category.name
-                ? "text-primary font-medium after:absolute after:bottom-[-9px] after:left-0 after:right-0 after:h-[2px] after:bg-azul"
+                ? "text-azul-light font-medium after:absolute after:bottom-[-4px] after:left-0 after:right-0 after:h-[2px] after:bg-azul-light"
                 : "text-muted-foreground"
             }`}
           onClick={() => onSelectedCategory(category.name)}

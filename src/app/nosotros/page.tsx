@@ -18,7 +18,7 @@ export default function PageNosotros() {
   return (
     <div className="min-h-screen bg-gradient-to-b from-white to-gray-50">
       <AboutHero
-        title="Khemia Industry S.A.C."
+        title="Khemia Industrial"
         description="Su Socio de Confianza en Soluciones Químicas Innovadoras"
       />
 

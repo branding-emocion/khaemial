@@ -129,7 +129,7 @@ export default function NavBar() {
             className={`font-semibold transition-colors duration-300 relative ${
               hasScrolled
                 ? "text-white hover:text-azul-light"
-                : "text-[#374151] hover:text-azul-light"
+                : "text-azul-contrast hover:text-azul-light"
             } ${pathname === "/" ? "text-azul-light" : ""}`}
           >
             Inicio
@@ -154,7 +154,7 @@ export default function NavBar() {
                 className={`font-semibold transition-colors duration-300 relative ${
                   hasScrolled
                     ? "text-white hover:text-azul-light"
-                    : "text-[#374151] hover:text-azul-light"
+                    : "text-azul-contrast hover:text-azul-light"
                 } ${
                   pathname === "/productos" ||
                   pathname.startsWith("/productos/")

@@ -4,7 +4,7 @@ import { FaMinus, FaPlus } from "react-icons/fa";
 import { FaTrashCan } from "react-icons/fa6";
 import { ProductCart } from "@/types/product";
 import { useExchangeRate } from "@/hooks/use-exchange-rate";
-// import { Button } from "@/components/ui/button";
+import { motion } from "framer-motion";
 
 interface CartItemProps {
   product: ProductCart;
@@ -22,59 +22,74 @@ export function CartItem({
   const exchangeRate = useExchangeRate();
 
   const priceSol = exchangeRate ? product.price * exchangeRate : null;
-  const totalSol = exchangeRate ? (product.price * product.quantity) * exchangeRate : null;
+  const totalSol = exchangeRate
+    ? product.price * product.quantity * exchangeRate
+    : null;
 
   return (
-    <div className="flex items-center gap-4 py-4 border-b-[1px] border-gray-200">
-      <div className="flex flex-1 items-center gap-4 w-full">
+    <motion.div
+      className="flex items-center gap-4 py-3 px-3 mb-2 bg-white/70 backdrop-blur-sm rounded-lg border border-gray-100 hover:border-gray-200 hover:shadow-sm transition-all"
+      whileHover={{ scale: 1.01 }}
+      layout
+    >
+      <div className="flex flex-1 items-start gap-4 w-full">
         <div className="flex flex-col w-full">
-          <span className="font-medium text-foreground md:text-base text-sm">
+          <span className="font-medium text-gray-800 md:text-base text-sm line-clamp-1">
             {product.name}
           </span>
-          <span className="text-sm text-muted-foreground">
-            $ {product.price.toFixed(2)}
+          <span className="text-sm text-gray-500">
+            ${product.price.toFixed(2)}
+            {priceSol !== null && (
+              <span className="text-xs text-gray-400 ml-1">
+                (S/. {priceSol.toFixed(2)})
+              </span>
+            )}
           </span>
         </div>
       </div>
-      <div className="flex items-center gap-1">
-        <button
-          // variant="outline"
-          // size="icon"
-          className="w-max flex items-center justify-center p-2 hover:bg-gray-200 duration-100 rounded-full"
+
+      <div className="flex items-center border border-gray-200 rounded-lg overflow-hidden">
+        <motion.button
+          className="p-1.5 bg-gray-50 hover:bg-gray-100 transition-colors text-gray-700 flex items-center justify-center"
           onClick={() => onDecreaseQuantity(product.id)}
-          // disabled={product.quantity <= 1}
+          disabled={product.quantity <= 1}
+          whileTap={{ scale: 0.95 }}
         >
-          <FaMinus className="md:w-4 md:h-4 w-3 hover:scale-110 " />
-        </button>
-        <span className="w-6 text-center">{product.quantity}</span>
-        <button
-          // variant="outline"
-          // size="icon"
-          className="w-max flex items-center justify-center p-2 hover:bg-gray-200 duration-100 rounded-full"
+          <FaMinus className="w-3 h-3" />
+        </motion.button>
+
+        <span className="w-8 text-center text-sm font-medium">
+          {product.quantity}
+        </span>
+
+        <motion.button
+          className="p-1.5 bg-gray-50 hover:bg-gray-100 transition-colors text-gray-700 flex items-center justify-center"
           onClick={() => onUpdateQuantity(product)}
+          whileTap={{ scale: 0.95 }}
         >
-          <FaPlus className="md:w-4 md:h-4 w-3 hover:scale-110 rounded-full " />
-        </button>
+          <FaPlus className="w-3 h-3" />
+        </motion.button>
       </div>
-      <div className="flex flex-col items-end space-y-1">
-        <span className="font-semibold text-lg text-foreground">
-          ${" "}{(product.price * product.quantity).toFixed(2)}
+
+      <div className="flex flex-col items-end space-y-1 min-w-[80px]">
+        <span className="font-semibold text-azul-dark">
+          ${(product.price * product.quantity).toFixed(2)}
         </span>
         {totalSol !== null && (
-          <span className="text-sm text-muted-foreground">
+          <span className="text-xs text-gray-500">
             S/. {totalSol.toFixed(2)}
           </span>
         )}
       </div>
 
-      <button
-        // variant="ghost"
-        // size="icon"
-        className="w-max flex items-center justify-center p-2 hover:bg-red-100 duration-100 rounded-full"
+      <motion.button
+        className="p-2 text-gray-500 hover:text-red-500 hover:bg-red-50 rounded-full transition-colors"
         onClick={() => onRemove(product.id)}
+        whileHover={{ scale: 1.1 }}
+        whileTap={{ scale: 0.9 }}
       >
-        <FaTrashCan className="md:w-4 md:h-4 w-3  hover:scale-110 " />
-      </button>
-    </div>
+        <FaTrashCan className="w-3.5 h-3.5" />
+      </motion.button>
+    </motion.div>
   );
 }

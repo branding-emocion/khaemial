@@ -1,6 +1,7 @@
 "use client";
 
 import { FaShoppingCart } from "react-icons/fa";
+import { FaTrashCan, FaPlus, FaMinus } from "react-icons/fa6";
 import { IoIosCloseCircleOutline } from "react-icons/io";
 import { useCart } from "@/hooks/use-cart";
 import { phoneNumber } from "@/utils/consts";
@@ -13,6 +14,7 @@ import { type fromValues } from "@/types/quoteFrom";
 import { signIn } from "next-auth/react";
 import CartList from "./CartList";
 import FromModal from "./FormModal";
+import { motion, AnimatePresence } from "framer-motion";
 type Data = {
   tipo: string;
   message: string;
@@ -396,89 +398,126 @@ export default function Cart({ inverted }: { inverted: boolean }) {
 
   return (
     <>
-      <button
+      <motion.button
         onClick={() => setIsOpen(true)}
-        className="relative p-2 hover:shadow-lg rounded-full"
-      >
-        <FaShoppingCart
-          className={`h-6 w-6 ${inverted ? "text-white" : "text-azul"}`}
-        />
-        {items.length > 0 && (
-          <span
-            className={`absolute -right-2 -top-2 flex h-5 w-5 items-center justify-center rounded-full  text-xs font-semibold text-white ${
-              inverted ? "bg-azul-light " : "bg-azul-contrast "
-            }`}
-          >
-            {totalProducts.toFixed(0)}
-          </span>
-        )}
-      </button>
-
-      {/* Overlay */}
-      {isOpen && (
-        <div
-          className="fixed inset-0 bg-black bg-opacity-50 z-50"
-          onClick={() => setIsOpen(false)}
-        />
-      )}
-
-      {/* Sidebar */}
-      <div
-        className={`fixed top-0 right-0 h-full xl:w-[28%] lg:w-[30%] md:w-[40%] sm:w-[50%] w-[60%] bg-white shadow-lg transform transition-transform duration-300 ease-in-out z-50 ${
-          isOpen ? "translate-x-0" : "translate-x-full"
+        className={`relative p-2 rounded-full transition-all duration-300 ${
+          inverted
+            ? "hover:bg-white/20 text-white"
+            : "hover:bg-azul/10 text-azul"
         }`}
+        whileHover={{ scale: 1.05 }}
+        whileTap={{ scale: 0.95 }}
+      >
+        <FaShoppingCart className="h-5 w-5" />
+
+        <AnimatePresence>
+          {items.length > 0 && (
+            <motion.span
+              initial={{ scale: 0 }}
+              animate={{ scale: 1 }}
+              exit={{ scale: 0 }}
+              className={`absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full text-xs font-semibold text-white ${
+                inverted ? "bg-azul-light" : "bg-azul"
+              }`}
+            >
+              {totalProducts.toFixed(0)}
+            </motion.span>
+          )}
+        </AnimatePresence>
+      </motion.button>
+
+      {/* Overlay con animación */}
+      <AnimatePresence>
+        {isOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50"
+            onClick={() => setIsOpen(false)}
+          />
+        )}
+      </AnimatePresence>
+
+      {/* Sidebar con animación */}
+      <motion.div
+        className="fixed top-0 right-0 h-full xl:w-[28%] lg:w-[30%] md:w-[40%] sm:w-[50%] w-[90%] bg-white shadow-xl z-50 flex flex-col"
+        initial={{ x: "100%" }}
+        animate={{ x: isOpen ? 0 : "100%" }}
+        transition={{
+          type: "spring",
+          damping: 30,
+          stiffness: 300,
+          duration: 0.3,
+        }}
       >
         <div className="flex flex-col h-full">
           {/* Header */}
-          <div className="p-4 border-b">
+          <div className="p-4 border-b border-gray-200 bg-gradient-to-r from-azul to-azul-dark text-white">
             <div className="flex items-center justify-between">
-              <h2 className="text-xl font-semibold">Carrito de Productos</h2>
-              <button
+              <h2 className="text-xl font-semibold flex items-center">
+                <FaShoppingCart className="mr-2" />
+                Mi Carrito
+              </h2>
+              <motion.button
                 onClick={() => setIsOpen(false)}
-                className="p-2 hover:bg-gray-100 rounded-full"
+                className="p-1.5 hover:bg-white/20 rounded-full transition-colors"
+                whileHover={{ rotate: 90 }}
+                whileTap={{ scale: 0.9 }}
               >
-                <IoIosCloseCircleOutline className="h-10 w-10 text-azul-contrast" />
-              </button>
+                <IoIosCloseCircleOutline className="h-7 w-7 text-white" />
+              </motion.button>
             </div>
           </div>
 
+          {/* Lista de productos */}
           <CartList setIsOpenCart={setIsOpen} />
 
           {/* Footer */}
-          <div className="border-t p-4 space-y-4">
-            <div className="flex items-center justify-between text-lg font-semibold">
-              <span>Total en USD</span>
-              <span>$ {totalUSD.toFixed(2)}</span>
-            </div>
-            <div className="flex items-center justify-between text-lg font-semibold">
-              <span>Total en Soles</span>
-              <span>
-                {totalPEN !== null
-                  ? `S/. ${totalPEN.toFixed(2)}`
-                  : "Cargando..."}
+          <div className="border-t border-gray-200 p-5 space-y-4 bg-gray-50">
+            <div className="flex items-center justify-between text-lg font-medium text-gray-800">
+              <span>Total USD:</span>
+              <span className="font-bold text-azul-dark">
+                ${totalUSD.toFixed(2)}
               </span>
             </div>
+
+            <div className="flex items-center justify-between text-lg font-medium text-gray-800">
+              <span>Total Soles:</span>
+              <span className="font-bold text-azul-dark">
+                {totalPEN !== null
+                  ? `S/. ${totalPEN.toFixed(2)}`
+                  : "Calculando..."}
+              </span>
+            </div>
+
             {totalProducts > 0 && (
-              <div className="flex gap-4">
-                <button
-                  className="w-full py-2 px-4 bg-red-500 hover:bg-red-800 text-white rounded-md"
+              <div className="flex gap-3 pt-2">
+                <motion.button
+                  className="flex-1 py-2.5 px-4 bg-red-500 hover:bg-red-600 text-white rounded-lg flex items-center justify-center gap-2 font-medium text-sm"
                   onClick={removeAll}
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
                 >
-                  Limpiar Todo
-                </button>
-                <button
-                  onClick={() => {
-                    setShowQuoteModal(true);
-                  }}
-                  className="w-full py-2 px-4 bg-azul-light hover:bg-azul-contrast text-white rounded-md"
+                  <FaTrashCan size={14} />
+                  Vaciar Carrito
+                </motion.button>
+
+                <motion.button
+                  onClick={() => setShowQuoteModal(true)}
+                  className="flex-1 py-2.5 px-4 bg-azul hover:bg-azul-dark text-white rounded-lg flex items-center justify-center gap-2 font-medium text-sm shadow-sm"
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
                 >
-                  Cotizar Compra
-                </button>
+                  <span>Solicitar Cotización</span>
+                </motion.button>
               </div>
             )}
           </div>
         </div>
-      </div>
+      </motion.div>
+
       <FromModal
         isOpen={showQuoteModal}
         onClose={() => setShowQuoteModal(false)}

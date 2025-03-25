@@ -40,7 +40,7 @@ function ContactoPage() {
   };
 
   return (
-    <div className="bg-gradient-to-b from-white to-gray-50 min-h-screen">
+    <div className=" min-h-screen">
       {/* Hero section */}
       <motion.section
         className="relative bg-gradient-to-r from-azul to-azul-dark text-white py-20 overflow-hidden"

@@ -4,7 +4,7 @@ export function productAdapter(product: ProductDetail): ProductCart {
     id: product.id,
     name: product.name,
     description: product.description,
-    price: product.price,
+    price: product.price ?? 0,
     quantity: 0,
   };
 }

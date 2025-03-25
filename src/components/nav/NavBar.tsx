@@ -256,7 +256,15 @@ export default function NavBar() {
                 )}
               </Link>
             ))}
-          <SignIn inverted={hasScrolled}></SignIn>
+          {session?.user?.name ? (
+            <div className="flex items-center px-4 py-4">
+              <UserAvatar />
+              <SignOut inverted={hasScrolled} />
+            </div>
+          ) : (
+            <SignIn inverted={hasScrolled} />
+          )}
+          {/* <SignIn inverted={hasScrolled}></SignIn> */}
           <Cart inverted={hasScrolled} />
         </nav>
 

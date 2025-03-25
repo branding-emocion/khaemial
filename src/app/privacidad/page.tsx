@@ -41,10 +41,10 @@ export default function PrivacyPolicy() {
                 { id: "modalidad", name: "Modalidad y lugar" },
                 { id: "finalidad", name: "Finalidad del Tratamiento" },
                 { id: "detalle", name: "Información detallada" },
-                { id: "cookies", name: "Política de Cookies" },
-                { id: "ue", name: "Usuarios en la UE" },
-                { id: "adicional", name: "Información adicional" },
-                { id: "definiciones", name: "Definiciones" },
+                // { id: "cookies", name: "Política de Cookies" },
+                // { id: "ue", name: "Usuarios en la UE" },
+                // { id: "adicional", name: "Información adicional" },
+                // { id: "definiciones", name: "Definiciones" },
               ].map((item) => (
                 <div
                   key={item.id}

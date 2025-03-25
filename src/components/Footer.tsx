@@ -112,9 +112,22 @@ export default function Footer() {
           <p className="mt-6 text-gray-400 text-sm">
             Copyright © 2025 Khemia Industrial Perú
           </p>
-          <Link href="/privacidad" title="Política de Privacidad ">
-            Política de Privacidad
-          </Link>
+          <div className="flex flex-col md:flex-row gap-4 mt-4 items-center justify-center">
+            <Link
+              href="/privacidad"
+              title="Política de Privacidad"
+              className="hover:text-blue-300"
+            >
+              Política de Privacidad
+            </Link>
+            <Link
+              href="/terms-of-service"
+              title="Condiciones de Servicio"
+              className="hover:text-blue-300"
+            >
+              Condiciones de Servicio
+            </Link>
+          </div>
         </div>
       </div>
     </footer>

@@ -112,120 +112,198 @@ export default function Cart({ inverted }: { inverted: boolean }) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Solicitud de Cotización - KHEMIA INDUSTRIAL</title>
     <style>
+        /* Estilos base */
         body {
-            font-family: Arial, sans-serif;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             margin: 0;
             padding: 0;
             background-color: #f5f5f5;
             color: #333;
+            line-height: 1.6;
         }
+        
+        /* Contenedor principal */
         .container {
             max-width: 650px;
             margin: 0 auto;
             background-color: #FFFFFF;
-            border: 1px solid #ddd;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
         }
+        
+        /* Cabecera */
         .header {
-            background-color: #0E2744;
+            background: linear-gradient(135deg, #0E2744 0%, #0A3A6A 100%);
             color: white;
-            padding: 10px 20px;
+            padding: 15px 20px;
             display: flex;
             justify-content: space-between;
             align-items: center;
         }
+        
         .logo {
-            width: 150px;
-            height: 50px;
+            padding: 10px 15px;
             background-color: #FFFFFF;
-            border-radius: 4px;
+            border-radius: 6px;
             display: flex;
             justify-content: center;
             align-items: center;
             font-weight: bold;
             color: #0E2744;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
         }
+        
+        .logo img {
+            max-height: 40px;
+            width: auto;
+        }
+        
+        /* Sección de título */
         .title-section {
             text-align: center;
-            border-bottom: 2px solid #1188E9;
-            padding: 10px 0;
+            border-bottom: 3px solid #1188E9;
+            padding: 15px 0;
             margin: 0 20px;
         }
+        
         .title {
             color: #0E2744;
-            font-size: 20px;
+            font-size: 22px;
             font-weight: bold;
             margin: 0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
         }
+        
+        /* Contenido */
         .content {
-            padding: 20px;
+            padding: 25px;
         }
+        
         .section {
-            margin-bottom: 20px;
+            margin-bottom: 25px;
+            border-radius: 6px;
+            overflow: hidden;
+            box-shadow: 0 1px 5px rgba(0, 0, 0, 0.05);
         }
+        
         .section-title {
-            background-color: #1188E9;
+            background: linear-gradient(90deg, #1188E9 0%, #0E75C5 100%);
             color: white;
-            padding: 8px 15px;
-            font-weight: bold;
-            border-radius: 4px;
-        }
-        .section-content {
             padding: 10px 15px;
+            font-weight: bold;
+            border-radius: 6px 6px 0 0;
+            letter-spacing: 0.5px;
+        }
+        
+        .section-content {
+            padding: 15px;
             background-color: #f9f9f9;
             border: 1px solid #eee;
+            border-top: none;
+            border-radius: 0 0 6px 6px;
         }
-        .customer-data {
+        
+        /* Tablas */
+        .customer-data, .products-table {
             width: 100%;
             border-collapse: collapse;
             margin-top: 10px;
+            border-radius: 4px;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
         }
-        .customer-data th, .customer-data td {
+        
+        .customer-data th, 
+        .customer-data td, 
+        .products-table th, 
+        .products-table td {
             border: 1px solid #ddd;
-            padding: 8px;
+            padding: 10px;
             text-align: left;
         }
-        .customer-data th {
-            background-color: #06426F;
-            color: white;
-        }
-        .products-table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 10px;
-        }
-        .products-table th, .products-table td {
-            border: 1px solid #ddd;
-            padding: 8px;
-        }
+        
+        .customer-data th, 
         .products-table th {
-            background-color: #06426F;
+            background: linear-gradient(90deg, #06426F 0%, #0A3A6A 100%);
             color: white;
-            text-align: left;
+            font-weight: 600;
         }
+        
         .products-table tr:nth-child(even) {
             background-color: #f2f2f2;
         }
-        .footer {
-            background-color: #0E2744;
-            color: white;
-            text-align: center;
-            padding: 15px;
-            font-size: 12px;
+        
+        .products-table td {
+            vertical-align: middle;
         }
-        .contact {
-            color: #1188E9;
-            font-weight: bold;
-        }
+        
+        /* Fila de totales */
         .total-row {
             font-weight: bold;
-            background-color: #e9f5ff !important;
+            background: linear-gradient(90deg, #e9f5ff 0%, #d5ebff 100%) !important;
+        }
+        
+        /* Pie de página */
+        .footer {
+            background: linear-gradient(135deg, #0E2744 0%, #0A3A6A 100%);
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-size: 13px;
+            border-top: 3px solid #1188E9;
+        }
+        
+        .contact {
+            color: #4DB8FF;
+            font-weight: bold;
+        }
+        
+        /* Información adicional */
+        .info-box {
+            background-color: #e9f5ff;
+            border-left: 4px solid #1188E9;
+            padding: 12px 15px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+        
+        /* Responsive para dispositivos móviles */
+        @media only screen and (max-width: 600px) {
+            .container {
+                width: 100%;
+                border-radius: 0;
+            }
+            
+            .header {
+                flex-direction: column;
+                text-align: center;
+                padding: 15px 10px;
+            }
+            
+            .logo {
+                margin-bottom: 10px;
+            }
+            
+            .content {
+                padding: 15px;
+            }
+            
+            .products-table, .customer-data {
+                display: block;
+                overflow-x: auto;
+            }
         }
     </style>
 </head>
 <body>
     <div class="container">
         <div class="header">
-            <div class="logo">KHEMIA INDUSTRIAL</div>
+            <div class="logo">
+                <!-- Aquí va la imagen del logo -->
+                <img src="https://khemia-industrial-landing.vercel.app/_next/image?url=%2Fkhemia_logotype_dark.webp&w=384&q=75" alt="KHEMIA INDUSTRIAL">
+            </div>
             <div>Versión: 01</div>
         </div>
         
@@ -249,14 +327,14 @@ export default function Cart({ inverted }: { inverted: boolean }) {
                         <tbody>
                             ${productsTable}
                             <tr class="total-row">
-                                <td colspan="2" style="text-align: right; padding: 8px;">Total en USD:</td>
-                                <td colspan="2" style="text-align: right; padding: 8px;">$${totalUSD.toFixed(
+                                <td colspan="2" style="text-align: right; padding: 12px;">Total en USD:</td>
+                                <td colspan="2" style="text-align: right; padding: 12px;">$${totalUSD.toFixed(
                                   2
                                 )}</td>
                             </tr>
                             <tr class="total-row">
-                                <td colspan="2" style="text-align: right; padding: 8px;">Total en Soles:</td>
-                                <td colspan="2" style="text-align: right; padding: 8px;">S/. ${totalPEN?.toFixed(
+                                <td colspan="2" style="text-align: right; padding: 12px;">Total en Soles:</td>
+                                <td colspan="2" style="text-align: right; padding: 12px;">S/. ${totalPEN?.toFixed(
                                   2
                                 )}</td>
                             </tr>
@@ -270,7 +348,7 @@ export default function Cart({ inverted }: { inverted: boolean }) {
                 <div class="section-content">
                     <table class="customer-data">
                         <tr>
-                            <th>Nombre Completo</th>
+                            <th width="30%">Nombre Completo</th>
                             <td>${formData.fullName}</td>
                         </tr>
                         <tr>
@@ -299,15 +377,18 @@ export default function Cart({ inverted }: { inverted: boolean }) {
             <div class="section">
                 <div class="section-title">INFORMACIÓN ADICIONAL</div>
                 <div class="section-content">
-                    <p>Los datos proporcionados en esta solicitud son responsabilidad del cliente. Esta cotización será procesada por nuestro equipo comercial a la brevedad posible.</p>
+                    <div class="info-box">
+                        <p>Los datos proporcionados en esta solicitud son responsabilidad del cliente. Esta cotización será procesada por nuestro equipo comercial a la brevedad posible.</p>
+                    </div>
                     <p>KHEMIA INDUSTRIAL S.A.C. agradece su interés en nuestros productos y servicios.</p>
                 </div>
             </div>
         </div>
         
         <div class="footer">
+            <p><strong>KHEMIA INDUSTRIAL S.A.C.</strong></p>
             <p>Dirección: AV.05 DE ABRIL MZA. Q LOTE 3 URB SANTA SOFIA LA LIBERTAD - TRUJILLO</p>
-            <p>Central de Ventas: 977 158 411</p>
+            <p>Central de Ventas: <strong>977 158 411</strong></p>
             <p>E-mail: <span class="contact">gerencia.logistica@khemiaindustrial.com</span></p>
             <p>TRUJILLO - PERÚ</p>
         </div>
@@ -316,7 +397,7 @@ export default function Cart({ inverted }: { inverted: boolean }) {
 </html>`;
 
     // También creamos una versión de texto plano para clientes de correo que no soporten HTML
-    let plainTextContent = `COTIZACIÓN DE COMPRA - KHEMIA INDUSTRIAL\n\n`;
+    let plainTextContent = `COTIZACION DE COMPRA - KHEMIA INDUSTRIAL\n\n`;
     plainTextContent += `PRODUCTOS SOLICITADOS:\n`;
     items.forEach((item) => {
       plainTextContent += `- ${item.name} (x${item.quantity}): $${(

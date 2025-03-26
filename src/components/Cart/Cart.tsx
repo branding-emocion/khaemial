@@ -302,7 +302,7 @@ export default function Cart({ inverted }: { inverted: boolean }) {
         <div class="header">
             <div class="logo">
                 <!-- Aquí va la imagen del logo -->
-                <img src="https://khemia-industrial-landing.vercel.app/_next/image?url=%2Fkhemia_logotype_dark.webp&w=384&q=75" alt="KHEMIA INDUSTRIAL">
+                <img src="https://khemia-industrial-landing.vercel.app/_next/image?url=%2Fkhemia_logotipo_dark.png&w=384&q=75" alt="KHEMIA INDUSTRIAL">
             </div>
             <div>Versión: 01</div>
         </div>
@@ -418,7 +418,7 @@ export default function Cart({ inverted }: { inverted: boolean }) {
     // Enviar el correo con ambos formatos
     sendEmail(
       "comercial@khemiaindustrialperu.com",
-      "Cotización de Compra - Khemia Industrial",
+      "Cotizacion de Compra - Khemia Industrial",
       htmlContent,
       plainTextContent
     );

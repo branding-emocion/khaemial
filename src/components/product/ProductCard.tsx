@@ -94,22 +94,25 @@ export default function ProductCard({ product }: { product: ProductCatalog }) {
 
         {/* Precio o etiqueta disponible */}
         <div className="mt-auto pt-3">
-          {product.price ? (
+          <div className="bg-gray-100 text-gray-600 text-xs font-medium px-2 py-1 rounded inline-block mb-3">
+            Consultar precio
+          </div>
+          {/* {product.price ? (
             <div className="flex items-baseline gap-2 mb-3">
               <span className="text-lg font-bold text-azul-dark">
                 S/ {product.price}
               </span>
-              {/* {product.oldPrice && (
+              {product.oldPrice && (
                 <span className="text-sm text-gray-400 line-through">
                   S/ {product.oldPrice}
                 </span>
-              )} */}
+              )}
             </div>
           ) : (
             <div className="bg-gray-100 text-gray-600 text-xs font-medium px-2 py-1 rounded inline-block mb-3">
               Consultar precio
             </div>
-          )}
+          )} */}
 
           <motion.button
             className="py-2.5 font-medium text-sm w-full bg-azul text-white rounded-md hover:bg-azul-dark transition-colors flex items-center justify-center gap-2 group"

@@ -104,9 +104,9 @@ export function ProductCardCarousel({
           <p className="text-blue-600 text-sm font-medium">Grado Industrial</p>
         </div>
 
-        <p className="text-gray-700 font-bold text-center mb-5 text-xl">
+        {/* <p className="text-gray-700 font-bold text-center mb-5 text-xl">
           ${product.price.toFixed(2)}
-        </p>
+        </p> */}
 
         {/* Botones de acción */}
         <div className="w-full flex justify-center gap-3">

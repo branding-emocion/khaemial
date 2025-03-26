@@ -304,7 +304,6 @@ export default function Cart({ inverted }: { inverted: boolean }) {
                 <!-- Aquí va la imagen del logo -->
                 <img src="https://khemia-industrial-landing.vercel.app/_next/image?url=%2Fkhemia_logotipo_dark.png&w=384&q=75" alt="KHEMIA INDUSTRIAL">
             </div>
-            <div>Versión: 01</div>
         </div>
         
         <div class="title-section">

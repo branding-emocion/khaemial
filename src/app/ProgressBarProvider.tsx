@@ -13,6 +13,7 @@ const Providers = ({ children }: { children: ReactNode }) => {
         color="#fffd00"
         options={{ showSpinner: false }}
         shallowRouting
+        style="fixed"
       />
     </>
   );

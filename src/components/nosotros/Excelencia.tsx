@@ -10,7 +10,7 @@ export default function Excelencia() {
 
       {/* Líneas diagonales decorativas */}
       <div
-        className="absolute inset-0 opacity-10"
+        className="absolute inset-0 opacity-5"
         style={{
           backgroundImage:
             "linear-gradient(135deg, #ffffff 25%, transparent 25%, transparent 50%, #ffffff 50%, #ffffff 75%, transparent 75%, transparent)",
@@ -95,20 +95,20 @@ export default function Excelencia() {
           >
             <Testimonio
               texto="Khemia Industrial ha transformado nuestros procesos con sus soluciones innovadoras."
-              autor="Cliente Satisfecho"
-              empresa="Agroindustria"
+              autor="María Fernández"
+              empresa="AgroTerra Solutions"
             />
 
             <Testimonio
               texto="La calidad de sus productos y la atención personalizada marcan la diferencia."
-              autor="Cliente Destacado"
-              empresa="Avícola"
+              autor="Carlos Mendoza"
+              empresa="AvícolaMax"
             />
 
             <Testimonio
               texto="Su soporte técnico 24/7 nos ha ayudado a resolver problemas críticos."
-              autor="Cliente Fidelizado"
-              empresa="Tratamiento de Agua"
+              autor="Elena Gutiérrez"
+              empresa="HidroVital Purificación"
             />
           </motion.div>
         </motion.div>

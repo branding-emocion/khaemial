@@ -5,7 +5,7 @@ import NavBar from "@/components/nav/NavBar";
 import Footer from "@/components/Footer";
 import { Toaster } from "@/components/ui/toaster";
 import { SessionProvider } from "next-auth/react";
-import CookieConsentDrawer from "@/components/page/DeysiCookie";
+import CookieConsentDrawer from "@/components/page/KhemiaCookie";
 import Providers from "./ProgressBarProvider";
 const monaSans = Mona_Sans({
   subsets: ["latin"],
@@ -28,15 +28,13 @@ export default function RootLayout({
         className={`${monaSans.className} antialiased min-h-screen relative bg-gradient-to-b from-blue-50 via-blue-100 to-blue-200 overflow-x-hidden`}
       >
         <SessionProvider>
+          <NavBar />
           <Providers>
-            <div className="">
-              <NavBar />
-              <main>{children}</main>
-              <CookieConsentDrawer />
-              <Footer />
-              <Toaster />
-            </div>
+            <main>{children}</main>
           </Providers>
+          <CookieConsentDrawer />
+          <Footer />
+          <Toaster />
         </SessionProvider>
       </body>
     </html>

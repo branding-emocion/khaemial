@@ -29,7 +29,7 @@ const CookieConsentDrawer = () => {
 
   const handleOpenPreferences = () => {
     // Aquí podrías implementar la lógica para abrir un panel de preferencias
-    console.log("Abrir panel de preferencias");
+    // console.log("Abrir panel de preferencias");
   };
 
   if (!isVisible) return null;

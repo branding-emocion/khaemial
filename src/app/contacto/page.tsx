@@ -165,7 +165,7 @@ function ContactoPage() {
 
               <div className="space-y-2 text-gray-600 text-sm mb-4">
                 <p>Trujillo, La Libertad, Perú</p>
-                <p>Av. Industrial 123, Urb. Santa Inés</p>
+                <p>Av. 05 de abril Mz "Q" Lt "3", Urb. Santa Sofia</p>
               </div>
 
               <Link
@@ -213,7 +213,7 @@ function ContactoPage() {
               </h4>
               <div className="space-y-2 text-gray-600">
                 <p>Khemia Industrial S.A.C.</p>
-                <p>Av. Industrial 123, Urb. Santa Inés</p>
+                <p>Av. 05 de abril Mz "Q" Lt "3", Urb. Santa Sofia</p>
                 <p>Trujillo, La Libertad</p>
                 <p>Perú</p>
               </div>

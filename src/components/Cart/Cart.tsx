@@ -36,7 +36,7 @@ export default function Cart({ inverted }: { inverted: boolean }) {
   const totalPEN = exchangeRate ? totalUSD * exchangeRate : null;
   const totalProducts = items.reduce((sum, item) => sum + item.quantity, 0);
 
-  const messageWhatsApp = `¡Hola KhemiaBot! %0A%0A  Aquí está mi pedido  :%0A%0A${items
+  const messageWhatsApp = `¡Hola! %0A%0A  Aquí está mi pedido  :%0A%0A${items
     .map(
       (item) =>
         `- ${item.name} - (x${item.quantity}) : $${(
@@ -49,7 +49,7 @@ export default function Cart({ inverted }: { inverted: boolean }) {
     2
   )}`;
 
-  const messageEmail = `¡Hola KhemiaBot!\n\nAquí está mi pedido:\n\n${items
+  const messageEmail = `¡Hola!\n\nAquí está mi pedido:\n\n${items
     .map(
       (item) =>
         `- ${item.name} - (x${item.quantity}) : $${(
@@ -79,7 +79,7 @@ export default function Cart({ inverted }: { inverted: boolean }) {
 
   const handleQuoteSubmitEmail = (formData: fromValues) => {
     if (!session) {
-      console.log("No estás autenticado, inicia sesión para enviar correos");
+      // console.log("No estás autenticado, inicia sesión para enviar correos");
       signIn("google");
       return;
     }
@@ -423,7 +423,10 @@ export default function Cart({ inverted }: { inverted: boolean }) {
     );
 
     // Mostrar mensaje de éxito
-    setData({ tipo: "success", message: "Cotización enviada por correo" });
+    setData({
+      tipo: "success",
+      message: "Cotización enviada por correo, revisa tu bandeja de entrada.",
+    });
     setShowQuoteModal(false);
     setIsOpen(false);
   };
@@ -450,12 +453,15 @@ export default function Cart({ inverted }: { inverted: boolean }) {
       });
 
       const data = await response.json();
-      console.log("correo enviado (cliente)", data);
+      // console.log("correo enviado (cliente)", data);
       setData(data);
       return data;
     } catch (error) {
       console.error("Error enviando correo en el componente sendEmail:", error);
-      setData({ tipo: "error", message: "Error al enviar el correo" });
+      setData({
+        tipo: "error",
+        message: "Error al enviar el correo, inténtalo más tarde.",
+      });
       throw error;
     }
   };

@@ -26,7 +26,7 @@ export default function CategoryFilterClient({
       (cat) =>
         cat.name.toLowerCase().trim() === categoryFromUrl.toLowerCase().trim()
     ) || "Todas";
-  console.log(normalizedCategory);
+  // console.log(normalizedCategory);
   // Filtrar los productos según la categoría seleccionada
   const filteredProducts =
     normalizedCategory === "Todas"

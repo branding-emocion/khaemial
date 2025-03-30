@@ -1,400 +1,432 @@
 [
   {
     "id": 1,
-    "name": "Laptop Gamer",
-    "description": "Desinfectante especial para granjas avícolas",
+    "name": "ÁCIDO ACÉTICO GLACIAL TÉCNICO/ALIMENTICIO",
+    "description": "El ácido acético es una sustancia química orgánica, es un líquido incoloro con un olor muy característico.",
     "category": "Avicolas y Agropecuarios",
-    "image": "/imagen.jpg",
+    "image": "/product-khemia.png",
     "presentacion": "Bidon",
     "aplicacion": "Tratamientos",
-    "price": 25.99,
+    "price": 0,
     "quantity": 0,
     "informacion": [
       {
         "titulo": "Usos",
-        "descripcion": "Aplicar en superficies y equipos de granjas"
+        "descripcion": "Desinfectante y conservante en la industria pecuaria."
       },
       {
         "titulo": "Almacenamiento",
-        "descripcion": "Mantener en lugar fresco y seco"
+        "descripcion": "Guardar en recipientes resistentes a ácidos, en área ventilada."
+      },
+      {
+        "titulo": "Seguridad",
+        "descripcion": "Manejar con equipo de protección adecuado."
       }
     ]
   },
   {
     "id": 2,
-    "name": "Detergente Industrial",
-    "description": "Detergente concentrado para maquinaria",
-    "category": "Productos de Limpieza",
-    "image": "/imagen.jpg",
-    "presentacion": "Contenedor",
-    "aplicacion": "Limpiador",
-    "price": 42.5,
+    "name": "ACIDO PROPIONICO",
+    "description": "El ácido propiónico inhibe el crecimiento de hongos y bacterias.",
+    "category": "Avicolas y Agropecuarios",
+    "image": "/product-khemia.png",
+    "presentacion": "Bidon",
+    "aplicacion": "Tratamientos",
+    "price": 0,
     "quantity": 0,
     "informacion": [
       {
         "titulo": "Usos",
-        "descripcion": "Diluir en agua para limpieza profunda"
+        "descripcion": "Inhibición de hongos y bacterias en ambientes avícolas."
       },
       {
         "titulo": "Almacenamiento",
-        "descripcion": "Evitar exposición solar directa"
+        "descripcion": "Mantener en lugar fresco y seco."
       }
     ]
   },
   {
     "id": 3,
-    "name": "Fertilizante NPK",
-    "description": "Fertilizante balanceado para cultivos",
-    "category": "Fertilizantes",
-    "image": "/imagen.jpg",
-    "presentacion": "Saco",
-    "aplicacion": "Nutriente",
-    "price": 18.75,
+    "name": "AGUA DESTILADA",
+    "description": "Agua a la que se le han eliminado impurezas para evitar desgaste y oxidación en los componentes de la batería, alargando así su vida útil.",
+    "category": "Avicolas y Agropecuarios",
+    "image": "/product-khemia.png",
+    "presentacion": "Bidon",
+    "aplicacion": "Limpiador",
+    "price": 0,
     "quantity": 0,
     "informacion": [
       {
         "titulo": "Usos",
-        "descripcion": "Aplicar en base a análisis de suelo"
+        "descripcion": "Mantenimiento de equipos y baterías en granjas."
       },
       {
         "titulo": "Almacenamiento",
-        "descripcion": "Almacenar en área ventilada"
+        "descripcion": "Almacenar en recipientes herméticos."
       }
     ]
   },
   {
     "id": 4,
-    "name": "Herbicida Selectivo",
-    "description": "Control de malezas en cultivos extensivos",
-    "category": "Agroindustria y agroquimico",
-    "image": "/imagen.jpg",
+    "name": "AMINOACIDOS: LISINA HCL 98",
+    "description": "Aminoácido esencial, es fundamental en la industria alimentaria y de piensos.",
+    "category": "Avicolas y Agropecuarios",
+    "image": "/product-khemia.png",
     "presentacion": "Bidon",
-    "aplicacion": "Tratamientos",
-    "price": 34.99,
+    "aplicacion": "Nutriente",
+    "price": 0,
     "quantity": 0,
     "informacion": [
       {
         "titulo": "Usos",
-        "descripcion": "Aplicar en etapas tempranas de malezas"
+        "descripcion": "Suplemento nutricional para aves y ganado."
       },
       {
         "titulo": "Almacenamiento",
-        "descripcion": "Mantener lejos de alimentos"
+        "descripcion": "Conservar en lugar fresco y protegido de la luz."
       }
     ]
   },
   {
     "id": 5,
-    "name": "Suplemento Vitamínico Avícola",
-    "description": "Mezcla vitamínica para aves de corral",
+    "name": "METIONINA EVONIK",
+    "description": "Reduce el pH urinario y se usa en el tratamiento de infecciones del tracto urinario.",
     "category": "Avicolas y Agropecuarios",
-    "image": "/imagen.jpg",
-    "presentacion": "Saco",
-    "aplicacion": "Nutriente",
-    "price": 29.95,
+    "image": "/product-khemia.png",
+    "presentacion": "Bidon",
+    "aplicacion": "Tratamientos",
+    "price": 0,
     "quantity": 0,
     "informacion": [
       {
         "titulo": "Usos",
-        "descripcion": "Mezclar con alimento diario"
+        "descripcion": "Tratamiento de infecciones urinarias en animales."
       },
       {
         "titulo": "Almacenamiento",
-        "descripcion": "Conservar en envase hermético"
+        "descripcion": "Mantener en envase original bien cerrado."
       }
     ]
   },
   {
     "id": 6,
-    "name": "Desengrasante Industrial",
-    "description": "Elimina grasas y aceites persistentes",
-    "category": "Productos de Limpieza",
-    "image": "/imagen.jpg",
-    "presentacion": "Contenedor",
-    "aplicacion": "Limpiador",
-    "price": 55.0,
+    "name": "CLORURO DE COLINA",
+    "description": "Nutriente esencial en la producción de animales para consumo humano y componente importante en la regulación de procesos metabólicos.",
+    "category": "Avicolas y Agropecuarios",
+    "image": "/product-khemia.png",
+    "presentacion": "Bidon",
+    "aplicacion": "Nutriente",
+    "price": 0,
     "quantity": 0,
     "informacion": [
       {
         "titulo": "Usos",
-        "descripcion": "Aplicar directamente sobre superficies"
+        "descripcion": "Suplemento metabólico para animales de producción."
       },
       {
         "titulo": "Almacenamiento",
-        "descripcion": "No almacenar cerca de fuentes de calor"
+        "descripcion": "Almacenar en lugar seco a temperatura ambiente."
       }
     ]
   },
   {
     "id": 7,
-    "name": "Fungicida Agrícola",
-    "description": "Control preventivo de hongos",
-    "category": "Agroindustria y agroquimico",
-    "image": "/imagen.jpg",
-    "presentacion": "Pastilla",
-    "aplicacion": "Tratamientos",
-    "price": 47.8,
+    "name": "TRIPTOFANO",
+    "description": "Aminoácido necesario para el crecimiento normal en los bebés y para la producción y mantenimiento de las proteínas, músculos, enzimas y neurotransmisores del cuerpo.",
+    "category": "Avicolas y Agropecuarios",
+    "image": "/product-khemia.png",
+    "presentacion": "Bidon",
+    "aplicacion": "Nutriente",
+    "price": 0,
     "quantity": 0,
     "informacion": [
       {
         "titulo": "Usos",
-        "descripcion": "Aplicar en riego por aspersión"
+        "descripcion": "Suplemento nutricional para el desarrollo animal."
       },
       {
         "titulo": "Almacenamiento",
-        "descripcion": "Mantener en envase original cerrado"
+        "descripcion": "Conservar en lugar fresco y seco."
       }
     ]
   },
   {
     "id": 8,
-    "name": "Abono Orgánico",
-    "description": "Mejorador de suelo natural",
-    "category": "Fertilizantes",
-    "image": "/imagen.jpg",
-    "presentacion": "Saco",
+    "name": "ARGININA",
+    "description": "Es un aminoácido que ayuda al cuerpo a generar proteína.",
+    "category": "Avicolas y Agropecuarios",
+    "image": "/product-khemia.png",
+    "presentacion": "Bidon",
     "aplicacion": "Nutriente",
-    "price": 22.4,
+    "price": 0,
     "quantity": 0,
     "informacion": [
       {
         "titulo": "Usos",
-        "descripcion": "Incorporar al suelo antes de siembra"
+        "descripcion": "Complemento proteico para alimentación animal."
       },
       {
         "titulo": "Almacenamiento",
-        "descripcion": "Proteger de la humedad"
+        "descripcion": "Mantener en envase original bien cerrado."
       }
     ]
   },
   {
     "id": 9,
-    "name": "Antibiótico Avícola",
-    "description": "Tratamiento preventivo para aves",
+    "name": "CLORHIDRATO DE BETAINA",
+    "description": "Aliviar el ardor de estómago y el reflujo ácido.",
     "category": "Avicolas y Agropecuarios",
-    "image": "/imagen.jpg",
-    "presentacion": "Tableta",
+    "image": "/product-khemia.png",
+    "presentacion": "Bidon",
     "aplicacion": "Tratamientos",
-    "price": 38.4,
+    "price": 0,
     "quantity": 0,
     "informacion": [
       {
         "titulo": "Usos",
-        "descripcion": "Administrar en agua de bebida"
+        "descripcion": "Tratamiento de problemas gástricos en animales."
       },
       {
         "titulo": "Almacenamiento",
-        "descripcion": "Conservar en envase original"
+        "descripcion": "Almacenar en lugar fresco protegido de la humedad."
       }
     ]
   },
   {
     "id": 10,
-    "name": "Detergente para Tanques",
-    "description": "Limpieza profunda de depósitos de agua",
-    "category": "Productos de Limpieza",
-    "image": "/imagen.jpg",
-    "presentacion": "Contenedor",
-    "aplicacion": "Limpiador",
-    "price": 67.9,
+    "name": "ISOLEUCINA",
+    "description": "Es un aminoácido esencial para el ser humano que se encuentra en muchas proteínas.",
+    "category": "Avicolas y Agropecuarios",
+    "image": "/product-khemia.png",
+    "presentacion": "Bidon",
+    "aplicacion": "Nutriente",
+    "price": 0,
     "quantity": 0,
     "informacion": [
       {
         "titulo": "Usos",
-        "descripcion": "Circulación en sistema de tanques"
+        "descripcion": "Suplemento nutricional para alimentación animal."
       },
       {
         "titulo": "Almacenamiento",
-        "descripcion": "Almacenar en área techada"
+        "descripcion": "Conservar en lugar fresco y seco, protegido de la luz."
       }
     ]
   },
   {
     "id": 11,
-    "name": "Estimulante de Raíces",
-    "description": "Mejora el desarrollo radicular",
-    "category": "Fertilizantes",
-    "image": "/imagen.jpg",
-    "presentacion": "Bidon",
+    "name": "CARBONATO DE CALCIO",
+    "description": "Es un mineral de calcio que se utiliza para tratar y prevenir enfermedades.",
+    "category": "Avicolas y Agropecuarios",
+    "image": "/product-khemia.png",
+    "presentacion": "Saco",
     "aplicacion": "Nutriente",
-    "price": 29.99,
+    "price": 0,
     "quantity": 0,
     "informacion": [
       {
         "titulo": "Usos",
-        "descripcion": "Aplicar en riego por goteo"
+        "descripcion": "Suplemento mineral para animales y corrector de suelos."
       },
       {
         "titulo": "Almacenamiento",
-        "descripcion": "No congelar"
+        "descripcion": "Almacenar en lugar seco, protegido de la humedad."
       }
     ]
   },
   {
     "id": 12,
-    "name": "Desinfectante de Equipos",
-    "description": "Para maquinaria agrícola",
-    "category": "Agroindustria y agroquimico",
-    "image": "/imagen.jpg",
-    "presentacion": "Bidon",
-    "aplicacion": "Limpiador",
-    "price": 45.5,
+    "name": "CLORURO DE POTASIO ESTANDAR BLANCO",
+    "description": "Es un fertilizante simple para aplicación al suelo, con alto contenido de potasio.",
+    "category": "Avicolas y Agropecuarios",
+    "image": "/product-khemia.png",
+    "presentacion": "Saco",
+    "aplicacion": "Nutriente",
+    "price": 0,
     "quantity": 0,
     "informacion": [
       {
         "titulo": "Usos",
-        "descripcion": "Aplicar con equipo de aspersión"
+        "descripcion": "Fertilizante para cultivos y enmienda de suelos."
       },
       {
         "titulo": "Almacenamiento",
-        "descripcion": "Mantener alejado de niños"
+        "descripcion": "Mantener en lugar seco y bien ventilado."
       }
     ]
   },
   {
     "id": 13,
-    "name": "Vitaminas para Plantas",
-    "description": "Complejo vitamínico foliar",
-    "category": "Fertilizantes",
-    "image": "/imagen.jpg",
-    "presentacion": "Pastilla",
-    "aplicacion": "Nutriente",
-    "price": 15.75,
+    "name": "OXIDO DE MAGNESIO",
+    "description": "Puede usarse como laxante para el vaciado rápido del intestino a corto plazo.",
+    "category": "Avicolas y Agropecuarios",
+    "image": "/product-khemia.png",
+    "presentacion": "Bidon",
+    "aplicacion": "Tratamientos",
+    "price": 0,
     "quantity": 0,
     "informacion": [
       {
         "titulo": "Usos",
-        "descripcion": "Disolver en agua para aplicación foliar"
+        "descripcion": "Tratamiento laxante para animales."
       },
       {
         "titulo": "Almacenamiento",
-        "descripcion": "Evitar humedad ambiental"
+        "descripcion": "Mantener en envase bien cerrado en lugar seco."
+      },
+      {
+        "titulo": "Precauciones",
+        "descripcion": "Usar solo bajo supervisión veterinaria."
       }
     ]
   },
   {
     "id": 14,
-    "name": "Jabón Desengrasante",
-    "description": "Para limpieza de herramientas",
-    "category": "Productos de Limpieza",
-    "image": "/imagen.jpg",
-    "presentacion": "Pastilla",
-    "aplicacion": "Limpiador",
-    "price": 12.99,
+    "name": "ACIDO BORICO",
+    "description": "Es un polvo blanco derivado del boro y el agua, que tiene propiedades antibióticas contra las infecciones fúngicas y bacterianas.",
+    "category": "Fertilizantes",
+    "image": "/product-khemia.png",
+    "presentacion": "Bolsa",
+    "aplicacion": "Tratamientos",
+    "price": 0,
     "quantity": 0,
     "informacion": [
       {
         "titulo": "Usos",
-        "descripcion": "Frotar directamente sobre superficies"
+        "descripcion": "Tratamiento antifúngico y antibacteriano para cultivos."
       },
       {
         "titulo": "Almacenamiento",
-        "descripcion": "Mantener en envase sellado"
+        "descripcion": "Mantener en lugar seco, alejado de la humedad."
+      },
+      {
+        "titulo": "Aplicación",
+        "descripcion": "Se puede aplicar como solución foliar o al suelo."
       }
     ]
   },
   {
     "id": 15,
-    "name": "Aditivo Alimentario Avícola",
-    "description": "Mezcla probiótica para aves",
-    "category": "Avicolas y Agropecuarios",
-    "image": "/imagen.jpg",
-    "presentacion": "Saco",
+    "name": "ACIDO CITRICO",
+    "description": "Se utiliza en productos de limpieza como detergentes para obtener aromas frutales, dar acidez y como reemplazo de otros ácidos.",
+    "category": "Fertilizantes",
+    "image": "/product-khemia.png",
+    "presentacion": "Bolsa",
     "aplicacion": "Nutriente",
-    "price": 32.8,
+    "price": 0,
     "quantity": 0,
     "informacion": [
       {
         "titulo": "Usos",
-        "descripcion": "Mezclar con alimento balanceado"
+        "descripcion": "Regulador de pH en suelos y soluciones nutritivas."
       },
       {
         "titulo": "Almacenamiento",
-        "descripcion": "Consumir dentro de 3 meses"
+        "descripcion": "Guardar en envase hermético en lugar fresco."
+      },
+      {
+        "titulo": "Beneficios",
+        "descripcion": "Mejora la disponibilidad de nutrientes para las plantas."
       }
     ]
   },
   {
     "id": 16,
-    "name": "Herbicida Total",
-    "description": "Control de malezas agresivas",
-    "category": "Agroindustria y agroquimico",
-    "image": "/imagen.jpg",
+    "name": "ACIDO FOSFÓRICO 85% GRADO ALIMENTICIO",
+    "description": "Sólido incoloro o líquido transparente utilizado en fertilizantes, protección contra corrosión, alimentos, bebidas y tratamiento de agua.",
+    "category": "Fertilizantes",
+    "image": "/product-khemia.png",
     "presentacion": "Bidon",
-    "aplicacion": "Tratamientos",
-    "price": 58.2,
+    "aplicacion": "Nutriente",
+    "price": 0,
     "quantity": 0,
     "informacion": [
       {
         "titulo": "Usos",
-        "descripcion": "Aplicar con protección personal"
+        "descripcion": "Componente esencial en fertilizantes fosfatados."
       },
       {
         "titulo": "Almacenamiento",
-        "descripcion": "Almacenar bajo llave"
+        "descripcion": "Almacenar en recipientes de plástico resistente a ácidos."
+      },
+      {
+        "titulo": "Precauciones",
+        "descripcion": "Manejar con equipo de protección adecuado."
       }
     ]
   },
   {
     "id": 17,
-    "name": "Limpiador Acidificante",
-    "description": "Para sistemas de riego",
-    "category": "Productos de Limpieza",
-    "image": "/imagen.jpg",
-    "presentacion": "Contenedor",
-    "aplicacion": "Limpiador",
-    "price": 89.0,
+    "name": "BORAX",
+    "description": "Es una forma más concentrada del bórax, resultando en ahorro en el transporte, manejo y almacenamiento.",
+    "category": "Fertilizantes",
+    "image": "/product-khemia.png",
+    "presentacion": "Bolsa",
+    "aplicacion": "Nutriente",
+    "price": 0,
     "quantity": 0,
     "informacion": [
       {
         "titulo": "Usos",
-        "descripcion": "Circular por el sistema 2 horas"
+        "descripcion": "Fuente de boro para cultivos, esencial para el desarrollo vegetal."
       },
       {
         "titulo": "Almacenamiento",
-        "descripcion": "Mantener separado de metales"
+        "descripcion": "Mantener en lugar seco, protegido de la humedad."
+      },
+      {
+        "titulo": "Aplicación",
+        "descripcion": "Se puede aplicar directamente al suelo o en solución."
       }
     ]
   },
   {
     "id": 18,
-    "name": "Fertilizante Foliar",
-    "description": "Nutrición rápida para cultivos",
+    "name": "CLORURO DE POTASIO ESTANDAR BLANCO",
+    "description": "Fuente de potasio recomendada para cultivos anuales y leñosos, aplicable al momento de siembra o como abono de fondo.",
     "category": "Fertilizantes",
-    "image": "/imagen.jpg",
-    "presentacion": "Bidon",
+    "image": "/product-khemia.png",
+    "presentacion": "Saco",
     "aplicacion": "Nutriente",
-    "price": 27.6,
+    "price": 0,
     "quantity": 0,
     "informacion": [
       {
         "titulo": "Usos",
-        "descripcion": "Aplicar en horas de menor calor"
+        "descripcion": "Fertilizante potásico para diversos tipos de cultivos."
+      },
+      {
+        "titulo": "Dosis",
+        "descripcion": "Aplicar según análisis de suelo y requerimientos del cultivo."
       },
       {
         "titulo": "Almacenamiento",
-        "descripcion": "No almacenar cerca de semillas"
+        "descripcion": "Almacenar en lugar seco y bien ventilado."
       }
     ]
   },
   {
     "id": 19,
-    "name": "Desodorante Agrícola",
-    "description": "Control de olores en granjas",
-    "category": "Avicolas y Agropecuarios",
-    "image": "/imagen.jpg",
-    "presentacion": "Contenedor",
-    "aplicacion": "Limpiador",
-    "price": 74.3,
+    "name": "CLORURO DE POTASIO ESTANDAR ROJO",
+    "description": "Fuente de potasio recomendada para cultivos anuales y leñosos, aplicable al momento de siembra o como abono de fondo.",
+    "category": "Fertilizantes",
+    "image": "/product-khemia.png",
+    "presentacion": "Saco",
+    "aplicacion": "Nutriente",
+    "price": 0,
     "quantity": 0,
     "informacion": [
       {
         "titulo": "Usos",
-        "descripcion": "Diluir y aplicar en áreas críticas"
+        "descripcion": "Fertilizante potásico con características similares a la versión blanca."
+      },
+      {
+        "titulo": "Diferencias",
+        "descripcion": "Contiene trazas de minerales que le dan el color rojizo."
       },
       {
         "titulo": "Almacenamiento",
-        "descripcion": "Mantener en área ventilada"
+        "descripcion": "Mismas precauciones que la versión blanca."
       }
     ]
   },

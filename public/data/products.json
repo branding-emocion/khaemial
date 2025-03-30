@@ -1594,5 +1594,761 @@
         "descripcion": "Guardar en envase opaco, protegido de la luz y humedad."
       }
     ]
+  },
+  {
+    "id": 77,
+    "name": "ACEITE DE RICINO HIDROGENADO 40 EO",
+    "description": "Emulsionante y emoliente derivado del ricino, utilizado en formulaciones agroindustriales.",
+    "category": "Agroindustria y Agroquimico",
+    "image": "/product-khemia.png",
+    "presentacion": "Bidon",
+    "aplicacion": "Tratamientos",
+    "price": 0,
+    "quantity": 0,
+    "informacion": [
+      {
+        "titulo": "Usos",
+        "descripcion": "Componente en formulaciones de pesticidas y herbicidas agrícolas."
+      },
+      {
+        "titulo": "Almacenamiento",
+        "descripcion": "Almacenar en recipientes cerrados, protegido de la luz solar."
+      }
+    ]
+  },
+  {
+    "id": 78,
+    "name": "ACEITE DE RICINO PRIMER GRADO/USP",
+    "description": "Triglicérido rico en ácido ricinoleico (90%) para aplicaciones agroindustriales especializadas.",
+    "category": "Agroindustria y Agroquimico",
+    "image": "/product-khemia.png",
+    "presentacion": "Bidon",
+    "aplicacion": "Nutriente",
+    "price": 0,
+    "quantity": 0,
+    "informacion": [
+      {
+        "titulo": "Usos",
+        "descripcion": "Ingrediente en bioestimulantes agrícolas y coadyuvantes para cultivos."
+      },
+      {
+        "titulo": "Almacenamiento",
+        "descripcion": "Conservar en lugar fresco, alejado de fuentes de calor."
+      }
+    ]
+  },
+  {
+    "id": 79,
+    "name": "ÁCIDO ACÉTICO GLACIAL TÉCNICO/ALIMENTICIO",
+    "description": "Compuesto orgánico versátil para múltiples aplicaciones agroindustriales.",
+    "category": "Agroindustria y Agroquimico",
+    "image": "/product-khemia.png",
+    "presentacion": "Bidon",
+    "aplicacion": "Nutriente",
+    "price": 0,
+    "quantity": 0,
+    "informacion": [
+      {
+        "titulo": "Usos",
+        "descripcion": "Control de pH en suelos y formulaciones de productos agrícolas."
+      },
+      {
+        "titulo": "Almacenamiento",
+        "descripcion": "Guardar en recipientes resistentes a ácidos, en área ventilada."
+      }
+    ]
+  },
+  {
+    "id": 80,
+    "name": "ÁCIDO ASCÓRBICO USP",
+    "description": "Nutriente esencial utilizado en formulaciones agroindustriales para mejorar la salud de los cultivos.",
+    "category": "Agroindustria y Agroquimico",
+    "image": "/product-khemia.png",
+    "presentacion": "Bolsa",
+    "aplicacion": "Nutriente",
+    "price": 0,
+    "quantity": 0,
+    "informacion": [
+      {
+        "titulo": "Usos",
+        "descripcion": "Suplemento nutricional para plantas y componente de bioestimulantes agrícolas."
+      },
+      {
+        "titulo": "Almacenamiento",
+        "descripcion": "Almacenar en lugar fresco y seco, protegido de la luz solar."
+      }
+    ]
+  },
+  {
+    "id": 81,
+    "name": "ÁCIDO BÓRICO GRANULADO/POLVO",
+    "description": "Compuesto de boro con propiedades fungicidas y bactericidas para protección de cultivos.",
+    "category": "Agroindustria y Agroquimico",
+    "image": "/product-khemia.png",
+    "presentacion": "Saco",
+    "aplicacion": "Nutriente",
+    "price": 0,
+    "quantity": 0,
+    "informacion": [
+      {
+        "titulo": "Usos",
+        "descripcion": "Tratamiento preventivo contra hongos y bacterias en agricultura."
+      },
+      {
+        "titulo": "Almacenamiento",
+        "descripcion": "Mantener en envase hermético, alejado de la humedad."
+      }
+    ]
+  },
+  {
+    "id": 82,
+    "name": "ÁCIDO CÍTRICO ANHIDRO",
+    "description": "Regulador de pH y agente quelante para formulaciones agroquímicas y tratamientos de suelos.",
+    "category": "Agroindustria y Agroquimico",
+    "image": "/product-khemia.png",
+    "presentacion": "Bolsa",
+    "aplicacion": "Tratamientos",
+    "price": 0,
+    "quantity": 0,
+    "informacion": [
+      {
+        "titulo": "Usos",
+        "descripcion": "Ajuste de acidez en suelos y soluciones nutritivas para cultivos."
+      },
+      {
+        "titulo": "Almacenamiento",
+        "descripcion": "Guardar en recipientes cerrados, en área seca."
+      }
+    ]
+  },
+  {
+    "id": 83,
+    "name": "ÁCIDO FOSFÓRICO 85%",
+    "description": "Fertilizante líquido y regulador de pH para agricultura intensiva y tratamiento de suelos.",
+    "category": "Agroindustria y Agroquimico",
+    "image": "/product-khemia.png",
+    "presentacion": "Bidon",
+    "aplicacion": "Tratamientos",
+    "price": 0,
+    "quantity": 0,
+    "informacion": [
+      {
+        "titulo": "Usos",
+        "descripcion": "Fuente de fósforo para cultivos y corrector de suelos ácidos."
+      },
+      {
+        "titulo": "Almacenamiento",
+        "descripcion": "Almacenar en recipientes de plástico resistente, en área ventilada."
+      }
+    ]
+  },
+  {
+    "id": 84,
+    "name": "ÁCIDO FOSFOROSO 98.5%",
+    "description": "Fungicida sistémico y fertilizante foliar de alta pureza para protección de cultivos.",
+    "category": "Agroindustria y Agroquimico",
+    "image": "/product-khemia.png",
+    "presentacion": "Bidon",
+    "aplicacion": "Tratamientos",
+    "price": 0,
+    "quantity": 0,
+    "informacion": [
+      {
+        "titulo": "Usos",
+        "descripcion": "Control de enfermedades fúngicas e inducción de defensas en plantas."
+      },
+      {
+        "titulo": "Almacenamiento",
+        "descripcion": "Guardar en envases originales, separado de metales y bases."
+      }
+    ]
+  },
+  {
+    "id": 85,
+    "name": "ÁCIDO LÁCTICO",
+    "description": "Acido orgánico utilizado como acidificante y conservante en productos agroalimentarios.",
+    "category": "Agroindustria y Agroquimico",
+    "image": "/product-khemia.png",
+    "presentacion": "Bidon",
+    "aplicacion": "Nutriente",
+    "price": 0,
+    "quantity": 0,
+    "informacion": [
+      {
+        "titulo": "Usos",
+        "descripcion": "Tratamiento poscosecha y conservación de productos agrícolas."
+      },
+      {
+        "titulo": "Almacenamiento",
+        "descripcion": "Mantener en lugar fresco, protegido de la luz solar directa."
+      }
+    ]
+  },
+  {
+    "id": 86,
+    "name": "ÁCIDO OLEICO",
+    "description": "Ácido graso esencial utilizado como coadyuvante en formulaciones agroquímicas y tratamiento de cultivos.",
+    "category": "Agroindustria y Agroquimico",
+    "image": "/product-khemia.png",
+    "presentacion": "Bidon",
+    "aplicacion": "Tratamientos",
+    "price": 0,
+    "quantity": 0,
+    "informacion": [
+      {
+        "titulo": "Usos",
+        "descripcion": "Mejorador de penetración en pesticidas y herbicidas agrícolas."
+      },
+      {
+        "titulo": "Almacenamiento",
+        "descripcion": "Almacenar en recipientes cerrados, protegido de la oxidación."
+      }
+    ]
+  },
+  {
+    "id": 87,
+    "name": "ÁCIDO PERACÉTICO 15%",
+    "description": "Desinfectante de amplio espectro para uso en instalaciones agroindustriales y procesamiento de alimentos.",
+    "category": "Agroindustria y Agroquimico",
+    "image": "/product-khemia.png",
+    "presentacion": "Bidon",
+    "aplicacion": "Limpiador",
+    "price": 0,
+    "quantity": 0,
+    "informacion": [
+      {
+        "titulo": "Usos",
+        "descripcion": "Sanitización de equipos agrícolas y áreas de procesamiento postcosecha."
+      },
+      {
+        "titulo": "Almacenamiento",
+        "descripcion": "Guardar en envases ventilados, alejado de metales y luz directa."
+      }
+    ]
+  },
+  {
+    "id": 88,
+    "name": "ÁCIDO PROPIONICO",
+    "description": "Conservante agrícola que previene el crecimiento de hongos y bacterias en granos y forrajes.",
+    "category": "Agroindustria y Agroquimico",
+    "image": "/product-khemia.png",
+    "presentacion": "Bidon",
+    "aplicacion": "Tratamientos",
+    "price": 0,
+    "quantity": 0,
+    "informacion": [
+      {
+        "titulo": "Usos",
+        "descripcion": "Tratamiento de silos y protección de granos almacenados."
+      },
+      {
+        "titulo": "Almacenamiento",
+        "descripcion": "Mantener en recipientes resistentes a ácidos, en área ventilada."
+      }
+    ]
+  },
+  {
+    "id": 89,
+    "name": "ÁCIDO SULFÓNICO LINEAL",
+    "description": "Surfactante aniónico utilizado en la formulación de agroquímicos y herbicidas.",
+    "category": "Agroindustria y Agroquimico",
+    "image": "/product-khemia.png",
+    "presentacion": "Bidon",
+    "aplicacion": "Tratamientos",
+    "price": 0,
+    "quantity": 0,
+    "informacion": [
+      {
+        "titulo": "Usos",
+        "descripcion": "Componente clave en la producción de herbicidas y pesticidas líquidos."
+      },
+      {
+        "titulo": "Almacenamiento",
+        "descripcion": "Almacenar en área ventilada, protegido de temperaturas extremas."
+      }
+    ]
+  },
+  {
+    "id": 90,
+    "name": "AGUA DESTILADA",
+    "description": "Agua purificada para preparación de soluciones agroquímicas y calibración de equipos agrícolas.",
+    "category": "Agroindustria y Agroquimico",
+    "image": "/product-khemia.png",
+    "presentacion": "Bidon",
+    "aplicacion": "Tratamientos",
+    "price": 0,
+    "quantity": 0,
+    "informacion": [
+      {
+        "titulo": "Usos",
+        "descripcion": "Dilución precisa de productos agroquímicos y limpieza de instrumentos de medición."
+      },
+      {
+        "titulo": "Almacenamiento",
+        "descripcion": "Mantener en envases cerrados para evitar contaminación."
+      }
+    ]
+  },
+  {
+    "id": 91,
+    "name": "ALCOHOL ETÍLICO AL 96%",
+    "description": "Desinfectante de alto grado para equipos agrícolas y tratamiento de semillas.",
+    "category": "Agroindustria y Agroquimico",
+    "image": "/product-khemia.png",
+    "presentacion": "Bidon",
+    "aplicacion": "Limpiador",
+    "price": 0,
+    "quantity": 0,
+    "informacion": [
+      {
+        "titulo": "Usos",
+        "descripcion": "Esterilización de herramientas y equipos de cultivo."
+      },
+      {
+        "titulo": "Almacenamiento",
+        "descripcion": "Guardar en área ventilada, alejado de fuentes de ignición."
+      }
+    ]
+  },
+  {
+    "id": 92,
+    "name": "ALCOHOL LAURICO 7.9 y 10 MOLES",
+    "description": "Alcohol graso con alto poder emulsionante para formulaciones de agroquímicos y pesticidas.",
+    "category": "Agroindustria y Agroquimico",
+    "image": "/product-khemia.png",
+    "presentacion": "Bidon",
+    "aplicacion": "Tratamientos",
+    "price": 0,
+    "quantity": 0,
+    "informacion": [
+      {
+        "titulo": "Usos",
+        "descripcion": "Componente esencial en la formulación de herbicidas y fungicidas líquidos."
+      },
+      {
+        "titulo": "Almacenamiento",
+        "descripcion": "Almacenar en envase cerrado, protegido de la luz solar directa."
+      }
+    ]
+  },
+  {
+    "id": 93,
+    "name": "ALCOHOL POLIVINÍLICO",
+    "description": "Polímero soluble utilizado como agente encapsulante y formador de películas en agroquímicos.",
+    "category": "Agroindustria y Agroquimico",
+    "image": "/product-khemia.png",
+    "presentacion": "Saco",
+    "aplicacion": "Tratamientos",
+    "price": 0,
+    "quantity": 0,
+    "informacion": [
+      {
+        "titulo": "Usos",
+        "descripcion": "Mejorador de adherencia en pesticidas y protector de semillas."
+      },
+      {
+        "titulo": "Almacenamiento",
+        "descripcion": "Conservar en lugar seco, alejado de la humedad ambiental."
+      }
+    ]
+  },
+  {
+    "id": 94,
+    "name": "BENZOATO DE SODIO",
+    "description": "Conservante agrícola utilizado en el tratamiento postcosecha de frutas y vegetales.",
+    "category": "Agroindustria y Agroquimico",
+    "image": "/product-khemia.png",
+    "presentacion": "Bolsa",
+    "aplicacion": "Tratamientos",
+    "price": 0,
+    "quantity": 0,
+    "informacion": [
+      {
+        "titulo": "Usos",
+        "descripcion": "Inhibidor de mohos y levaduras en productos agrícolas almacenados."
+      },
+      {
+        "titulo": "Almacenamiento",
+        "descripcion": "Mantener en envase original cerrado, en área seca y fresca."
+      }
+    ]
+  },
+  {
+    "id": 95,
+    "name": "BETAINA AL 30%",
+    "description": "Surfactante anfotérico utilizado como coadyuvante agrícola para mejorar la absorción de agroquímicos.",
+    "category": "Agroindustria y Agroquimico",
+    "image": "/product-khemia.png",
+    "presentacion": "Bidon",
+    "aplicacion": "Tratamientos",
+    "price": 0,
+    "quantity": 0,
+    "informacion": [
+      {
+        "titulo": "Usos",
+        "descripcion": "Mejorador de penetración en aplicaciones foliares de pesticidas y nutrientes."
+      },
+      {
+        "titulo": "Almacenamiento",
+        "descripcion": "Almacenar en recipientes cerrados a temperatura ambiente."
+      }
+    ]
+  },
+  {
+    "id": 96,
+    "name": "BÓRAX PENTAHIDRATADO/DECAHIDRATADO/ANHIDRO",
+    "description": "Fuente de boro para corrección de deficiencias nutricionales en cultivos.",
+    "category": "Agroindustria y Agroquimico",
+    "image": "/product-khemia.png",
+    "presentacion": "Saco",
+    "aplicacion": "Nutriente",
+    "price": 0,
+    "quantity": 0,
+    "informacion": [
+      {
+        "titulo": "Usos",
+        "descripcion": "Fertilizante boratado para cultivos con altos requerimientos de boro."
+      },
+      {
+        "titulo": "Almacenamiento",
+        "descripcion": "Mantener en lugar seco, protegido de la humedad."
+      }
+    ]
+  },
+  {
+    "id": 97,
+    "name": "CARBÓN ACTIVADO malla 12X90, 6x12 y 8x30",
+    "description": "Adsorbente para purificación de aguas de riego y tratamiento de efluentes agrícolas.",
+    "category": "Agroindustria y Agroquimico",
+    "image": "/product-khemia.png",
+    "presentacion": "Saco",
+    "aplicacion": "Tratamientos",
+    "price": 0,
+    "quantity": 0,
+    "informacion": [
+      {
+        "titulo": "Usos",
+        "descripcion": "Filtración de pesticidas y contaminantes en sistemas de riego."
+      },
+      {
+        "titulo": "Almacenamiento",
+        "descripcion": "Almacenar en área ventilada, alejado de vapores orgánicos."
+      }
+    ]
+  },
+  {
+    "id": 98,
+    "name": "CLORO LÍQUIDO/GRANULADO",
+    "description": "Desinfectante agrícola para tratamiento de aguas de riego y limpieza de instalaciones agroindustriales.",
+    "category": "Agroindustria y Agroquimico",
+    "image": "/product-khemia.png",
+    "presentacion": "Saco",
+    "aplicacion": "Limpiador",
+    "price": 0,
+    "quantity": 0,
+    "informacion": [
+      {
+        "titulo": "Usos",
+        "descripcion": "Desinfección de sistemas de riego y control de patógenos en invernaderos."
+      },
+      {
+        "titulo": "Almacenamiento",
+        "descripcion": "Almacenar separado de ácidos y compuestos orgánicos, en área ventilada."
+      }
+    ]
+  },
+  {
+    "id": 99,
+    "name": "CLORURO DE BENZALCONIO AL 80%",
+    "description": "Desinfectante de amplio espectro para uso en instalaciones agropecuarias y procesamiento agrícola.",
+    "category": "Agroindustria y Agroquimico",
+    "image": "/product-khemia.png",
+    "presentacion": "Bidon",
+    "aplicacion": "Limpiador",
+    "price": 0,
+    "quantity": 0,
+    "informacion": [
+      {
+        "titulo": "Usos",
+        "descripcion": "Sanitización de equipos de ordeño, establos y maquinaria agrícola."
+      },
+      {
+        "titulo": "Almacenamiento",
+        "descripcion": "Guardar en envase original, protegido de la luz solar directa."
+      }
+    ]
+  },
+  {
+    "id": 100,
+    "name": "CLORURO FÉRRICO EN SOLUCIÓN AL 40%",
+    "description": "Coagulante para tratamiento de aguas residuales en procesos agroindustriales.",
+    "category": "Agroindustria y Agroquimico",
+    "image": "/product-khemia.png",
+    "presentacion": "Bidon",
+    "aplicacion": "Tratamientos",
+    "price": 0,
+    "quantity": 0,
+    "informacion": [
+      {
+        "titulo": "Usos",
+        "descripcion": "Tratamiento de efluentes de mataderos y plantas procesadoras agrícolas."
+      },
+      {
+        "titulo": "Almacenamiento",
+        "descripcion": "Almacenar en recipientes resistentes a la corrosión, en área techada."
+      }
+    ]
+  },
+  {
+    "id": 101,
+    "name": "COMPARADOR DPD N CLORO RESIDUAL PARA AGUA POTABLE",
+    "description": "Kit de análisis para monitoreo de calidad del agua en sistemas de riego agrícola y tratamiento de aguas.",
+    "category": "Agroindustria y Agroquimico",
+    "image": "/product-khemia.png",
+    "presentacion": "Tableta",
+    "aplicacion": "Tratamientos",
+    "price": 0,
+    "quantity": 0,
+    "informacion": [
+      {
+        "titulo": "Usos",
+        "descripcion": "Medición de cloro residual (0.50-10 ppm) y pH (6.8-8.2) en aguas de riego y procesamiento agrícola."
+      },
+      {
+        "titulo": "Almacenamiento",
+        "descripcion": "Guardar en lugar seco, protegido de la humedad y temperaturas extremas."
+      }
+    ]
+  },
+  {
+    "id": 102,
+    "name": "DETERGENTE ÁCIDO",
+    "description": "Limpiador especializado para mantenimiento de instalaciones e infraestructura agroindustrial.",
+    "category": "Agroindustria y Agroquimico",
+    "image": "/product-khemia.png",
+    "presentacion": "Bidon",
+    "aplicacion": "Limpiador",
+    "price": 0,
+    "quantity": 0,
+    "informacion": [
+      {
+        "titulo": "Usos",
+        "descripcion": "Limpieza profunda de silos, tanques y superficies mineralizadas en instalaciones agrícolas."
+      },
+      {
+        "titulo": "Almacenamiento",
+        "descripcion": "Almacenar separado de productos alcalinos, en área ventilada."
+      }
+    ]
+  },
+  {
+    "id": 103,
+    "name": "DETERGENTE ALCALINO",
+    "description": "Potente desengrasante para maquinaria agrícola y equipos de procesamiento agroindustrial.",
+    "category": "Agroindustria y Agroquimico",
+    "image": "/product-khemia.png",
+    "presentacion": "Bidon",
+    "aplicacion": "Limpiador",
+    "price": 0,
+    "quantity": 0,
+    "informacion": [
+      {
+        "titulo": "Usos",
+        "descripcion": "Remoción de grasas, aceites y residuos orgánicos en tractores y maquinaria agrícola."
+      },
+      {
+        "titulo": "Almacenamiento",
+        "descripcion": "Mantener en envase original cerrado, alejado de ácidos."
+      }
+    ]
+  },
+  {
+    "id": 104,
+    "name": "DIETANOLAMINA AL 95%",
+    "description": "Agente emulsionante y anticorrosivo para formulaciones de agroquímicos y protección de equipos agrícolas.",
+    "category": "Agroindustria y Agroquimico",
+    "image": "/product-khemia.png",
+    "presentacion": "Bidon",
+    "aplicacion": "Tratamientos",
+    "price": 0,
+    "quantity": 0,
+    "informacion": [
+      {
+        "titulo": "Usos",
+        "descripcion": "Componente en formulaciones de pesticidas y protector de maquinaria agrícola."
+      },
+      {
+        "titulo": "Almacenamiento",
+        "descripcion": "Almacenar en recipientes cerrados, protegido de la humedad."
+      }
+    ]
+  },
+  {
+    "id": 105,
+    "name": "DISTILENGLICOL",
+    "description": "Humectante agrícola para tratamiento de semillas y mejora de aplicaciones foliares.",
+    "category": "Agroindustria y Agroquimico",
+    "image": "/product-khemia.png",
+    "presentacion": "Bidon",
+    "aplicacion": "Tratamientos",
+    "price": 0,
+    "quantity": 0,
+    "informacion": [
+      {
+        "titulo": "Usos",
+        "descripcion": "Mejorador de adherencia en aplicaciones de agroquímicos y bioestimulantes."
+      },
+      {
+        "titulo": "Almacenamiento",
+        "descripcion": "Conservar en lugar fresco, alejado de fuentes de calor."
+      }
+    ]
+  },
+  {
+    "id": 106,
+    "name": "EDTA TETRASÓDICO",
+    "description": "Agente quelante para nutrición vegetal y formulaciones de micronutrientes agrícolas.",
+    "category": "Agroindustria y Agroquimico",
+    "image": "/product-khemia.png",
+    "presentacion": "Bolsa",
+    "aplicacion": "Nutriente",
+    "price": 0,
+    "quantity": 0,
+    "informacion": [
+      {
+        "titulo": "Usos",
+        "descripcion": "Estabilizador de micronutrientes en fertilizantes foliares y soluciones nutritivas."
+      },
+      {
+        "titulo": "Almacenamiento",
+        "descripcion": "Mantener en envase original cerrado, en área seca."
+      }
+    ]
+  },
+  {
+    "id": 107,
+    "name": "ETIL GLICOL",
+    "description": "Líquido higroscópico utilizado como anticongelante para maquinaria agrícola y vehículos de campo.",
+    "category": "Agroindustria y Agroquimico",
+    "image": "/product-khemia.png",
+    "presentacion": "Bidon",
+    "aplicacion": "Tratamientos",
+    "price": 0,
+    "quantity": 0,
+    "informacion": [
+      {
+        "titulo": "Usos",
+        "descripcion": "Protección de sistemas de refrigeración en tractores y equipos agrícolas."
+      },
+      {
+        "titulo": "Almacenamiento",
+        "descripcion": "Almacenar en recipientes cerrados, alejado de fuentes de calor."
+      }
+    ]
+  },
+  {
+    "id": 108,
+    "name": "FORMOL 37%",
+    "description": "Desinfectante y conservante para equipos agrícolas y tratamiento postcosecha.",
+    "category": "Agroindustria y Agroquimico",
+    "image": "/product-khemia.png",
+    "presentacion": "Bidon",
+    "aplicacion": "Limpiador",
+    "price": 0,
+    "quantity": 0,
+    "informacion": [
+      {
+        "titulo": "Usos",
+        "descripcion": "Sanitización de instalaciones pecuarias y conservación de muestras agrícolas."
+      },
+      {
+        "titulo": "Almacenamiento",
+        "descripcion": "Guardar en envases herméticos, en área bien ventilada."
+      }
+    ]
+  },
+  {
+    "id": 109,
+    "name": "GLICERINA USP",
+    "description": "Humectante y conservante natural para aplicaciones en nutrición animal y protección de cultivos.",
+    "category": "Agroindustria y Agroquimico",
+    "image": "/product-khemia.png",
+    "presentacion": "Bidon",
+    "aplicacion": "Tratamientos",
+    "price": 0,
+    "quantity": 0,
+    "informacion": [
+      {
+        "titulo": "Usos",
+        "descripcion": "Componente en suplementos nutricionales para ganado y protección de injertos vegetales."
+      },
+      {
+        "titulo": "Almacenamiento",
+        "descripcion": "Mantener en lugar fresco, protegido de la luz solar directa."
+      }
+    ]
+  },
+  {
+    "id": 110,
+    "name": "INSTA TEST DE ÁCIDO PERACÉTICO",
+    "description": "Tiras reactivas para análisis rápido de concentración de ácido peracético en soluciones desinfectantes agrícolas.",
+    "category": "Agroindustria y Agroquimico",
+    "image": "/product-khemia.png",
+    "presentacion": "Bolsa",
+    "aplicacion": "Tratamientos",
+    "price": 0,
+    "quantity": 0,
+    "informacion": [
+      {
+        "titulo": "Usos",
+        "descripcion": "Monitoreo de soluciones desinfectantes en equipos de procesamiento agrícola y plantas empacadoras."
+      },
+      {
+        "titulo": "Almacenamiento",
+        "descripcion": "Conservar en envase original cerrado, protegido de la humedad."
+      }
+    ]
+  },
+  {
+    "id": 111,
+    "name": "LAURIL ÉTER SULFATO DE SODIO 28% Y 70% / AMONIO 25%",
+    "description": "Surfactante especializado para formulación de agroquímicos y productos de limpieza agrícola.",
+    "category": "Agroindustria y Agroquimico",
+    "image": "/product-khemia.png",
+    "presentacion": "Bidon",
+    "aplicacion": "Limpiador",
+    "price": 0,
+    "quantity": 0,
+    "informacion": [
+      {
+        "titulo": "Usos",
+        "descripcion": "Componente clave en herbicidas y fungicidas líquidos para mejor dispersión y adherencia."
+      },
+      {
+        "titulo": "Almacenamiento",
+        "descripcion": "Almacenar en área ventilada, protegido de temperaturas extremas."
+      }
+    ]
+  },
+  {
+    "id": 112,
+    "name": "SOLVESSO 100",
+    "description": "Solvente industrial para extracción y formulación de pesticidas y herbicidas agrícolas.",
+    "category": "Agroindustria y Agroquimico",
+    "image": "/product-khemia.png",
+    "presentacion": "Bidon",
+    "aplicacion": "Tratamientos",
+    "price": 0,
+    "quantity": 0,
+    "informacion": [
+      {
+        "titulo": "Usos",
+        "descripcion": "Extracción de principios activos vegetales y formulación de concentrados agrícolas."
+      },
+      {
+        "titulo": "Almacenamiento",
+        "descripcion": "Guardar en recipientes herméticos, alejado de fuentes de ignición."
+      }
+    ]
   }
 ]

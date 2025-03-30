@@ -92,7 +92,7 @@ export default function Home() {
             whileInView="visible"
             viewport={{ once: true }}
           >
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 md:gap-8 w-[95%] sm:w-[90%] max-w-4xl mx-auto h-full">
+            <div className="grid grid-cols-1 sm:grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 w-[95%] sm:w-[90%] max-w-4xl mx-auto h-full">
               {services.map((service, index) => (
                 <AnimatedServicesCard
                   key={index}

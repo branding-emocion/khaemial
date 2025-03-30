@@ -65,7 +65,7 @@ export function ProductCardCarousel({
       key={product.id}
     >
       {/* Banner superior con pureza */}
-      <div className="bg-gradient-to-r from-blue-600 to-blue-700 text-white text-xs font-medium py-1 px-3 flex justify-between items-center">
+      <div className="bg-azul-light text-white text-xs font-medium py-1 px-3 flex justify-between items-center">
         <div className="flex items-center gap-1">
           <FaFlask className="w-3 h-3" />
           <span>Pureza: {purity}</span>
@@ -95,13 +95,15 @@ export function ProductCardCarousel({
         </div>
 
         {/* Detalles del producto */}
-        <h3 className="text-xl font-bold text-blue-800 text-center mb-2">
+        <h3 className="text-xl font-bold text-azul-masDark text-center mb-2">
           {product.name}
         </h3>
 
         <div className="flex items-center justify-center gap-2 mb-3">
-          <FaCertificate className="text-blue-600 w-4 h-4" />
-          <p className="text-blue-600 text-sm font-medium">Grado Industrial</p>
+          <FaCertificate className="text-azul-light w-4 h-4" />
+          <p className="text-azul-light text-sm font-medium">
+            Grado Industrial
+          </p>
         </div>
 
         {/* <p className="text-gray-700 font-bold text-center mb-5 text-xl">
@@ -119,9 +121,9 @@ export function ProductCardCarousel({
             Ver más
           </motion.button>
           <motion.button
-            className="bg-blue-600 text-white py-2 px-4 rounded-md font-medium shadow-md"
+            className="bg-azul-light text-white py-2 px-4 rounded-md font-medium shadow-md"
             onClick={() => addProduct(product)}
-            whileHover={{ scale: 1.05, backgroundColor: "#2563EB" }}
+            whileHover={{ scale: 1.05, backgroundColor: "#005994" }}
             whileTap={{ scale: 0.95 }}
           >
             Comprar

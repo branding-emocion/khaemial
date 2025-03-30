@@ -60,11 +60,11 @@ export default function ProductCarousel() {
   const pageCount = Math.ceil(products.length / itemsPerPage);
 
   return (
-    <div className="relative w-full max-w-6xl mx-auto px-16 py-12">
+    <div className="relative w-full max-w-7xl mx-auto px-16 py-12">
       {/* Encabezado de la sección */}
       <div className="text-center mb-10">
         <motion.h2
-          className="lg:text-5xl font-bold text-azul md:text-3xl sm:text-2xl  text-center mb-3"
+          className="md:text-5xl sm:text-4xl text-3xl font-bold text-azul text-center mb-4"
           initial={{ opacity: 0, y: -20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -80,7 +80,7 @@ export default function ProductCarousel() {
           transition={{ duration: 0.8, delay: 0.3 }}
         />
         <motion.p
-          className="max-w-2xl text-gray-600 md:text-lg text-base mx-auto mb-3"
+          className="text-gray-600 text-center md:text-lg text-base mb-4"
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
@@ -113,7 +113,7 @@ export default function ProductCarousel() {
         <div className="absolute -bottom-10 -right-10 w-40 h-40 bg-blue-100 rounded-full opacity-20 blur-xl"></div>
       </div>
 
-      <div className="relative h-[520px] w-full overflow-hidden z-10">
+      <div className="relative h-[520px] w-full overflow-hidden z-10 ">
         <AnimatePresence initial={false} custom={direction}>
           <motion.div
             key={page}
@@ -138,9 +138,9 @@ export default function ProductCarousel() {
                 paginate(-1);
               }
             }}
-            className="absolute w-full h-full"
+            className="max-w-[90%] mx-auto h-full "
           >
-            <div className="grid lg:grid-cols-3 grid-cols-1 md:grid-cols-2 md:gap-8 h-full place-items-center">
+            <div className="grid lg:grid-cols-3 grid-cols-1 md:grid-cols-2 md:gap-8 h-full place-items-center ">
               {visibleProducts.map((product, i) => (
                 <ProductCardCarousel
                   key={product?.id || i}
@@ -151,26 +151,25 @@ export default function ProductCarousel() {
             </div>
           </motion.div>
         </AnimatePresence>
+        <motion.button
+          className="absolute top-1/2 w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center hover:bg-blue-50 transition-colors z-20 border border-blue-100"
+          onClick={() => paginate(-1)}
+          whileHover={{ scale: 1.1 }}
+          whileTap={{ scale: 0.9 }}
+        >
+          <FaArrowLeft className="w-5 h-5 text-blue-600" />
+        </motion.button>
+        <motion.button
+          className="absolute top-1/2 right-0 w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center hover:bg-blue-50 transition-colors z-20 border border-blue-100"
+          onClick={() => paginate(1)}
+          whileHover={{ scale: 1.1 }}
+          whileTap={{ scale: 0.9 }}
+        >
+          <FaArrowRight className="w-5 h-5 text-blue-600" />
+        </motion.button>
       </div>
 
       {/* Controles de navegación fuera de las cards pero centrados verticalmente */}
-      <motion.button
-        className="absolute -left-6 top-1/2 -translate-y-1/2 w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center hover:bg-blue-50 transition-colors z-20 border border-blue-100"
-        onClick={() => paginate(-1)}
-        whileHover={{ scale: 1.1 }}
-        whileTap={{ scale: 0.9 }}
-      >
-        <FaArrowLeft className="w-5 h-5 text-blue-600" />
-      </motion.button>
-
-      <motion.button
-        className="absolute -right-6 top-1/2 -translate-y-1/2 w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center hover:bg-blue-50 transition-colors z-20 border border-blue-100"
-        onClick={() => paginate(1)}
-        whileHover={{ scale: 1.1 }}
-        whileTap={{ scale: 0.9 }}
-      >
-        <FaArrowRight className="w-5 h-5 text-blue-600" />
-      </motion.button>
 
       {/* Indicadores de página mejorados */}
       <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 md:flex gap-2 bg-white py-2 px-4 rounded-full shadow-md border border-blue-50 hidden">

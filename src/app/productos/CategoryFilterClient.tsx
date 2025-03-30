@@ -11,21 +11,31 @@ interface CategoryFilterProps {
   filterGroup: FilterGroup[];
 }
 
-
-export default function CategoryFilterClient({ products, categories, filterGroup }: CategoryFilterProps) {
+export default function CategoryFilterClient({
+  products,
+  categories,
+  filterGroup,
+}: CategoryFilterProps) {
   const searchParams = useSearchParams();
-  const categoryFromUrl = decodeURIComponent(searchParams.get("category") || "Todas"); 
+  const categoryFromUrl = decodeURIComponent(
+    searchParams.get("category") || "Todas"
+  );
 
-  const normalizedCategory: CategoriaType =
-  (categories.find((cat) => cat.name.toLowerCase().trim() === categoryFromUrl.toLowerCase().trim())?.name as CategoriaType) || "Todas";
-
+  const normalizedCategory: Category | "Todas" =
+    categories.find(
+      (cat) =>
+        cat.name.toLowerCase().trim() === categoryFromUrl.toLowerCase().trim()
+    ) || "Todas";
+  console.log(normalizedCategory);
   // Filtrar los productos según la categoría seleccionada
   const filteredProducts =
     normalizedCategory === "Todas"
       ? products
-      : products.filter((product) => product.category === normalizedCategory);
+      : products.filter(
+          (product) => product.category === normalizedCategory.name
+        );
 
-  console.log(categoryFromUrl + "esta es d");
+  // Filtrar los productos según la categoría seleccionada
 
   return (
     <ProductCatalogComp
@@ -33,6 +43,11 @@ export default function CategoryFilterClient({ products, categories, filterGroup
       iCategories={categories}
       iFilterGroup={filterGroup}
       iCategory={categoryFromUrl}
+      heroImage={
+        typeof normalizedCategory === "string"
+          ? ""
+          : normalizedCategory.image || ""
+      }
     />
   );
 }

@@ -2,7 +2,7 @@ import { adapterCatalog } from "@/adapters/productAdapter";
 import { ProductCatalog, ProductDetail } from "@/types/product";
 import { Category, FilterGroup } from "@/types/filters";
 export const dynamic = "force-dynamic";
-import CategoryFilterClient from "@/app/productos/CategoryFilterClient"
+import CategoryFilterClient from "@/app/productos/CategoryFilterClient";
 
 async function getProducts(): Promise<ProductCatalog[]> {
   try {
@@ -22,11 +22,11 @@ async function getProducts(): Promise<ProductCatalog[]> {
 
 async function getCategories(): Promise<Category[]> {
   return [
-    { name: "Todas" },
-    { name: "Avicolas y Agropecuarios" },
-    { name: "Productos de Limpieza" },
-    { name: "Agroindustria y Agroquimico" },
-    { name: "Fertilizantes" },
+    { name: "Todas", image: "/products_header.jpg" },
+    { name: "Avicolas y Agropecuarios", image: "/agropecuaria.jpg" },
+    { name: "Productos de Limpieza", image: "/limpieza.jpg" },
+    { name: "Agroindustria y Agroquimico", image: "/agroindustria.jpg" },
+    { name: "Fertilizantes", image: "/fertilizantes.jpg" },
   ];
 }
 
@@ -61,7 +61,5 @@ export default async function PageProducts() {
   const c = await getCategories();
   const f = await getFilterGroup();
 
-  return (
-    <CategoryFilterClient products={p} categories={c} filterGroup={f} />
-  );
+  return <CategoryFilterClient products={p} categories={c} filterGroup={f} />;
 }

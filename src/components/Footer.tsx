@@ -6,7 +6,7 @@ import { FaXTwitter, FaLocationDot } from "react-icons/fa6";
 
 export default function Footer() {
   return (
-    <footer className="bg-gray-900 text-white py-8">
+    <footer className="bg-azul text-white py-8">
       <div className="container mx-auto px-4">
         <div className="grid grid-cols-1 md:grid-cols-3 md:gap-8 gap-10 mb-8">
           {/* Center Column */}

@@ -399,7 +399,7 @@
     ]
   },
   {
-    "id": 21,
+    "id": 20,
     "name": "NITRATO DE AMONIO",
     "description": "Se utiliza en la fabricación de explosivos, cerillas, fertilizantes y antibióticos.",
     "category": "Fertilizantes",
@@ -420,7 +420,7 @@
     ]
   },
   {
-    "id": 22,
+    "id": 21,
     "name": "NITRATO DE CALCIO",
     "description": "Sólido cristalino o granular, inodoro, de blanco a gris. Se utiliza en fertilizantes, explosivos y pirotecnia.",
     "category": "Fertilizantes",
@@ -441,7 +441,7 @@
     ]
   },
   {
-    "id": 23,
+    "id": 22,
     "name": "NITRATO DE MAGNESIO",
     "description": "Fertilizante en cristales solubles para aplicación en fertirriego, adecuado para un sano desarrollo de las plantas.",
     "category": "Fertilizantes",
@@ -462,7 +462,7 @@
     ]
   },
   {
-    "id": 24,
+    "id": 23,
     "name": "NITRATO DE ZINC",
     "description": "Compuesto químico inorgánico cuya fórmula es Zn(NO3)2.",
     "category": "Fertilizantes",
@@ -483,7 +483,7 @@
     ]
   },
   {
-    "id": 25,
+    "id": 24,
     "name": "SULFATO DE COBRE",
     "description": "Desinfectante y preventivo de bacterias, antiséptico y germicida en infecciones por hongos.",
     "category": "Fertilizantes",
@@ -504,7 +504,7 @@
     ]
   },
   {
-    "id": 26,
+    "id": 25,
     "name": "SULFATO DE MAGNESIO",
     "description": "Medicamento usado para tratar la preeclampsia y la eclampsia.",
     "category": "Fertilizantes",
@@ -525,7 +525,7 @@
     ]
   },
   {
-    "id": 27,
+    "id": 26,
     "name": "SULFATO DE MANGANESO",
     "description": "Fertilizante soluble que aporta un alto contenido de manganeso como sulfato.",
     "category": "Fertilizantes",
@@ -546,7 +546,7 @@
     ]
   },
   {
-    "id": 28,
+    "id": 27,
     "name": "SULFATO DE POTASIO SULFATO DE AMONIO",
     "description": "Comúnmente agregado en la panificación como un acondicionador de la masa.",
     "category": "Fertilizantes",
@@ -567,7 +567,7 @@
     ]
   },
   {
-    "id": 29,
+    "id": 28,
     "name": "SULFATO DE ZINC",
     "description": "Sustancia indispensable para el crecimiento y reparación del tejido celular.",
     "category": "Fertilizantes",
@@ -584,6 +584,1014 @@
       {
         "titulo": "Almacenamiento",
         "descripcion": "Guardar en lugar fresco y seco, alejado de la luz solar."
+      }
+    ]
+  },
+  {
+    "id": 29,
+    "name": "ACIDO ACÉTICO GLACIAL TÉCNICO/ALIMENTICIO",
+    "description": "Líquido incoloro con olor característico, sustancia química orgánica versátil.",
+    "category": "Productos de Limpieza",
+    "image": "/product-khemia.png",
+    "presentacion": "Bidon",
+    "aplicacion": "Limpiador",
+    "price": 0,
+    "quantity": 0,
+    "informacion": [
+      {
+        "titulo": "Usos",
+        "descripcion": "Desincrustante y desinfectante en limpieza industrial."
+      },
+      {
+        "titulo": "Almacenamiento",
+        "descripcion": "Guardar en recipientes plásticos resistentes a ácidos."
+      }
+    ]
+  },
+  {
+    "id": 30,
+    "name": "ACIDO FOSFÓRICO 85%",
+    "description": "Líquido espeso transparente o sólido incoloro, usado en múltiples aplicaciones industriales.",
+    "category": "Productos de Limpieza",
+    "image": "/product-khemia.png",
+    "presentacion": "Bidon",
+    "aplicacion": "Limpiador",
+    "price": 0,
+    "quantity": 0,
+    "informacion": [
+      {
+        "titulo": "Usos",
+        "descripcion": "Removedor de óxido y desincrustante para superficies metálicas."
+      },
+      {
+        "titulo": "Almacenamiento",
+        "descripcion": "Almacenar en área ventilada, lejos de metales."
+      }
+    ]
+  },
+  {
+    "id": 31,
+    "name": "ACIDO SULFÓNICO LINEAL",
+    "description": "Surfactante aniónico derivado del petróleo para formulaciones detergentes.",
+    "category": "Productos de Limpieza",
+    "image": "/product-khemia.png",
+    "presentacion": "Bidon",
+    "aplicacion": "Limpiador",
+    "price": 0,
+    "quantity": 0,
+    "informacion": [
+      {
+        "titulo": "Usos",
+        "descripcion": "Componente base para detergentes y limpiadores industriales."
+      },
+      {
+        "titulo": "Almacenamiento",
+        "descripcion": "Proteger de temperaturas extremas, evitar contacto con oxidantes."
+      }
+    ]
+  },
+  {
+    "id": 32,
+    "name": "AGUA DESTILADA",
+    "description": "Agua sin impurezas para evitar desgaste y oxidación en componentes de baterías.",
+    "category": "Productos de Limpieza",
+    "image": "/product-khemia.png",
+    "presentacion": "Bidon",
+    "aplicacion": "Limpiador",
+    "price": 0,
+    "quantity": 0,
+    "informacion": [
+      {
+        "titulo": "Usos",
+        "descripcion": "Limpieza y mantenimiento de equipos electrónicos y baterías."
+      },
+      {
+        "titulo": "Almacenamiento",
+        "descripcion": "Conservar en envase original cerrado, evitar contaminación."
+      }
+    ]
+  },
+  {
+    "id": 33,
+    "name": "ALCOHOL ETILICO AL 96%",
+    "description": "Alcohol de alto grado usado como antiséptico y desinfectante profesional.",
+    "category": "Productos de Limpieza",
+    "image": "/product-khemia.png",
+    "presentacion": "Bidon",
+    "aplicacion": "Limpiador",
+    "price": 0,
+    "quantity": 0,
+    "informacion": [
+      {
+        "titulo": "Usos",
+        "descripcion": "Desinfección de superficies y equipos en entornos industriales."
+      },
+      {
+        "titulo": "Almacenamiento",
+        "descripcion": "Guardar en lugar fresco, alejado de fuentes de ignición."
+      }
+    ]
+  },
+  {
+    "id": 34,
+    "name": "ALCOHOL LAURICO 7.9 y 10 MOLES",
+    "description": "Alcohol graso con alto poder emulsificante para formulaciones industriales.",
+    "category": "Productos de Limpieza",
+    "image": "/product-khemia.png",
+    "presentacion": "Bidon",
+    "aplicacion": "Limpiador",
+    "price": 0,
+    "quantity": 0,
+    "informacion": [
+      {
+        "titulo": "Usos",
+        "descripcion": "Base para detergentes, emulsionante en productos de limpieza."
+      },
+      {
+        "titulo": "Almacenamiento",
+        "descripcion": "Mantener a temperatura estable, evitar exposición prolongada al aire."
+      }
+    ]
+  },
+  {
+    "id": 35,
+    "name": "ALCOHOL POLIVINÍLICO",
+    "description": "Compuesto versátil utilizado en soluciones farmacéuticas, lubricantes oftálmicos y fabricación de espumas artificiales.",
+    "category": "Productos de Limpieza",
+    "image": "/product-khemia.png",
+    "presentacion": "Bidon",
+    "aplicacion": "Tratamientos",
+    "price": 0,
+    "quantity": 0,
+    "informacion": [
+      {
+        "titulo": "Usos",
+        "descripcion": "Producción de revestimientos, cosméticos y productos farmacéuticos."
+      },
+      {
+        "titulo": "Almacenamiento",
+        "descripcion": "Conservar en lugar seco, protegido de la luz solar directa."
+      }
+    ]
+  },
+  {
+    "id": 36,
+    "name": "ÁCIDO ACÉTICO GLACIAL TÉCNICO/ALIMENTICIO",
+    "description": "Líquido incoloro con olor característico, sustancia química orgánica de múltiples aplicaciones.",
+    "category": "Productos de Limpieza",
+    "image": "/product-khemia.png",
+    "presentacion": "Bidon",
+    "aplicacion": "Nutriente",
+    "price": 0,
+    "quantity": 0,
+    "informacion": [
+      {
+        "titulo": "Usos",
+        "descripcion": "Industria alimentaria, síntesis química y procesos industriales."
+      },
+      {
+        "titulo": "Almacenamiento",
+        "descripcion": "Almacenar en recipientes resistentes a ácidos, en área ventilada."
+      }
+    ]
+  },
+  {
+    "id": 37,
+    "name": "ACIDO FOSFORICO 85%",
+    "description": "Coadyuvante en tratamiento de aguas y regulador de pH, clarificado para eliminar metales pesados.",
+    "category": "Productos de Limpieza",
+    "image": "/product-khemia.png",
+    "presentacion": "Bidon",
+    "aplicacion": "Tratamientos",
+    "price": 0,
+    "quantity": 0,
+    "informacion": [
+      {
+        "titulo": "Usos",
+        "descripcion": "Ajuste de pH en agua de riego y procesos agrícolas."
+      },
+      {
+        "titulo": "Almacenamiento",
+        "descripcion": "Mantener en envase original, alejado de metales y bases."
+      }
+    ]
+  },
+  {
+    "id": 38,
+    "name": "ÁCIDO SULFÓNICO LINEAL",
+    "description": "Surfactante aniónico derivado del petróleo para formulaciones de limpieza industrial.",
+    "category": "Productos de Limpieza",
+    "image": "/product-khemia.png",
+    "presentacion": "Bidon",
+    "aplicacion": "Limpiador",
+    "price": 0,
+    "quantity": 0,
+    "informacion": [
+      {
+        "titulo": "Usos",
+        "descripcion": "Base para detergentes líquidos y productos de limpieza concentrados."
+      },
+      {
+        "titulo": "Almacenamiento",
+        "descripcion": "Almacenar en área ventilada, protegido de temperaturas extremas."
+      }
+    ]
+  },
+  {
+    "id": 39,
+    "name": "AGUA DESTILADA",
+    "description": "Agua purificada sin impurezas para mantenimiento de equipos y limpieza profesional.",
+    "category": "Productos de Limpieza",
+    "image": "/product-khemia.png",
+    "presentacion": "Garrafa",
+    "aplicacion": "Limpiador",
+    "price": 0,
+    "quantity": 0,
+    "informacion": [
+      {
+        "titulo": "Usos",
+        "descripcion": "Limpieza de componentes electrónicos y dilución de productos químicos."
+      },
+      {
+        "titulo": "Almacenamiento",
+        "descripcion": "Mantener en envase cerrado para evitar contaminación."
+      }
+    ]
+  },
+  {
+    "id": 40,
+    "name": "ALCOHOL ETÍLICO AL 96%",
+    "description": "Desinfectante profesional de alto grado para aplicaciones industriales y sanitarias.",
+    "category": "Productos de Limpieza",
+    "image": "/product-khemia.png",
+    "presentacion": "Bidon",
+    "aplicacion": "Limpiador",
+    "price": 0,
+    "quantity": 0,
+    "informacion": [
+      {
+        "titulo": "Usos",
+        "descripcion": "Desinfección de superficies y equipos en entornos profesionales."
+      },
+      {
+        "titulo": "Almacenamiento",
+        "descripcion": "Guardar en lugar fresco, alejado de fuentes de ignición (inflamable)."
+      }
+    ]
+  },
+  {
+    "id": 41,
+    "name": "ALCOHOL LAURICO 7.9 y 10 MOLES",
+    "description": "Alcohol graso con alto poder emulsificante para formulaciones de limpieza profesionales.",
+    "category": "Productos de Limpieza",
+    "image": "/product-khemia.png",
+    "presentacion": "Bidon",
+    "aplicacion": "Limpiador",
+    "price": 0,
+    "quantity": 0,
+    "informacion": [
+      {
+        "titulo": "Usos",
+        "descripcion": "Componente base para detergentes líquidos y limpiadores concentrados."
+      },
+      {
+        "titulo": "Almacenamiento",
+        "descripcion": "Mantener en envase cerrado a temperatura ambiente estable."
+      }
+    ]
+  },
+  {
+    "id": 42,
+    "name": "ALCOHOL POLIVINÍLICO",
+    "description": "Polímero versátil para aplicaciones en productos de limpieza especializados.",
+    "category": "Productos de Limpieza",
+    "image": "/product-khemia.png",
+    "presentacion": "Saco",
+    "aplicacion": "Limpiador",
+    "price": 0,
+    "quantity": 0,
+    "informacion": [
+      {
+        "titulo": "Usos",
+        "descripcion": "Formulación de limpiadores gel y productos de limpieza con viscosidad controlada."
+      },
+      {
+        "titulo": "Almacenamiento",
+        "descripcion": "Almacenar en lugar seco, protegido de la humedad ambiental."
+      }
+    ]
+  },
+  {
+    "id": 43,
+    "name": "MONOETANOLAMINA",
+    "description": "Compuesto orgánico utilizado como absorbente en sistemas de limpieza de gases.",
+    "category": "Productos de Limpieza",
+    "image": "/product-khemia.png",
+    "presentacion": "Bidon",
+    "aplicacion": "Limpiador",
+    "price": 0,
+    "quantity": 0,
+    "informacion": [
+      {
+        "titulo": "Usos",
+        "descripcion": "Componente clave en soluciones para limpieza industrial de gases y humos."
+      },
+      {
+        "titulo": "Almacenamiento",
+        "descripcion": "Guardar en recipientes herméticos resistentes a bases, en área ventilada."
+      }
+    ]
+  },
+  {
+    "id": 44,
+    "name": "MONOETILENGLICOL",
+    "description": "Compuesto químico del grupo de los glícoles con aplicaciones en formulaciones de limpieza.",
+    "category": "Productos de Limpieza",
+    "image": "/product-khemia.png",
+    "presentacion": "Bidon",
+    "aplicacion": "Limpiador",
+    "price": 0,
+    "quantity": 0,
+    "informacion": [
+      {
+        "titulo": "Usos",
+        "descripcion": "Componente para limpiadores industriales y removedores de grasa."
+      },
+      {
+        "titulo": "Almacenamiento",
+        "descripcion": "Almacenar en recipientes cerrados, protegido de la luz solar."
+      }
+    ]
+  },
+  {
+    "id": 45,
+    "name": "NONIL FENOL 4, 6, 8, 9.5, 10 Y 40 EO",
+    "description": "Surfactantes no iónicos viscosos utilizados como emulsionantes en productos de limpieza.",
+    "category": "Productos de Limpieza",
+    "image": "/product-khemia.png",
+    "presentacion": "Bidon",
+    "aplicacion": "Limpiador",
+    "price": 0,
+    "quantity": 0,
+    "informacion": [
+      {
+        "titulo": "Usos",
+        "descripcion": "Base para detergentes líquidos, limpiadores multiusos y desengrasantes."
+      },
+      {
+        "titulo": "Almacenamiento",
+        "descripcion": "Mantener en envase original, evitar temperaturas extremas."
+      }
+    ]
+  },
+  {
+    "id": 46,
+    "name": "ÓXIDO DE LAURAMINA 30%",
+    "description": "Amina primaria (C12H27N) utilizada en formulaciones de limpieza especializadas.",
+    "category": "Productos de Limpieza",
+    "image": "/product-khemia.png",
+    "presentacion": "Bidon",
+    "aplicacion": "Limpiador",
+    "price": 0,
+    "quantity": 0,
+    "informacion": [
+      {
+        "titulo": "Usos",
+        "descripcion": "Ingrediente activo en limpiadores cáusticos y desinfectantes."
+      },
+      {
+        "titulo": "Almacenamiento",
+        "descripcion": "Guardar en área ventilada, separado de ácidos fuertes."
+      }
+    ]
+  },
+  {
+    "id": 47,
+    "name": "PARAFINA 58-60 Y 62-64",
+    "description": "Mezcla de hidrocarburos sólidos utilizada en la fabricación de productos de limpieza y mantenimiento.",
+    "category": "Productos de Limpieza",
+    "image": "/product-khemia.png",
+    "presentacion": "Saco",
+    "aplicacion": "Limpiador",
+    "price": 0,
+    "quantity": 0,
+    "informacion": [
+      {
+        "titulo": "Usos",
+        "descripcion": "Base para ceras de pisos, betunes y productos de protección de superficies."
+      },
+      {
+        "titulo": "Almacenamiento",
+        "descripcion": "Almacenar en lugar fresco, alejado de fuentes de calor."
+      }
+    ]
+  },
+  {
+    "id": 48,
+    "name": "PASTILLAS DE CLORO",
+    "description": "Comprimidos clorados de liberación controlada para desinfección profesional.",
+    "category": "Productos de Limpieza",
+    "image": "/product-khemia.png",
+    "presentacion": "Contenedor",
+    "aplicacion": "Limpiador",
+    "price": 0,
+    "quantity": 0,
+    "informacion": [
+      {
+        "titulo": "Usos",
+        "descripcion": "Desinfección de aguas y superficies en instalaciones industriales."
+      },
+      {
+        "titulo": "Almacenamiento",
+        "descripcion": "Guardar en envase hermético, en área seca y ventilada."
+      }
+    ]
+  },
+  {
+    "id": 49,
+    "name": "PERÓXIDO DE HIDRÓGENO 50%",
+    "description": "Potente agente oxidante y desinfectante de amplio espectro para uso profesional.",
+    "category": "Productos de Limpieza",
+    "image": "/product-khemia.png",
+    "presentacion": "Bidon",
+    "aplicacion": "Limpiador",
+    "price": 0,
+    "quantity": 0,
+    "informacion": [
+      {
+        "titulo": "Usos",
+        "descripcion": "Eliminación de microorganismos en superficies y equipos industriales."
+      },
+      {
+        "titulo": "Almacenamiento",
+        "descripcion": "Almacenar en recipientes opacos, protegido de la luz y el calor."
+      }
+    ]
+  },
+  {
+    "id": 50,
+    "name": "POLIETILENGLICOL 200, 300, 400, 600, 1500, 4000 y 6000 USP",
+    "description": "Serie de polietilenglicoles de diferentes pesos moleculares para aplicaciones en limpieza industrial.",
+    "category": "Productos de Limpieza",
+    "image": "/product-khemia.png",
+    "presentacion": "Bidón/Tambor",
+    "aplicacion": "Limpiador",
+    "price": 0,
+    "quantity": 0,
+    "informacion": [
+      {
+        "titulo": "Usos",
+        "descripcion": "Base para limpiadores especializados, solvente y estabilizador en formulaciones de limpieza."
+      },
+      {
+        "titulo": "Almacenamiento",
+        "descripcion": "Almacenar en recipientes cerrados, protegido de la humedad."
+      }
+    ]
+  },
+  {
+    "id": 51,
+    "name": "POTASA CÁUSTICA EN ESCAMAS",
+    "description": "Base fuerte alcalina (KOH) para limpieza industrial y formulaciones cáusticas profesionales.",
+    "category": "Productos de Limpieza",
+    "image": "/product-khemia.png",
+    "presentacion": "Saco",
+    "aplicacion": "Limpiador",
+    "price": 0,
+    "quantity": 0,
+    "informacion": [
+      {
+        "titulo": "Usos",
+        "descripcion": "Desengrase intensivo de superficies y equipos industriales."
+      },
+      {
+        "titulo": "Almacenamiento",
+        "descripcion": "Guardar en envase hermético resistente a álcalis, en área seca."
+      }
+    ]
+  },
+  {
+    "id": 52,
+    "name": "PROPILENGLICOL GRADO TÉCNICO/USP",
+    "description": "Compuesto versátil de alta pureza para formulaciones de limpieza seguras y efectivas.",
+    "category": "Productos de Limpieza",
+    "image": "/product-khemia.png",
+    "presentacion": "Bidón",
+    "aplicacion": "Limpiador",
+    "price": 0,
+    "quantity": 0,
+    "informacion": [
+      {
+        "titulo": "Usos",
+        "descripcion": "Componente para limpiadores de baja toxicidad y desinfectantes."
+      },
+      {
+        "titulo": "Almacenamiento",
+        "descripcion": "Mantener en recipientes cerrados a temperatura ambiente."
+      }
+    ]
+  },
+  {
+    "id": 53,
+    "name": "SOLVESSO 100",
+    "description": "Solvente aromático pesado con alta capacidad de disolución y evaporación controlada para aplicaciones industriales.",
+    "category": "Productos de Limpieza",
+    "image": "/product-khemia.png",
+    "presentacion": "Bidon",
+    "aplicacion": "Limpiador",
+    "price": 0,
+    "quantity": 0,
+    "informacion": [
+      {
+        "titulo": "Usos",
+        "descripcion": "Remoción de grasas y residuos en limpieza industrial pesada."
+      },
+      {
+        "titulo": "Almacenamiento",
+        "descripcion": "Almacenar en área ventilada, lejos de fuentes de ignición."
+      }
+    ]
+  },
+  {
+    "id": 54,
+    "name": "SORBATO DE POTASIO",
+    "description": "Conservante en forma de sal potásica del ácido sórbico para aplicaciones en productos de limpieza.",
+    "category": "Productos de Limpieza",
+    "image": "/product-khemia.png",
+    "presentacion": "Saco",
+    "aplicacion": "Limpiador",
+    "price": 0,
+    "quantity": 0,
+    "informacion": [
+      {
+        "titulo": "Usos",
+        "descripcion": "Preservación de soluciones limpiadoras y productos líquidos."
+      },
+      {
+        "titulo": "Almacenamiento",
+        "descripcion": "Mantener en envase original cerrado, en lugar seco."
+      }
+    ]
+  },
+  {
+    "id": 55,
+    "name": "TABLETA DPD PHENOL RED (10past/Thl) INSTRUMENT",
+    "description": "Tabletas reactivas en blíster de aluminio para análisis de agua en sistemas de limpieza.",
+    "category": "Productos de Limpieza",
+    "image": "/product-khemia.png",
+    "presentacion": "Pastilla",
+    "aplicacion": "Limpiador",
+    "price": 0,
+    "quantity": 0,
+    "informacion": [
+      {
+        "titulo": "Usos",
+        "descripcion": "Monitoreo de calidad del agua en procesos de limpieza industrial."
+      },
+      {
+        "titulo": "Almacenamiento",
+        "descripcion": "Conservar en envase original, protegido de la humedad."
+      }
+    ]
+  },
+  {
+    "id": 56,
+    "name": "TABLETAS DPD #1, DPD #3, #1 RAPID, #3 RAPID",
+    "description": "Tabletas reactivas para análisis rápido y confiable de agua en sistemas de limpieza industrial.",
+    "category": "Productos de Limpieza",
+    "image": "/product-khemia.png",
+    "presentacion": "Tableta",
+    "aplicacion": "Tratamientos",
+    "price": 0,
+    "quantity": 0,
+    "informacion": [
+      {
+        "titulo": "Usos",
+        "descripcion": "Detección de cloro y otros parámetros en agua de procesos de limpieza."
+      },
+      {
+        "titulo": "Almacenamiento",
+        "descripcion": "Guardar en envase original, protegido de la humedad y luz directa."
+      }
+    ]
+  },
+  {
+    "id": 57,
+    "name": "TABLETAS DUREZA (10 Past./tbl) INSTRUMENT 3883A-",
+    "description": "Tabletas para medición precisa de dureza del agua en sistemas industriales de limpieza.",
+    "category": "Productos de Limpieza",
+    "image": "/product-khemia.png",
+    "presentacion": "Tableta",
+    "aplicacion": "Tratamientos",
+    "price": 0,
+    "quantity": 0,
+    "informacion": [
+      {
+        "titulo": "Usos",
+        "descripcion": "Control de dureza en aguas para lavado y enjuague industrial."
+      },
+      {
+        "titulo": "Almacenamiento",
+        "descripcion": "Mantener en lugar seco a temperatura ambiente estable."
+      }
+    ]
+  },
+  {
+    "id": 58,
+    "name": "TABLETAS N°1 y N°2 PARA KIT DE ALUMINIO 3943-H",
+    "description": "Tabletas especializadas para análisis de aluminio en aguas de procesos de limpieza.",
+    "category": "Productos de Limpieza",
+    "image": "/product-khemia.png",
+    "presentacion": "Tableta",
+    "aplicacion": "Tratamientos",
+    "price": 0,
+    "quantity": 0,
+    "informacion": [
+      {
+        "titulo": "Usos",
+        "descripcion": "Monitoreo de niveles de aluminio en soluciones de limpieza."
+      },
+      {
+        "titulo": "Almacenamiento",
+        "descripcion": "Conservar en envase hermético, alejado de fuentes de calor."
+      }
+    ]
+  },
+  {
+    "id": 59,
+    "name": "TRIETANOLAMINA",
+    "description": "Líquido claro transparente/amarillento utilizado en formulaciones de limpieza y tratamiento de superficies.",
+    "category": "Productos de Limpieza",
+    "image": "/product-khemia.png",
+    "presentacion": "Bidon",
+    "aplicacion": "Limpiador",
+    "price": 0,
+    "quantity": 0,
+    "informacion": [
+      {
+        "titulo": "Usos",
+        "descripcion": "Componente en productos desengrasantes y limpiadores alcalinos."
+      },
+      {
+        "titulo": "Almacenamiento",
+        "descripcion": "Guardar en recipientes bien cerrados, protegido de la luz solar."
+      }
+    ]
+  },
+  {
+    "id": 60,
+    "name": "CARBÓN ACTIVADO malla 12X90, 6x12 y 8x30",
+    "description": "Material adsorbente para purificación y tratamiento en sistemas de limpieza industrial.",
+    "category": "Productos de Limpieza",
+    "image": "/product-khemia.png",
+    "presentacion": "Saco",
+    "aplicacion": "Tratamientos",
+    "price": 0,
+    "quantity": 0,
+    "informacion": [
+      {
+        "titulo": "Usos",
+        "descripcion": "Filtración y purificación de aguas residuales de procesos de limpieza."
+      },
+      {
+        "titulo": "Almacenamiento",
+        "descripcion": "Mantener en lugar seco, alejado de vapores orgánicos."
+      }
+    ]
+  },
+  {
+    "id": 61,
+    "name": "CLORO LÍQUIDO/GRANULADO",
+    "description": "Agente desinfectante y blanqueador para aplicaciones industriales de limpieza.",
+    "category": "Productos de Limpieza",
+    "image": "/product-khemia.png",
+    "presentacion": "Bidon",
+    "aplicacion": "Tratamientos",
+    "price": 0,
+    "quantity": 0,
+    "informacion": [
+      {
+        "titulo": "Usos",
+        "descripcion": "Desinfección de superficies y equipos en instalaciones industriales."
+      },
+      {
+        "titulo": "Almacenamiento",
+        "descripcion": "Almacenar en área ventilada, separado de ácidos y compuestos orgánicos."
+      }
+    ]
+  },
+  {
+    "id": 62,
+    "name": "COMPARADOR DPD N CLORO RESIDUAL PARA AGUA POTABLE",
+    "description": "Kit analizador para medición precisa de cloro libre/residual (0.50-10 ppm) y pH (6.8-8.2) en sistemas acuáticos.",
+    "category": "Productos de Limpieza",
+    "image": "/product-khemia.png",
+    "presentacion": "Contenedor",
+    "aplicacion": "Limpiador",
+    "price": 0,
+    "quantity": 0,
+    "informacion": [
+      {
+        "titulo": "Usos",
+        "descripcion": "Monitoreo de desinfectantes en sistemas de limpieza y tratamiento de aguas."
+      },
+      {
+        "titulo": "Almacenamiento",
+        "descripcion": "Proteger de la humedad y luz solar directa."
+      }
+    ]
+  },
+  {
+    "id": 63,
+    "name": "FORMOL 37%",
+    "description": "Solución acuosa de formaldehído, líquido incoloro con fuerte olor característico.",
+    "category": "Productos de Limpieza",
+    "image": "/product-khemia.png",
+    "presentacion": "Bidón",
+    "aplicacion": "Limpiador",
+    "price": 0,
+    "quantity": 0,
+    "informacion": [
+      {
+        "titulo": "Usos",
+        "descripcion": "Desinfección profunda de superficies y equipos industriales."
+      },
+      {
+        "titulo": "Almacenamiento",
+        "descripcion": "Almacenar en recipientes herméticos, en área bien ventilada."
+      }
+    ]
+  },
+  {
+    "id": 64,
+    "name": "INSTA TEST DE ACIDO PERACETICO",
+    "description": "Tiras reactivas para análisis rápido de concentraciones de ácido peracético en soluciones desinfectantes.",
+    "category": "Productos de Limpieza",
+    "image": "/product-khemia.png",
+    "presentacion": "Bolsa",
+    "aplicacion": "Limpiador",
+    "price": 0,
+    "quantity": 0,
+    "informacion": [
+      {
+        "titulo": "Usos",
+        "descripcion": "Verificación de concentración en soluciones desinfectantes para limpieza industrial."
+      },
+      {
+        "titulo": "Almacenamiento",
+        "descripcion": "Conservar en envase original cerrado, protegido de la humedad."
+      }
+    ]
+  },
+  {
+    "id": 65,
+    "name": "ÓXIDO DE MAGNESIO",
+    "description": "Compuesto químico con aplicaciones industriales y de limpieza, además de usos medicinales.",
+    "category": "Productos de Limpieza",
+    "image": "/product-khemia.png",
+    "presentacion": "Saco",
+    "aplicacion": "Tratamientos",
+    "price": 0,
+    "quantity": 0,
+    "informacion": [
+      {
+        "titulo": "Usos",
+        "descripcion": "Neutralizador de ácidos en procesos de limpieza industrial."
+      },
+      {
+        "titulo": "Almacenamiento",
+        "descripcion": "Almacenar en lugar seco, protegido de la humedad."
+      }
+    ]
+  },
+  {
+    "id": 66,
+    "name": "ÓXIDO ZINC SELLO DORADO",
+    "description": "Compuesto químico blanco inerte utilizado como pigmento y agente en productos de limpieza especializados.",
+    "category": "Productos de Limpieza",
+    "image": "/product-khemia.png",
+    "presentacion": "Saco",
+    "aplicacion": "Limpiador",
+    "price": 0,
+    "quantity": 0,
+    "informacion": [
+      {
+        "titulo": "Usos",
+        "descripcion": "Ingrediente en formulaciones de limpieza y pulido de superficies."
+      },
+      {
+        "titulo": "Almacenamiento",
+        "descripcion": "Mantener en envase original cerrado."
+      }
+    ]
+  },
+  {
+    "id": 67,
+    "name": "PARAFORMALDEHIDO 91-93%",
+    "description": "Polímero sólido de formaldehído con concentración alta (91-93%) para aplicaciones industriales.",
+    "category": "Productos de Limpieza",
+    "image": "/product-khemia.png",
+    "presentacion": "Bolsa",
+    "aplicacion": "Limpiador",
+    "price": 0,
+    "quantity": 0,
+    "informacion": [
+      {
+        "titulo": "Usos",
+        "descripcion": "Desinfección profunda en instalaciones y equipos industriales."
+      },
+      {
+        "titulo": "Almacenamiento",
+        "descripcion": "Guardar en recipiente hermético, en área ventilada."
+      }
+    ]
+  },
+  {
+    "id": 68,
+    "name": "PASTILLAS DE CLORO",
+    "description": "Comprimidos de liberación controlada para desinfección profesional de aguas y superficies.",
+    "category": "Productos de Limpieza",
+    "image": "/product-khemia.png",
+    "presentacion": "Contenedor",
+    "aplicacion": "Limpiador",
+    "price": 0,
+    "quantity": 0,
+    "informacion": [
+      {
+        "titulo": "Usos",
+        "descripcion": "Tratamiento y desinfección de aguas en sistemas industriales de limpieza."
+      },
+      {
+        "titulo": "Almacenamiento",
+        "descripcion": "Guardar en envase original hermético, en lugar fresco y seco."
+      }
+    ]
+  },
+  {
+    "id": 69,
+    "name": "PERÓXIDO DE HIDRÓGENO 50%",
+    "description": "Potente agente oxidante y desinfectante de amplio espectro para uso industrial.",
+    "category": "Productos de Limpieza",
+    "image": "/product-khemia.png",
+    "presentacion": "Bidón",
+    "aplicacion": "Limpiador",
+    "price": 0,
+    "quantity": 0,
+    "informacion": [
+      {
+        "titulo": "Usos",
+        "descripcion": "Desinfección profunda de equipos y superficies en instalaciones industriales."
+      },
+      {
+        "titulo": "Almacenamiento",
+        "descripcion": "Almacenar en recipientes opacos resistentes a oxidantes, en área ventilada."
+      }
+    ]
+  },
+  {
+    "id": 70,
+    "name": "POLICLORURO DE ALUMINIO",
+    "description": "Floculante altamente efectivo para tratamiento de aguas en procesos industriales.",
+    "category": "Productos de Limpieza",
+    "image": "/product-khemia.png",
+    "presentacion": "Saco",
+    "aplicacion": "Tratamientos",
+    "price": 0,
+    "quantity": 0,
+    "informacion": [
+      {
+        "titulo": "Usos",
+        "descripcion": "Clarificación de aguas residuales en plantas de lavado industrial."
+      },
+      {
+        "titulo": "Almacenamiento",
+        "descripcion": "Mantener en envase original cerrado, protegido de la humedad."
+      }
+    ]
+  },
+  {
+    "id": 71,
+    "name": "SULFATO DE COBRE FEED",
+    "description": "Compuesto desinfectante y germicida para tratamiento de aguas y superficies en procesos industriales.",
+    "category": "Productos de Limpieza",
+    "image": "/product-khemia.png",
+    "presentacion": "Saco",
+    "aplicacion": "Limpiador",
+    "price": 0,
+    "quantity": 0,
+    "informacion": [
+      {
+        "titulo": "Usos",
+        "descripcion": "Control de algas y hongos en sistemas de agua industrial."
+      },
+      {
+        "titulo": "Almacenamiento",
+        "descripcion": "Almacenar en lugar seco, protegido de la humedad."
+      }
+    ]
+  },
+  {
+    "id": 72,
+    "name": "TABLETA DPD PHENOL RED (10past/Thl) INSTRUMENT",
+    "description": "Tabletas reactivas en blíster de aluminio para análisis rápido de calidad del agua.",
+    "category": "Productos de Limpieza",
+    "image": "/product-khemia.png",
+    "presentacion": "Tableta",
+    "aplicacion": "Tratamientos",
+    "price": 0,
+    "quantity": 0,
+    "informacion": [
+      {
+        "titulo": "Usos",
+        "descripcion": "Monitoreo de parámetros químicos en sistemas de limpieza industrial."
+      },
+      {
+        "titulo": "Almacenamiento",
+        "descripcion": "Conservar en envase original, protegido de la humedad."
+      }
+    ]
+  },
+  {
+    "id": 73,
+    "name": "TABLETAS DPD #1, DPD #3, #1 RAPID, #3 RAPID",
+    "description": "Tabletas reactivas para análisis rápido y confiable de desinfectantes en sistemas de agua.",
+    "category": "Productos de Limpieza",
+    "image": "/product-khemia.png",
+    "presentacion": "Tableta",
+    "aplicacion": "Tratamientos",
+    "price": 0,
+    "quantity": 0,
+    "informacion": [
+      {
+        "titulo": "Usos",
+        "descripcion": "Detección y medición de cloro en procesos de limpieza y desinfección."
+      },
+      {
+        "titulo": "Almacenamiento",
+        "descripcion": "Mantener en envase hermético, a temperatura ambiente estable."
+      }
+    ]
+  },
+  {
+    "id": 74,
+    "name": "TABLETAS DUREZA (10 Past./tbl) INSTRUMENT 3883A",
+    "description": "Tabletas reactivas para medición precisa de dureza del agua en sistemas industriales de limpieza.",
+    "category": "Productos de Limpieza",
+    "image": "/product-khemia.png",
+    "presentacion": "Tableta",
+    "aplicacion": "Tratamientos",
+    "price": 0,
+    "quantity": 0,
+    "informacion": [
+      {
+        "titulo": "Usos",
+        "descripcion": "Análisis de dureza en aguas para procesos de lavado industrial."
+      },
+      {
+        "titulo": "Almacenamiento",
+        "descripcion": "Conservar en envase original, protegido de la humedad."
+      }
+    ]
+  },
+  {
+    "id": 75,
+    "name": "TABLETAS N°1 y N°2 PARA KIT DE ALUMINIO 3943-H",
+    "description": "Tabletas especializadas para análisis de aluminio en sistemas de tratamiento de aguas.",
+    "category": "Productos de Limpieza",
+    "image": "/product-khemia.png",
+    "presentacion": "Tableta",
+    "aplicacion": "Tratamientos",
+    "price": 0,
+    "quantity": 0,
+    "informacion": [
+      {
+        "titulo": "Usos",
+        "descripcion": "Detección de niveles de aluminio en soluciones de limpieza."
+      },
+      {
+        "titulo": "Almacenamiento",
+        "descripcion": "Mantener en lugar seco a temperatura ambiente estable."
+      }
+    ]
+  },
+  {
+    "id": 76,
+    "name": "VITAMINAS C Y E",
+    "description": "Antioxidantes utilizados en formulaciones especializadas de productos de limpieza.",
+    "category": "Productos de Limpieza",
+    "image": "/product-khemia.png",
+    "presentacion": "Bolsa",
+    "aplicacion": "Tratamientos",
+    "price": 0,
+    "quantity": 0,
+    "informacion": [
+      {
+        "titulo": "Usos",
+        "descripcion": "Estabilizador en soluciones limpiadoras para prevenir oxidación."
+      },
+      {
+        "titulo": "Almacenamiento",
+        "descripcion": "Guardar en envase opaco, protegido de la luz y humedad."
       }
     ]
   }

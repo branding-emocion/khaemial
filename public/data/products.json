@@ -17,10 +17,6 @@
       {
         "titulo": "Almacenamiento",
         "descripcion": "Guardar en recipientes resistentes a ácidos, en área ventilada."
-      },
-      {
-        "titulo": "Seguridad",
-        "descripcion": "Manejar con equipo de protección adecuado."
       }
     ]
   },
@@ -273,10 +269,6 @@
       {
         "titulo": "Almacenamiento",
         "descripcion": "Mantener en envase bien cerrado en lugar seco."
-      },
-      {
-        "titulo": "Precauciones",
-        "descripcion": "Usar solo bajo supervisión veterinaria."
       }
     ]
   },
@@ -298,10 +290,6 @@
       {
         "titulo": "Almacenamiento",
         "descripcion": "Mantener en lugar seco, alejado de la humedad."
-      },
-      {
-        "titulo": "Aplicación",
-        "descripcion": "Se puede aplicar como solución foliar o al suelo."
       }
     ]
   },
@@ -323,10 +311,6 @@
       {
         "titulo": "Almacenamiento",
         "descripcion": "Guardar en envase hermético en lugar fresco."
-      },
-      {
-        "titulo": "Beneficios",
-        "descripcion": "Mejora la disponibilidad de nutrientes para las plantas."
       }
     ]
   },
@@ -348,10 +332,6 @@
       {
         "titulo": "Almacenamiento",
         "descripcion": "Almacenar en recipientes de plástico resistente a ácidos."
-      },
-      {
-        "titulo": "Precauciones",
-        "descripcion": "Manejar con equipo de protección adecuado."
       }
     ]
   },
@@ -373,10 +353,6 @@
       {
         "titulo": "Almacenamiento",
         "descripcion": "Mantener en lugar seco, protegido de la humedad."
-      },
-      {
-        "titulo": "Aplicación",
-        "descripcion": "Se puede aplicar directamente al suelo o en solución."
       }
     ]
   },
@@ -394,10 +370,6 @@
       {
         "titulo": "Usos",
         "descripcion": "Fertilizante potásico para diversos tipos de cultivos."
-      },
-      {
-        "titulo": "Dosis",
-        "descripcion": "Aplicar según análisis de suelo y requerimientos del cultivo."
       },
       {
         "titulo": "Almacenamiento",
@@ -421,243 +393,197 @@
         "descripcion": "Fertilizante potásico con características similares a la versión blanca."
       },
       {
-        "titulo": "Diferencias",
-        "descripcion": "Contiene trazas de minerales que le dan el color rojizo."
-      },
-      {
         "titulo": "Almacenamiento",
-        "descripcion": "Mismas precauciones que la versión blanca."
-      }
-    ]
-  },
-  {
-    "id": 20,
-    "name": "Protector de Cultivos",
-    "description": "Barrera contra plagas",
-    "category": "Agroindustria y agroquimico",
-    "image": "/imagen.jpg",
-    "presentacion": "Saco",
-    "aplicacion": "Tratamientos",
-    "price": 41.15,
-    "quantity": 0,
-    "informacion": [
-      {
-        "titulo": "Usos",
-        "descripcion": "Aplicar en perímetro del cultivo"
-      },
-      {
-        "titulo": "Almacenamiento",
-        "descripcion": "Proteger de la lluvia"
+        "descripcion": "Almacenar en lugar seco y bien ventilado."
       }
     ]
   },
   {
     "id": 21,
-    "name": "Limpiador de Ordeñadoras",
-    "description": "Desinfección de equipos lácteos",
-    "category": "Productos de Limpieza",
-    "image": "/imagen.jpg",
-    "presentacion": "Bidon",
-    "aplicacion": "Limpiador",
-    "price": 33.25,
+    "name": "NITRATO DE AMONIO",
+    "description": "Se utiliza en la fabricación de explosivos, cerillas, fertilizantes y antibióticos.",
+    "category": "Fertilizantes",
+    "image": "/product-khemia.png",
+    "presentacion": "Saco",
+    "aplicacion": "Nutriente",
+    "price": 0,
     "quantity": 0,
     "informacion": [
       {
         "titulo": "Usos",
-        "descripcion": "Lavar equipos después de cada uso"
+        "descripcion": "Fertilizante nitrogenado de rápida absorción para cultivos."
       },
       {
         "titulo": "Almacenamiento",
-        "descripcion": "No mezclar con otros productos"
+        "descripcion": "Almacenar en lugar seco y bien ventilado."
       }
     ]
   },
   {
     "id": 22,
-    "name": "Enraizador Natural",
-    "description": "Estimula crecimiento de raíces",
+    "name": "NITRATO DE CALCIO",
+    "description": "Sólido cristalino o granular, inodoro, de blanco a gris. Se utiliza en fertilizantes, explosivos y pirotecnia.",
     "category": "Fertilizantes",
-    "image": "/imagen.jpg",
-    "presentacion": "Tableta",
+    "image": "/product-khemia.png",
+    "presentacion": "Saco",
     "aplicacion": "Nutriente",
-    "price": 19.99,
+    "price": 0,
     "quantity": 0,
     "informacion": [
       {
         "titulo": "Usos",
-        "descripcion": "Colocar en base de plantas"
+        "descripcion": "Ideal para cultivos con altos requerimientos de calcio."
       },
       {
         "titulo": "Almacenamiento",
-        "descripcion": "Conservar en envase hermético"
+        "descripcion": "Mantener en lugar seco para evitar apelmazamiento."
       }
     ]
   },
   {
     "id": 23,
-    "name": "Vacuna Avícola",
-    "description": "Prevención de enfermedades comunes",
-    "category": "Avicolas y Agropecuarios",
-    "image": "/imagen.jpg",
-    "presentacion": "Bidon",
-    "aplicacion": "Tratamientos",
-    "price": 95.5,
+    "name": "NITRATO DE MAGNESIO",
+    "description": "Fertilizante en cristales solubles para aplicación en fertirriego, adecuado para un sano desarrollo de las plantas.",
+    "category": "Fertilizantes",
+    "image": "/product-khemia.png",
+    "presentacion": "Bolsa",
+    "aplicacion": "Nutriente",
+    "price": 0,
     "quantity": 0,
     "informacion": [
       {
         "titulo": "Usos",
-        "descripcion": "Aplicar según programa sanitario"
+        "descripcion": "Fuente altamente soluble de nitrógeno y magnesio."
       },
       {
         "titulo": "Almacenamiento",
-        "descripcion": "Refrigerar entre 2-8°C"
+        "descripcion": "Almacenar en lugar seco y bien ventilado."
       }
     ]
   },
   {
     "id": 24,
-    "name": "Desincrustante Industrial",
-    "description": "Elimina sedimentos calcáreos",
-    "category": "Productos de Limpieza",
-    "image": "/imagen.jpg",
-    "presentacion": "Contenedor",
-    "aplicacion": "Limpiador",
-    "price": 62.4,
+    "name": "NITRATO DE ZINC",
+    "description": "Compuesto químico inorgánico cuya fórmula es Zn(NO3)2.",
+    "category": "Fertilizantes",
+    "image": "/product-khemia.png",
+    "presentacion": "Bolsa",
+    "aplicacion": "Nutriente",
+    "price": 0,
     "quantity": 0,
     "informacion": [
       {
         "titulo": "Usos",
-        "descripcion": "Circular por sistemas obstruidos"
+        "descripcion": "Fuente de zinc para corrección de deficiencias en cultivos."
       },
       {
         "titulo": "Almacenamiento",
-        "descripcion": "Evitar contacto con aluminio"
+        "descripcion": "Guardar en envase hermético, protegido de la humedad."
       }
     ]
   },
   {
     "id": 25,
-    "name": "Corrector de Suelos",
-    "description": "Balancea el pH de la tierra",
+    "name": "SULFATO DE COBRE",
+    "description": "Desinfectante y preventivo de bacterias, antiséptico y germicida en infecciones por hongos.",
     "category": "Fertilizantes",
-    "image": "/imagen.jpg",
+    "image": "/product-khemia.png",
     "presentacion": "Saco",
-    "aplicacion": "Nutriente",
-    "price": 23.75,
+    "aplicacion": "Tratamientos",
+    "price": 0,
     "quantity": 0,
     "informacion": [
       {
         "titulo": "Usos",
-        "descripcion": "Aplicar antes de la siembra"
+        "descripcion": "Fungicida y bactericida para tratamiento de cultivos."
       },
       {
         "titulo": "Almacenamiento",
-        "descripcion": "Proteger de la humedad"
+        "descripcion": "Almacenar en lugar seco, separado de alimentos."
       }
     ]
   },
   {
     "id": 26,
-    "name": "Insecticida Granulado",
-    "description": "Control de insectos de suelo",
-    "category": "Agroindustria y agroquimico",
-    "image": "/imagen.jpg",
-    "presentacion": "Saco",
-    "aplicacion": "Tratamientos",
-    "price": 37.9,
+    "name": "SULFATO DE MAGNESIO",
+    "description": "Medicamento usado para tratar la preeclampsia y la eclampsia.",
+    "category": "Fertilizantes",
+    "image": "/product-khemia.png",
+    "presentacion": "Bolsa",
+    "aplicacion": "Nutriente",
+    "price": 0,
     "quantity": 0,
     "informacion": [
       {
         "titulo": "Usos",
-        "descripcion": "Incorporar al suelo antes de plantar"
+        "descripcion": "Corrector de deficiencias de magnesio en plantas."
       },
       {
         "titulo": "Almacenamiento",
-        "descripcion": "Mantener lejos de alimentos"
+        "descripcion": "Mantener en envase original bien cerrado."
       }
     ]
   },
   {
     "id": 27,
-    "name": "Detergente Enzimático",
-    "description": "Para residuos orgánicos",
-    "category": "Productos de Limpieza",
-    "image": "/imagen.jpg",
-    "presentacion": "Bidon",
-    "aplicacion": "Limpiador",
-    "price": 28.45,
+    "name": "SULFATO DE MANGANESO",
+    "description": "Fertilizante soluble que aporta un alto contenido de manganeso como sulfato.",
+    "category": "Fertilizantes",
+    "image": "/product-khemia.png",
+    "presentacion": "Bolsa",
+    "aplicacion": "Nutriente",
+    "price": 0,
     "quantity": 0,
     "informacion": [
       {
         "titulo": "Usos",
-        "descripcion": "Dejar actuar 30 minutos antes de enjuagar"
+        "descripcion": "Corrección de deficiencias de manganeso en cultivos."
       },
       {
         "titulo": "Almacenamiento",
-        "descripcion": "No exponer a temperaturas extremas"
+        "descripcion": "Almacenar en lugar seco, protegido de la humedad."
       }
     ]
   },
   {
     "id": 28,
-    "name": "Suplemento Mineral",
-    "description": "Mezcla de minerales para ganado",
-    "category": "Avicolas y Agropecuarios",
-    "image": "/imagen.jpg",
+    "name": "SULFATO DE POTASIO SULFATO DE AMONIO",
+    "description": "Comúnmente agregado en la panificación como un acondicionador de la masa.",
+    "category": "Fertilizantes",
+    "image": "/product-khemia.png",
     "presentacion": "Saco",
     "aplicacion": "Nutriente",
-    "price": 44.8,
+    "price": 0,
     "quantity": 0,
     "informacion": [
       {
         "titulo": "Usos",
-        "descripcion": "Mezclar con sal mineralizada"
+        "descripcion": "Fuente combinada de potasio y nitrógeno para cultivos."
       },
       {
         "titulo": "Almacenamiento",
-        "descripcion": "Proteger de la humedad"
+        "descripcion": "Mantener en envase original cerrado herméticamente."
       }
     ]
   },
   {
     "id": 29,
-    "name": "Fertilizante Líquido",
-    "description": "Nutrición inmediata para plantas",
+    "name": "SULFATO DE ZINC",
+    "description": "Sustancia indispensable para el crecimiento y reparación del tejido celular.",
     "category": "Fertilizantes",
-    "image": "/imagen.jpg",
-    "presentacion": "Bidon",
+    "image": "/product-khemia.png",
+    "presentacion": "Bolsa",
     "aplicacion": "Nutriente",
-    "price": 31.6,
+    "price": 0,
     "quantity": 0,
     "informacion": [
       {
         "titulo": "Usos",
-        "descripcion": "Aplicar en riego por goteo"
+        "descripcion": "Suplemento de zinc para plantas y corrección de deficiencias."
       },
       {
         "titulo": "Almacenamiento",
-        "descripcion": "No almacenar cerca de semillas"
-      }
-    ]
-  },
-  {
-    "id": 30,
-    "name": "Herbicida Preemergente",
-    "description": "Control de malezas antes de brotar",
-    "category": "Agroindustria y agroquimico",
-    "image": "/imagen.jpg",
-    "presentacion": "Bidon",
-    "aplicacion": "Tratamientos",
-    "price": 52.7,
-    "quantity": 0,
-    "informacion": [
-      {
-        "titulo": "Usos",
-        "descripcion": "Aplicar en suelos húmedos"
-      },
-      {
-        "titulo": "Almacenamiento",
-        "descripcion": "Mantener en lugar fresco"
+        "descripcion": "Guardar en lugar fresco y seco, alejado de la luz solar."
       }
     ]
   }

@@ -47,6 +47,7 @@ export type CategoriaType =
 export type PresentacionType =
   | "Bidon"
   | "Saco"
+  | "Bolsa"
   | "Contenedor"
   | "Pastilla"
   | "Tableta";

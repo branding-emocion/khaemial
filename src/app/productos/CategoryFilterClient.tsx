@@ -21,21 +21,30 @@ export default function CategoryFilterClient({
     searchParams.get("category") || "Todas"
   );
 
-  const normalizedCategory: Category | "Todas" =
-    categories.find(
-      (cat) =>
-        cat.name.toLowerCase().trim() === categoryFromUrl.toLowerCase().trim()
-    ) || "Todas";
-  // console.log(normalizedCategory);
-  // Filtrar los productos según la categoría seleccionada
-  const filteredProducts =
-    normalizedCategory === "Todas"
-      ? products
-      : products.filter(
-          (product) => product.category === normalizedCategory.name
-        );
+  // Check if the category is "Todas" first
+  if (categoryFromUrl.toLowerCase().trim() === "todas") {
+    // If it's "Todas", return all products without filtering
+    return (
+      <ProductCatalogComp
+        iProducts={products}
+        iCategories={categories}
+        iFilterGroup={filterGroup}
+        iCategory={categoryFromUrl}
+        heroImage=""
+      />
+    );
+  }
 
-  // Filtrar los productos según la categoría seleccionada
+  // Otherwise, find the matching category
+  const normalizedCategory = categories.find(
+    (cat) =>
+      cat.name.toLowerCase().trim() === categoryFromUrl.toLowerCase().trim()
+  );
+
+  // If a valid category is found, filter products, otherwise show all
+  const filteredProducts = normalizedCategory
+    ? products.filter((product) => product.category === normalizedCategory.name)
+    : products;
 
   return (
     <ProductCatalogComp
@@ -43,11 +52,7 @@ export default function CategoryFilterClient({
       iCategories={categories}
       iFilterGroup={filterGroup}
       iCategory={categoryFromUrl}
-      heroImage={
-        typeof normalizedCategory === "string"
-          ? ""
-          : normalizedCategory.image || ""
-      }
+      heroImage={normalizedCategory ? normalizedCategory.image || "" : ""}
     />
   );
 }

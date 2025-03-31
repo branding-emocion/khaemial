@@ -310,14 +310,14 @@ export default function ProductSelector({ product }: ProductSelectorProps) {
                         Evitar luz directa
                       </div>
                     </div>
-                    <div className="flex">
+                    {/* <div className="flex">
                       <div className="w-1/2 font-medium text-gray-600">
                         Vida útil:
                       </div>
                       <div className="w-1/2 text-gray-800">
                         24 meses (cerrado)
                       </div>
-                    </div>
+                    </div> */}
                   </div>
                 </div>
               </div>
@@ -348,16 +348,10 @@ export default function ProductSelector({ product }: ProductSelectorProps) {
                     <div className="space-y-3">
                       <div className="flex border-b border-gray-100 pb-2">
                         <div className="w-1/2 font-medium text-gray-600">
-                          Tiempo de preparación:
-                        </div>
-                        <div className="w-1/2 text-gray-800">1 día hábil</div>
-                      </div>
-                      <div className="flex border-b border-gray-100 pb-2">
-                        <div className="w-1/2 font-medium text-gray-600">
                           Tiempo de entrega:
                         </div>
                         <div className="w-1/2 text-gray-800">
-                          1-3 días hábiles
+                          Según disponibildiad y destino
                         </div>
                       </div>
                       <div className="flex border-b border-gray-100 pb-2">
@@ -370,9 +364,7 @@ export default function ProductSelector({ product }: ProductSelectorProps) {
                         <div className="w-1/2 font-medium text-gray-600">
                           Tipo de transporte:
                         </div>
-                        <div className="w-1/2 text-gray-800">
-                          Terrestre / Aéreo
-                        </div>
+                        <div className="w-1/2 text-gray-800">Terrestre</div>
                       </div>
                     </div>
                   </div>
@@ -383,10 +375,8 @@ export default function ProductSelector({ product }: ProductSelectorProps) {
                       Política de Garantía
                     </h4>
                     <p className="text-green-700 text-sm">
-                      Todos nuestros productos tienen garantía de calidad. Si el
-                      producto llega en mal estado o no cumple con las
-                      especificaciones, puede solicitar un reemplazo o
-                      devolución.
+                      Todos nuestros productos tienen garantía de calidad
+                      garantizada.
                     </p>
                   </div>
                 </div>

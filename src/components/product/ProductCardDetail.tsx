@@ -148,9 +148,9 @@ export default function ProductCardDetail({
                 {category ?? "Producto Químico"}
               </div>
               <div className="h-1 w-1 rounded-full bg-gray-300"></div>
-              <div className="text-gray-500 text-sm">
+              {/* <div className="text-gray-500 text-sm">
                 Código: QM-{product.id}
-              </div>
+              </div> */}
             </motion.div>
 
             <motion.h1
@@ -249,7 +249,7 @@ export default function ProductCardDetail({
               <div className="text-xs text-gray-600">Pureza</div>
             </div>
             <div className="bg-azul/5 rounded-lg p-3 text-center border border-azul/20">
-              <div className="font-bold text-azul text-xl">24h</div>
+              <div className="font-bold text-azul text-xl">Según Destino</div>
               <div className="text-xs text-gray-600">Entrega</div>
             </div>
             <div className="bg-azul/5 rounded-lg p-3 text-center border border-azul/20">

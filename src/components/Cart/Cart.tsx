@@ -528,7 +528,7 @@ export default function Cart({ inverted }: { inverted: boolean }) {
 
       {/* Sidebar con animación */}
       <motion.div
-        className="fixed top-0 right-0 h-full xl:w-[28%] lg:w-[30%] md:w-[40%] sm:w-[50%] w-[90%] bg-white shadow-xl z-50 flex flex-col"
+        className="fixed top-0 right-0 h-full xl:w-[30%] lg:w-[35%] md:w-[45%] sm:w-[50%] w-[90%] bg-white shadow-xl z-50 flex flex-col"
         initial={{ x: "100%" }}
         animate={{ x: isOpen ? 0 : "100%" }}
         transition={{

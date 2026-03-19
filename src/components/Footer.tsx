@@ -95,7 +95,7 @@ export default function Footer() {
                 href="mailto:comercial@khemiaindustrialperu.com"
                 className="hover:text-blue-300"
               >
-                comercial@khemiaindustrialperu.com
+                gerencia@khemiaindustrialperu.com
               </Link>
             </div>
 
@@ -103,7 +103,7 @@ export default function Footer() {
             <div className="flex items-center gap-2">
               <FaPhoneAlt className="w-4 h-4 text-blue-300" />
               <Link href="tel:+51977156411" className="hover:text-blue-300">
-                +51 977 156 411
+                +51 977 158 411
               </Link>
             </div>
           </div>

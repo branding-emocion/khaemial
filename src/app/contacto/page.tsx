@@ -75,14 +75,14 @@ function ContactoPage() {
               <ContactCard
                 icon={<Mail className="h-6 w-6" />}
                 title="Correo Electrónico"
-                details={["info@khemia.com", "ventas@khemia.com"]}
+                details={["gerencia@khemiaindustrialperu.com"]}
                 bgColor="bg-white/10"
               />
 
               <ContactCard
                 icon={<Phone className="h-6 w-6" />}
                 title="Teléfono"
-                details={["+51 944 123 456", "+51 (01) 555-7890"]}
+                details={["+51 977 158 411"]}
                 bgColor="bg-white/10"
               />
 

@@ -25,9 +25,9 @@ export default function ProductCarousel() {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const response = await fetch("/data/products.json");
-        const data = await response.json();
-        setProducts(data);
+        const response = await fetch("/api/firebase/products");
+        const { data } = await response.json();
+        setProducts(data || []);
       } catch (error) {
         console.error("Error fetching products:", error);
       } finally {
@@ -56,12 +56,18 @@ export default function ProductCarousel() {
     });
   }, [products, itemsPerPage, imageIndex]);
 
-  // Determinar el total de páginas
   const pageCount = Math.ceil(products.length / itemsPerPage);
+
+  const SkeletonCard = () => (
+    <div className="animate-pulse flex flex-col items-center">
+      <div className="w-full aspect-square rounded-2xl bg-slate-200 mb-4" />
+      <div className="h-5 w-3/4 bg-slate-200 rounded-full mb-2" />
+      <div className="h-4 w-1/2 bg-slate-200 rounded-full" />
+    </div>
+  );
 
   return (
     <div className="relative w-full max-w-7xl mx-auto px-16 py-12">
-      {/* Encabezado de la sección */}
       <div className="text-center mb-10">
         <motion.h2
           className="md:text-5xl sm:text-4xl text-3xl font-bold text-azul text-center mb-4"
@@ -107,12 +113,18 @@ export default function ProductCarousel() {
         </motion.div>
       </div>
 
-      {/* Decoraciones de fondo */}
       <div className="absolute inset-0 pointer-events-none z-0">
         <div className="absolute -top-10 -left-10 w-40 h-40 bg-blue-100 rounded-full opacity-30 blur-xl"></div>
         <div className="absolute -bottom-10 -right-10 w-40 h-40 bg-blue-100 rounded-full opacity-20 blur-xl"></div>
       </div>
 
+      {isLoading ? (
+        <div className="grid lg:grid-cols-3 md:grid-cols-2 grid-cols-1 gap-8 max-w-[90%] mx-auto h-[520px] place-items-center">
+          <SkeletonCard />
+          <SkeletonCard />
+          <SkeletonCard />
+        </div>
+      ) : (
       <div className="relative h-[520px] w-full overflow-hidden z-10 ">
         <AnimatePresence initial={false} custom={direction}>
           <motion.div
@@ -168,10 +180,9 @@ export default function ProductCarousel() {
           <FaArrowRight className="w-5 h-5 text-blue-600" />
         </motion.button>
       </div>
+      )}
 
-      {/* Controles de navegación fuera de las cards pero centrados verticalmente */}
-
-      {/* Indicadores de página mejorados */}
+      {/* Indicadores de página */}
       <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 md:flex gap-2 bg-white py-2 px-4 rounded-full shadow-md border border-blue-50 hidden">
         {Array.from({ length: pageCount }).map((_, index) => (
           <motion.button

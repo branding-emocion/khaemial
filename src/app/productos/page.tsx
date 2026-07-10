@@ -1,38 +1,44 @@
+"use client";
+
+import { useState, useEffect } from "react";
 import { adapterCatalog } from "@/adapters/productAdapter";
 import { ProductCatalog, ProductDetail } from "@/types/product";
 import { Category, FilterGroup } from "@/types/filters";
-export const dynamic = "force-dynamic";
 import CategoryFilterClient from "@/app/productos/CategoryFilterClient";
+import { FaSpinner } from "react-icons/fa";
 
-async function getProducts(): Promise<ProductCatalog[]> {
-  try {
-    const baseUrl = process.env.API_URL || "http://localhost:3000";
-    const res = await fetch(`${baseUrl}/api/products`);
-    if (!res.ok) {
-      throw new Error("Failed to fetch products");
-    }
-    const data = await res.json();
-    const products: ProductDetail[] = data.data;
-    return adapterCatalog(products);
-  } catch (error) {
-    console.error("Error fetching products:", error);
-    return []; // Retorna un array vacío como fallback
-  }
-}
+export default function PageProducts() {
+  const [products, setProducts] = useState<ProductCatalog[]>([]);
+  const [categories, setCategories] = useState<Category[]>([]);
+  const [loading, setLoading] = useState(true);
 
-async function getCategories(): Promise<Category[]> {
-  return [
-    { name: "Todas", image: "/products_header.jpg" },
-    { name: "Avicolas y Agropecuarios", image: "/agropecuaria.jpg" },
-    { name: "Productos de Limpieza", image: "/limpieza.jpg" },
-    { name: "Agroindustria y Agroquimico", image: "/agroindustria.jpg" },
-    { name: "Fertilizantes", image: "/fertilizantes.jpg" },
-  ];
-}
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const [pRes, cRes] = await Promise.all([
+          fetch("/api/firebase/products"),
+          fetch("/api/firebase/categories"),
+        ]);
+        const pData = await pRes.json();
+        const cData = await cRes.json();
+        const raw: ProductDetail[] = pData.data || [];
+        setProducts(adapterCatalog(raw));
+        const cats: Category[] = (cData.data || []).map((c) => ({
+          name: c.name,
+          image: c.image || "/products_header.jpg",
+        }));
+        cats.unshift({ name: "Todas", image: "/products_header.jpg" });
+        setCategories(cats);
+      } catch (e) {
+        console.error("Error loading products:", e);
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchData();
+  }, []);
 
-// el id del filtro debe tener el mismo nombre que la key del objeto en el array de productos
-async function getFilterGroup(): Promise<FilterGroup[]> {
-  return [
+  const filterGroup: FilterGroup[] = [
     {
       id: "presentacion",
       name: "Presentación",
@@ -54,12 +60,17 @@ async function getFilterGroup(): Promise<FilterGroup[]> {
       ],
     },
   ];
-}
 
-export default async function PageProducts() {
-  const p = await getProducts();
-  const c = await getCategories();
-  const f = await getFilterGroup();
+  if (loading) {
+    return (
+      <div className="min-h-[60vh] flex flex-col items-center justify-center gap-4">
+        <FaSpinner className="w-8 h-8 text-azul animate-spin" />
+        <p className="text-sm font-semibold text-slate-400 uppercase tracking-widest">
+          Cargando productos...
+        </p>
+      </div>
+    );
+  }
 
-  return <CategoryFilterClient products={p} categories={c} filterGroup={f} />;
+  return <CategoryFilterClient products={products} categories={categories} filterGroup={filterGroup} />;
 }

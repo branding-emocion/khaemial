@@ -1,12 +1,8 @@
 import type { Metadata } from "next";
 import { Mona_Sans } from "next/font/google";
 import "./globals.css";
-import NavBar from "@/components/nav/NavBar";
-import Footer from "@/components/Footer";
 import { Toaster } from "@/components/ui/toaster";
-import { SessionProvider } from "next-auth/react";
-import CookieConsentDrawer from "@/components/page/KhemiaCookie";
-import Providers from "./ProgressBarProvider";
+import PublicShell from "./PublicShell";
 const monaSans = Mona_Sans({
   subsets: ["latin"],
 });
@@ -23,19 +19,11 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      {/* <IubendaScripts /> */}
       <body
         className={`${monaSans.className} antialiased min-h-screen relative bg-gradient-to-b from-blue-50 via-blue-100 to-blue-200 overflow-x-hidden`}
       >
-        <SessionProvider>
-          <NavBar />
-          <Providers>
-            <main>{children}</main>
-          </Providers>
-          <CookieConsentDrawer />
-          <Footer />
-          <Toaster />
-        </SessionProvider>
+        <PublicShell>{children}</PublicShell>
+        <Toaster />
       </body>
     </html>
   );

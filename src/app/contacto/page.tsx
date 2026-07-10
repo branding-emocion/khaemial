@@ -8,13 +8,28 @@ import {
   Clock,
   ExternalLink,
 } from "lucide-react";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
+import { collection, getDocs, query, orderBy } from "firebase/firestore";
+import { db } from "@/lib/firebase";
+import { COLLECTIONS } from "@/lib/constants";
 
 function ContactoPage() {
+  const [faqs, setFaqs] = useState([]);
   const [openFaq, setOpenFaq] = useState<number | null>(null);
   const [email, setEmail] = useState("");
+
+  useEffect(() => {
+    const fetchFaqs = async () => {
+      try {
+        const q = query(collection(db, COLLECTIONS.FAQS), orderBy("orden", "asc"));
+        const snap = await getDocs(q);
+        setFaqs(snap.docs.map(d => ({ id: d.id, ...d.data() })));
+      } catch (e) { console.error(e); }
+    };
+    fetchFaqs();
+  }, []);
 
   const toggleFaq = (index: number) => {
     setOpenFaq(openFaq === index ? null : index);
@@ -326,31 +341,9 @@ function ContactoPage() {
               whileInView="visible"
               viewport={{ once: true }}
             >
-              {[
-                {
-                  question: "¿Qué productos químicos ofrece Khemia Industrial?",
-                  answer:
-                    "Ofrecemos una amplia gama de productos químicos para diversos sectores, incluyendo productos avícolas y agropecuarios, productos de limpieza, soluciones para agroindustria y agroquímicos, y diversos tipos de fertilizantes de alta calidad.",
-                },
-                {
-                  question: "¿Realizan envíos a nivel nacional?",
-                  answer:
-                    "Sí, realizamos envíos a todo el Perú. Nuestro servicio de logística garantiza que tus productos lleguen en perfectas condiciones y en el tiempo establecido, independientemente de tu ubicación.",
-                },
-                {
-                  question:
-                    "¿Ofrecen asesoría técnica para el uso de sus productos?",
-                  answer:
-                    "Definitivamente. Nuestro equipo de especialistas está disponible para brindarte asesoría técnica personalizada sobre la aplicación y uso óptimo de nuestros productos según tus necesidades específicas.",
-                },
-                {
-                  question: "¿Cuáles son los métodos de pago aceptados?",
-                  answer:
-                    "Aceptamos diversos métodos de pago, incluyendo transferencia bancaria, depósito, tarjetas de crédito/débito, y para clientes corporativos ofrecemos opciones de crédito previa evaluación.",
-                },
-              ].map((faq, index) => (
+              {faqs.length > 0 ? faqs.map((faq, index) => (
                 <motion.div
-                  key={index}
+                  key={faq.id || index}
                   className="bg-white border border-gray-200 rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-300"
                   variants={itemVariants}
                 >
@@ -382,7 +375,9 @@ function ContactoPage() {
                     )}
                   </AnimatePresence>
                 </motion.div>
-              ))}
+              )) : (
+                <p className="text-gray-400 text-sm text-center py-8">No hay preguntas frecuentes disponibles.</p>
+              )}
             </motion.div>
           </div>
         </motion.div>

@@ -19,7 +19,12 @@ export default function NavBar() {
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const dropdownRef = useRef(null);
   const pathname = usePathname();
+  const [currentPath, setCurrentPath] = useState("");
   const [activeHash, setActiveHash] = useState("");
+
+  useEffect(() => {
+    setCurrentPath(pathname || "");
+  }, [pathname]);
   let timeoutId: NodeJS.Timeout;
 
   // Detectar cambios en el hash de la URL
@@ -130,10 +135,10 @@ export default function NavBar() {
               hasScrolled
                 ? "text-white hover:text-azul-light"
                 : "text-azul-contrast hover:text-azul-light"
-            } ${pathname === "/" ? "text-azul-light" : ""}`}
+            } ${currentPath === "/" ? "text-azul-light" : ""}`}
           >
             Inicio
-            {pathname === "/" && (
+            {currentPath === "/" && (
               <span className="absolute -bottom-1 left-0 w-full h-0.5 bg-azul-light rounded-full"></span>
             )}
           </Link>
@@ -156,15 +161,15 @@ export default function NavBar() {
                     ? "text-white hover:text-azul-light"
                     : "text-azul-contrast hover:text-azul-light"
                 } ${
-                  pathname === "/productos" ||
-                  pathname.startsWith("/productos/")
+                  currentPath === "/productos" ||
+                  currentPath.startsWith("/productos/")
                     ? "text-azul-light"
                     : ""
                 }`}
               >
                 Productos
-                {(pathname === "/productos" ||
-                  pathname.startsWith("/productos/")) && (
+                {(currentPath === "/productos" ||
+                  currentPath.startsWith("/productos/")) && (
                   <span className="absolute -bottom-1 left-0 w-full h-0.5 bg-azul-light rounded-full"></span>
                 )}
               </Link>
@@ -232,24 +237,24 @@ export default function NavBar() {
                     ? "text-white hover:text-azul-light"
                     : "text-[#374151] hover:text-azul-light"
                 } ${
-                  pathname === link.href ||
+                  currentPath === link.href ||
                   (!link.href.includes("#") &&
-                    pathname.startsWith(link.href) &&
+                    currentPath.startsWith(link.href) &&
                     link.href !== "/") ||
                   (link.href.includes("#") &&
-                    pathname === "/" &&
+                    currentPath === "/" &&
                     activeHash === link.href.substring(link.href.indexOf("#")))
                     ? "text-azul-light"
                     : ""
                 }`}
               >
                 {link.text}
-                {(pathname === link.href ||
+                {(currentPath === link.href ||
                   (!link.href.includes("#") &&
-                    pathname.startsWith(link.href) &&
+                    currentPath.startsWith(link.href) &&
                     link.href !== "/") ||
                   (link.href.includes("#") &&
-                    pathname === "/" &&
+                    currentPath === "/" &&
                     activeHash ===
                       link.href.substring(link.href.indexOf("#")))) && (
                   <span className="absolute -bottom-1 left-0 w-full h-0.5 bg-azul-light rounded-full"></span>

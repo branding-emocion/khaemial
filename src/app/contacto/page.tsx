@@ -16,7 +16,7 @@ import { db } from "@/lib/firebase";
 import { COLLECTIONS } from "@/lib/constants";
 
 function ContactoPage() {
-  const [faqs, setFaqs] = useState([]);
+  const [faqs, setFaqs] = useState<any[]>([]);
   const [openFaq, setOpenFaq] = useState<number | null>(null);
   const [email, setEmail] = useState("");
 

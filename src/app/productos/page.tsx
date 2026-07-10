@@ -23,7 +23,7 @@ export default function PageProducts() {
         const cData = await cRes.json();
         const raw: ProductDetail[] = pData.data || [];
         setProducts(adapterCatalog(raw));
-        const cats: Category[] = (cData.data || []).map((c) => ({
+        const cats: Category[] = (cData.data || []).map((c: any) => ({
           name: c.name,
           image: c.image || "/products_header.jpg",
         }));

@@ -8,7 +8,7 @@ import { MdEmail } from "react-icons/md";
 import { FaXTwitter, FaLocationDot } from "react-icons/fa6";
 
 export default function Footer() {
-  const [config, setConfig] = useState(null);
+  const [config, setConfig] = useState<any>(null);
 
   useEffect(() => {
     fetch("/api/firebase/config")
@@ -17,7 +17,7 @@ export default function Footer() {
       .catch(() => {});
   }, []);
 
-  const c = config || {};
+  const c: any = config || {};
   const social = c.social || {};
 
   return (
